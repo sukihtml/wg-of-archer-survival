@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0c1220">
+<title>wg of archer survival 8.0</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="WG of Archer Survival">
+<meta property="og:description" content="Developer: Wangsaf Gaming Yt">
+<meta property="og:image" content="https://i.ibb.co.com/RGpXbSXr/20261028-190444.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i.ibb.co.com/RGpXbSXr/20261028-190444.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="wg of archer/style.css">
+<style>
+#apkm{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.6);box-sizing:border-box}
+#apkm .apkc{width:100%;max-width:380px;box-sizing:border-box;padding:24px 20px 20px;border-radius:28px;background:#e2e2e2;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#apkm .apkt{display:block;margin:0 0 20px;font-size:18px;font-weight:800;line-height:1.35;color:#2b2d31}
+#apkm .apkb{display:block;box-sizing:border-box;width:100%;margin:0 0 12px;padding:17px 12px;border-radius:14px;background:linear-gradient(135deg,#7a7e84,#575a60);color:#fff;font-size:15px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#apkm .apkb:active{transform:scale(.97)}
+#apkm .apkl{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0;font-size:14px;font-weight:600;color:#4a4d52;cursor:pointer;user-select:none;-webkit-user-select:none}
+#apkm .apkl input{position:static;display:inline-block;width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:#5a5d63;opacity:1}
+#lsm{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#0c1220;color:#fff;text-align:center;font-family:system-ui,-apple-system,sans-serif;touch-action:none}
+#lsm .kp{width:84px;height:84px;animation:lsr 2.2s ease-in-out infinite}
+#lsm b{font-size:19px;font-weight:800;line-height:1.35}
+#lsm span{font-size:14px;font-weight:500;line-height:1.5;opacity:.7}
+@keyframes lsr{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
+@media (orientation:portrait){#lsm{display:flex}}
+#ldg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0c1220;color:#fff;font-family:system-ui,-apple-system,sans-serif}
+#ldg b{font-size:18px;font-weight:800}
+#ldg .ldb{width:min(260px,70vw);height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden}
+#ldg .ldb i{display:block;width:0;height:100%;background:#f3b63f;border-radius:8px}
+#ldg span{font-size:14px;font-weight:600;opacity:.8}
+#wgm{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100002;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.6);box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+#wgm .wgc{width:100%;max-width:380px;box-sizing:border-box;padding:24px 20px 20px;border-radius:28px;background:#e2e2e2;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+#wgm p{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.4;color:#2b2d31}
+#wgm .wgb{display:block;box-sizing:border-box;width:100%;margin:0 0 18px;padding:15px 12px;border-radius:14px;background:linear-gradient(135deg,#7a7e84,#575a60);color:#fff;font-size:14px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;word-break:break-all}
+#wgm .wgb:active{transform:scale(.97)}
+#wgm .wgx{margin:0;background:linear-gradient(135deg,#b33a4a,#8c2433);text-transform:uppercase;letter-spacing:.6px}
+html.fsd #fs{display:none}
+@media (display-mode:fullscreen),(display-mode:standalone){#fs{display:none}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="pad">
+<div id="dp"><i></i></div>
+<div class="b" id="j" data-k="j"><i class="u" style="--c:0;--r:0"></i></div>
+<div class="b" id="q" data-k="q"><i class="u" style="--c:1;--r:0"></i></div>
+<div class="b" id="u" data-k="u"><i class="u" style="--c:2;--r:0"></i></div>
+<div class="b" id="v" data-k="v"><i class="u" style="--c:3;--r:0"></i></div>
+<div class="b" id="x" data-k="x"><i class="u" style="--c:4;--r:0"></i></div>
+<div class="b" id="m" data-k="m"><i class="u" style="--c:5;--r:0"></i></div>
+<div class="b" id="s" data-k="s"><i class="u" style="--c:6;--r:0"></i></div>
+<div class="b" id="f" data-k="f"><i class="u" style="--c:7;--r:0"></i></div>
+</div>
+<div id="fs"><i class="u i1" style="--c:3;--r:1"></i><i class="u i2" style="--c:4;--r:1"></i></div>
+<div class="mb" id="bm"><i class="u" style="--c:7;--r:1"></i><span>Kembali ke Menu</span></div>
+<div id="pz"><i class="u i1" style="--c:5;--r:1"></i><i class="u i2" style="--c:6;--r:1"></i></div>
+<div id="mn">
+<div id="cb"><i class="ci kc"></i><span id="cn">0</span></div>
+<div id="pf" data-a="f"><div class="av"></div><span></span></div>
+<div id="mh">
+<div class="mb" data-a="t"><i class="u" style="--c:8;--r:1"></i><span>Toko</span></div>
+<div class="mb" data-a="k"><i class="u" style="--c:9;--r:1"></i><span>Karakter</span></div>
+<div class="mb" data-a="o"><i class="u" style="--c:0;--r:2"></i><span>Pasang</span></div>
+<div class="mb pl" data-a="p"><i class="u" style="--c:1;--r:2"></i><span>Main</span></div>
+<div class="mb" data-a="m"><i class="u" style="--c:2;--r:2"></i><span>Misi</span></div>
+<div class="mb lk"><i class="u" style="--c:3;--r:2"></i><span>Klan</span></div>
+<div class="mc"><div class="mb" data-a="r"><i class="u" style="--c:4;--r:2"></i><span>Redeem</span></div><div class="mb" data-a="g"><i class="u" style="--c:5;--r:2"></i><span>Bonus</span></div><div class="mb" data-a="s"><i class="u" style="--c:6;--r:2"></i><span>Pengaturan</span></div><div class="mb" data-a="b"><i class="u" style="--c:7;--r:2"></i><span>Leaderboard</span></div></div>
+</div>
+<div id="pn"><div id="ph"><div class="mb sm" data-a="h"><i class="u" style="--c:7;--r:1"></i></div><b id="pt"></b></div><div id="tb"></div><div id="pl"></div></div>
+</div>
+<div id="md"><div class="mdw"><div class="mdh"><div class="mb sm" id="mdx"><i class="u" style="--c:7;--r:1"></i></div><b>Pilih Mode</b></div><div class="mdr"><div class="mdc m0" data-d="0"><i class="u" style="--c:7;--r:0"></i><div class="mdt"><b>Mode Biasa</b><span>Gelombang tanpa akhir, boss muncul setiap 5 gelombang.</span></div></div><div class="mdc m1" data-d="1"><i class="u" style="--c:3;--r:3"></i><div class="mdt"><b>Mode Monster</b><span>Puluhan musuh super tebal dari dua arah, makin kuat tiap menit. 3 boss muncul di detik ke-20. 50 koin setiap menit bertahan.</span><em id="mdl"></em></div></div><div class="mdc m2" data-d="2"><i class="u" style="--c:7;--r:3"></i><div class="mdt"><b>Boss Rush</b><span>Bos datang satu per satu tanpa henti dan makin kuat. 20 koin setiap bos tumbang.</span><em id="mdb"></em></div></div><div class="mdc m3" data-d="3"><i class="u" style="--c:4;--r:3"></i><div class="mdt"><b>Mode 1 vs 1</b><span>Duel panah lawan bot super jago (evolusi sukixwg + Sayap Emas). 3 babak, siapa menang 2 babak duluan. Tanpa skill, tanpa squad.</span><em id="mdw"></em></div></div><div class="mdc m5" data-d="5"><i class="u" style="--c:5;--r:3"></i><div class="mdt"><b>Mode Latihan</b><span>Pilih musuh sendiri, HP tidak habis, tanpa hadiah. Bisa dimainkan online maupun offline.</span></div></div></div></div></div>
+<div id="tr"><div class="trb" id="trt"></div><div class="trb" id="trc"></div><div class="trb" id="trs">Spawn</div><div class="trb" id="trh">Hapus</div><div class="trb" id="trx">Keluar</div></div>
+<div id="yk"><div class="nc"><b>Yakin?</b><span>Mode Monster hanya bisa dimainkan 1x sehari. Jatah hari ini hangus begitu kamu mulai.</span><div class="yr"><div class="bt ds" id="yn">Batal</div><div class="bt" id="yy">Yakin, Main</div></div></div></div>
+<div id="nm"><div class="nc"><b>Buat Nama Pemain</b><span>Nama ini akan tampil di leaderboard.</span><input id="ni" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Ketik namamu"><i id="ne"></i><div id="nb">Mulai</div></div></div>
+<div id="of"><i class="kd"></i><b>Gagal terhubung ke server</b><div id="oft">Main Mode Latihan (Offline)</div></div>
+<div id="apkm"><div class="apkc"><b class="apkt">Tetap main di browser atau download APK?</b><div class="apkb" id="apkb1">Tetap di browser</div><a class="apkb" id="apkb2" href="https://www.mediafire.com/file/oncv6b55oniqapy/A.+WOAS_1.apk/file" target="_blank" rel="noopener">Download</a><label class="apkl"><input type="checkbox" id="apkcb"><span>Jangan tampilkan lagi hari ini</span></label></div></div>
+<div id="lsm"><i class="kp"></i><b>Putar HP ke mode lanskap</b><span>Game ini hanya bisa dimainkan secara lanskap.</span></div>
+<div id="wgm"><div class="wgc"><p>Ingin bermain woas yang lancar di hp kentang dan bisa mabar? Klik link dibawah</p><a class="wgb" href="https://woas-old.edgeone.dev" target="_blank" rel="noopener">https://woas-old.edgeone.dev</a><p>Ingin bermain tic tac toe pro bisa mabar? Klik link dibawah</p><a class="wgb" href="https://tttpro.edgeone.dev" target="_blank" rel="noopener">https://tttpro.edgeone.dev</a><div class="wgb wgx" id="wgcx">Cancel</div></div></div>
+<div id="ldg"><b>Memuat game</b><div class="ldb"><i></i></div><span>0%</span></div>
+<script>
+function wgGo(){
+var L=['wg of archer/gl2d.js','wg of archer/core.js','wg of archer/input.js','wg of archer/particles.js','wg of archer/player.js','wg of archer/projectiles.js','wg of archer/character.js','wg of archer/spear.js','wg of archer/game-state.js','wg of archer/fitur.js','wg of archer/enemies.js','wg of archer/squad.js','wg of archer/squad-render.js','wg of archer/enemies-render.js','wg of archer/hud.js','wg of archer/duel.js','wg of archer/pvp.js','wg of archer/combo.js','wg of archer/world.js','wg of archer/menu.js','wg of archer/audio.js','wg of archer/main.js','wg of archer/online.js'];
+var bar=document.querySelector('#ldg .ldb i'),tx=document.querySelector('#ldg span'),ld=document.getElementById('ldg');
+var pr=L.map(function(){return 0}),tt=[];
+function show(){
+var s=0;for(var i=0;i<pr.length;i++)s+=pr[i];
+var v=Math.min(100,Math.round(s/L.length*100));
+bar.style.width=v+'%';tx.textContent=v+'%';
+}
+function get(i){
+return new Promise(function(ok){
+var x=new XMLHttpRequest();
+x.open('GET',encodeURI(L[i]));
+x.onprogress=function(e){if(e.lengthComputable&&e.total){pr[i]=Math.min(.99,e.loaded/e.total);show()}};
+x.onload=function(){pr[i]=1;show();tt[i]=x.status<400?x.responseText:'';ok()};
+x.onerror=function(){pr[i]=1;show();tt[i]='';ok()};
+x.send();
+});
+}
+Promise.all(L.map(function(_,i){return get(i)})).then(function(){
+for(var i=0;i<tt.length;i++){
+var s=document.createElement('script');
+s.text=tt[i];
+document.body.appendChild(s);
+}
+bar.style.width='100%';tx.textContent='100%';
+requestAnimationFrame(function(){ld.style.display='none'});
+});
+}
+document.getElementById('wgcx').addEventListener('click',function(){
+document.getElementById('wgm').style.display='none';
+wgGo();
+});
+</script>
+<script>
+(function(){
+if('serviceWorker' in navigator){
+window.addEventListener('load',function(){
+navigator.serviceWorker.register('sw.js').catch(function(){});
+});
+}
+var de=document.documentElement;
+function fs(e){
+if(document.fullscreenElement||document.webkitFullscreenElement)return;
+if(e&&e.target&&e.target.closest&&e.target.closest('#fs'))return;
+var r=de.requestFullscreen||de.webkitRequestFullscreen;
+if(!r)return;
+try{
+var p=r.call(de);
+if(p&&p.catch)p.catch(function(){});
+}catch(x){}
+}
+['click','touchend','pointerup','keydown'].forEach(function(n){
+document.addEventListener(n,fs,true);
+});
+var m=document.getElementById('apkm');
+var k='apkm_hide';
+function today(){
+var d=new Date();
+return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+}
+function hidden(){
+try{return localStorage.getItem(k)===today();}catch(x){return false;}
+}
+function close(){
+if(document.getElementById('apkcb').checked){
+try{localStorage.setItem(k,today());}catch(x){}
+}
+m.style.display='none';
+}
+if(!hidden())m.style.display='flex';
+document.getElementById('apkb1').addEventListener('click',close);
+document.getElementById('apkb2').addEventListener('click',close);
+['touchstart','pointerdown','mousedown'].forEach(function(n){
+m.addEventListener(n,function(e){e.stopPropagation();});
+});
+function lockL(){
+try{
+var o=screen.orientation;
+if(o&&o.lock){
+var p=o.lock('landscape');
+if(p&&p.catch)p.catch(function(){});
+}
+}catch(x){}
+}
+document.addEventListener('fullscreenchange',lockL);
+document.addEventListener('webkitfullscreenchange',lockL);
+['click','touchend','pointerup'].forEach(function(n){
+document.addEventListener(n,lockL,true);
+});
+lockL();
+function fsDone(){
+if(document.fullscreenElement||document.webkitFullscreenElement)de.classList.add('fsd');
+}
+document.addEventListener('fullscreenchange',fsDone);
+document.addEventListener('webkitfullscreenchange',fsDone);
+})();
+</script>
+</body>
+</html>
