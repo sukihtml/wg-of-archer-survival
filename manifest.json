@@ -1,14 +1,22 @@
 {
-  "name": "A. WOAS",
+  "name": "WG of Archer Survival",
   "short_name": "A. WOAS",
   "description": "Developer: Wangsaf Gaming Yt",
   "lang": "id",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "landscape",
   "background_color": "#0c1220",
   "theme_color": "#0c1220",
+  "categories": [
+    "games"
+  ],
   "icons": [
     {
       "src": "Profil/192.png",
