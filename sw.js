@@ -1,4 +1,4 @@
-const CACHE = "wg-archer-v10";
+const CACHE = "wg-archer-v11";
 
 const ASSETS = [
   "./",
