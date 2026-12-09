@@ -2,7 +2,7 @@
 const cv=document.getElementById('c');let g=GX.init(cv);
 const PI=Math.PI,TAU=PI*2,M=Math;
 let W,H,sc,VW,VH,GY,dd,T=0,DT=.016,cam=0,shake=0,gBg,gFg,gGr;
-const STK='pemanah_set_v1',STM={gq:2,fp:2,fl:5,wa:1,bg:5,pt:2,hu:1,ld:1},ST={gq:2,fp:2,fl:0,wa:0,bg:0,pt:2,hu:0,ld:1},GQC=[.6,.95,1.6],FPI=[29.5,13.5,0];
+const STK='pemanah_set_v1',STM={gq:2,fp:2,fl:5,wa:1,bg:5,pt:2,hu:1,ld:1},ST={gq:0,fp:0,fl:0,wa:0,bg:0,pt:0,hu:0,ld:1},GQC=[.6,.85,1.25],FPI=[29.5,13.5,13.5];
 let dq=1,dqG=-1,LZ=0;
 try{const o=JSON.parse(localStorage.getItem(STK)||'null');if(!o&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)){ST.gq=0;ST.fp=0;ST.pt=0}if(o){for(const k in STM)if(o[k]!=null)ST[k]=M.max(0,M.min(STM[k],o[k]|0));if(o.pt==null)ST.pt=ST.gq}}catch(x){}
 function rs(){

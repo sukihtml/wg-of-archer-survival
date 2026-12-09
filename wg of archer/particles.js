@@ -69,7 +69,7 @@ return r;
 }
 
 const P=[],A=[],FXA={fl:0,fc:'255,255,255',sa:0};
-const PCX=[60,110,420],PKC=()=>PCX[ST.pt]*(LZ>1?.5:1)|0;
+const PCX=[40,80,250],PKC=()=>PCX[ST.pt]*(LZ>1?.5:1)|0;
 function sp(t,x,y,vx,vy,l,r,c,gv,dg){
 if(P.length>(ST.pt<2?PKC()-10:LZ>1?100:160)&&t!=2&&t!=4)return;
 if(LZ>1&&t!=2&&t!=4&&M.random()>.6)return;

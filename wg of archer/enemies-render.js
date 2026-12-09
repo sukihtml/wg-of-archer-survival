@@ -12,9 +12,9 @@ if(s.hf>0)gl('r',s.x,s.y-30,34,s.hf*2.6);
 function uxSm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
 function uxT(x0,y0,x1,y1,r0,r1,c){
 const dx=x1-x0,dy=y1-y0,d=M.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d;
-g.fillStyle=c;g.beginPath();
-g.moveTo(x0+nx*r0,y0+ny*r0);g.lineTo(x1+nx*r1,y1+ny*r1);g.lineTo(x1-nx*r1,y1-ny*r1);g.lineTo(x0-nx*r0,y0-ny*r0);g.closePath();
-g.moveTo(x0+r0,y0);g.arc(x0,y0,r0,0,TAU,true);g.moveTo(x1+r1,y1);g.arc(x1,y1,r1,0,TAU,true);g.fill();
+g.fillStyle=c;g.beginPath();g.moveTo(x0+nx*r0,y0+ny*r0);g.lineTo(x1+nx*r1,y1+ny*r1);g.lineTo(x1-nx*r1,y1-ny*r1);g.lineTo(x0-nx*r0,y0-ny*r0);g.closePath();g.fill();
+g.beginPath();g.arc(x0,y0,r0,0,TAU);g.fill();
+g.beginPath();g.arc(x1,y1,r1,0,TAU);g.fill();
 }
 function uxM(e,sn,ph,id,sw,hb){
 return{y:(1-M.abs(M.sin(ph)))*hb*sn+id*.35,pt:M.sin(ph*2-.5)*.03*sn,ct:M.sin(ph-.6)*.08*sn,hd:M.sin(ph*2-1.3)*.04*sn,br:M.sin(T*2.1+e.id*2)*(1-sn*.7),ar:-M.sin(ph-.55)*sn};

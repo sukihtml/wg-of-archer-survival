@@ -591,7 +591,6 @@ const s=src.s[k],e=k+1<src.ns?src.s[k+1]:src.n;
 strokeLine(src.x,s,e,src.cl[k],hw,cap,join,ml);
 }
 };
-if(tr&&cplx){sten(c,2,gen,rg);return}
 need(c,est,est*4,null,rg);
 gen();
 }

@@ -23,7 +23,7 @@ if(mn>mmCn){mmCn=mn;sv.coins+=50;save();ban('+50 koin  -  Menit '+mn+' selesai  
 spT-=dt;
 if(spT>0)return;
 spT=.5;
-const cap=M.min(60,30+mn*4),hm=6*(1+mmTi/60*.6),dmk=3*(1+mmTi/120);
+const cap=M.min(30,20+mn*2),hm=6*(1+mmTi/60*.6),dmk=3*(1+mmTi/120);
 for(let n=0;n<3&&E.length<cap;n++){
 const r=M.random(),t=r<.4?0:r<.7?1:r<.82?2:r<.92?4:5,s=M.random()<.5?-1:1;
 mkE(t,s<0?cam-70-rnd(0,380):cam+VW+70+rnd(0,380));
