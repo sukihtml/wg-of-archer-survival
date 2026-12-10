@@ -1,4 +1,4 @@
-const CACHE = "wg-archer-v11";
+const CACHE = "wg-archer-v13";
 
 const ASSETS = [
   "./",
@@ -28,6 +28,7 @@ const ASSETS = [
   "wg of archer/audio.js",
   "wg of archer/main.js",
   "wg of archer/online.js",
+  "wg of archer/bg/Loading screen.mp4",
   "wg of archer/bg/arF.png",
   "wg of archer/bg/arG.png",
   "wg of archer/bg/arN.png",
@@ -67,6 +68,49 @@ const ASSETS = [
   "Profil/512.png"
 ];
 
+function rangeOf(range, size) {
+  const m = /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+  if (!m || (m[1] === "" && m[2] === "")) return null;
+  let start;
+  let end;
+  if (m[1] === "") {
+    start = Math.max(size - parseInt(m[2], 10), 0);
+    end = size - 1;
+  } else {
+    start = parseInt(m[1], 10);
+    end = m[2] === "" ? size - 1 : Math.min(parseInt(m[2], 10), size - 1);
+  }
+  if (start > end || start >= size) return null;
+  return { start: start, end: end };
+}
+
+function serveVideo(req) {
+  return caches.match(req.url).then(function (hit) {
+    if (!hit) return fetch(req);
+    const range = req.headers.get("range");
+    if (!range) return hit;
+    return hit.blob().then(function (blob) {
+      const size = blob.size;
+      const r = rangeOf(range, size);
+      if (!r) {
+        return new Response("", {
+          status: 416,
+          headers: { "Content-Range": "bytes */" + size }
+        });
+      }
+      return new Response(blob.slice(r.start, r.end + 1), {
+        status: 206,
+        statusText: "Partial Content",
+        headers: {
+          "Content-Type": hit.headers.get("Content-Type") || "video/mp4",
+          "Content-Length": String(r.end - r.start + 1),
+          "Content-Range": "bytes " + r.start + "-" + r.end + "/" + size
+        }
+      });
+    });
+  });
+}
+
 self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(CACHE).then(function (c) {
@@ -98,13 +142,17 @@ self.addEventListener("fetch", function (e) {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (/\.(mp4|webm)$/i.test(url.pathname)) {
+    e.respondWith(serveVideo(req));
+    return;
+  }
   const isImg = /\.(png|jpg|jpeg|webp|svg|ico)$/i.test(url.pathname);
   if (isImg) {
     e.respondWith(
       caches.match(req).then(function (hit) {
         if (hit) return hit;
         return fetch(req).then(function (res) {
-          if (res && res.ok) {
+          if (res && res.status === 200) {
             const copy = res.clone();
             caches.open(CACHE).then(function (c) { c.put(req, copy); });
           }
@@ -116,7 +164,7 @@ self.addEventListener("fetch", function (e) {
   }
   e.respondWith(
     fetch(req).then(function (res) {
-      if (res && res.ok) {
+      if (res && res.status === 200) {
         const copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); });
       }

@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#0c1220">
 <title>wg of archer survival 8.0</title>
 <meta property="og:type" content="website">
-<meta property="og:title" content="WG of Archer Survival">
+<meta property="og:title" content="WG of Archer Survival Versi 8.0">
 <meta property="og:description" content="Developer: Wangsaf Gaming Yt">
 <meta property="og:image" content="https://i.ibb.co.com/RGpXbSXr/20261028-190444.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,23 +24,22 @@
 #apkm .apkb:active{transform:scale(.97)}
 #apkm .apkl{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px 0 0;font-size:14px;font-weight:600;color:#4a4d52;cursor:pointer;user-select:none;-webkit-user-select:none}
 #apkm .apkl input{position:static;display:inline-block;width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:#5a5d63;opacity:1}
-#lsm{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#0c1220;color:#fff;text-align:center;font-family:system-ui,-apple-system,sans-serif;touch-action:none}
+#lsm{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100004;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box;background:#0c1220;color:#fff;text-align:center;font-family:system-ui,-apple-system,sans-serif;touch-action:none}
 #lsm .kp{width:84px;height:84px;animation:lsr 2.2s ease-in-out infinite}
 #lsm b{font-size:19px;font-weight:800;line-height:1.35}
 #lsm span{font-size:14px;font-weight:500;line-height:1.5;opacity:.7}
 @keyframes lsr{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(-90deg)}}
 @media (orientation:portrait){#lsm{display:flex}}
+#vid{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100003;display:none;align-items:flex-end;justify-content:center;overflow:hidden;background:#0c1220;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#vid video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none;background:#0c1220}
+#vid b{position:relative;margin:0 0 calc(env(safe-area-inset-bottom,0px) + 7vh);font-family:system-ui,-apple-system,sans-serif;font-size:clamp(15px,5vh,26px);font-weight:800;letter-spacing:.6px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);animation:vtp 1.6s ease-in-out infinite}
+@keyframes vtp{0%,100%{opacity:1}50%{opacity:.4}}
+@media (orientation:landscape){#vid{display:flex}}
 #ldg{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100001;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#0c1220;color:#fff;font-family:system-ui,-apple-system,sans-serif}
 #ldg b{font-size:18px;font-weight:800}
 #ldg .ldb{width:min(260px,70vw);height:8px;border-radius:8px;background:rgba(255,255,255,.15);overflow:hidden}
 #ldg .ldb i{display:block;width:0;height:100%;background:#f3b63f;border-radius:8px}
 #ldg span{font-size:14px;font-weight:600;opacity:.8}
-#wgm{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100002;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.6);box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-#wgm .wgc{width:100%;max-width:380px;box-sizing:border-box;padding:24px 20px 20px;border-radius:28px;background:#e2e2e2;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.45)}
-#wgm p{margin:0 0 10px;font-size:15px;font-weight:700;line-height:1.4;color:#2b2d31}
-#wgm .wgb{display:block;box-sizing:border-box;width:100%;margin:0 0 18px;padding:15px 12px;border-radius:14px;background:linear-gradient(135deg,#7a7e84,#575a60);color:#fff;font-size:14px;font-weight:800;text-align:center;text-decoration:none;cursor:pointer;box-shadow:0 6px 14px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;word-break:break-all}
-#wgm .wgb:active{transform:scale(.97)}
-#wgm .wgx{margin:0;background:linear-gradient(135deg,#b33a4a,#8c2433);text-transform:uppercase;letter-spacing:.6px}
 html.fsd #fs{display:none}
 @media (display-mode:fullscreen),(display-mode:standalone){#fs{display:none}}
 </style>
@@ -81,43 +80,79 @@ html.fsd #fs{display:none}
 <div id="nm"><div class="nc"><b>Buat Nama Pemain</b><span>Nama ini akan tampil di leaderboard.</span><input id="ni" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Ketik namamu"><i id="ne"></i><div id="nb">Mulai</div></div></div>
 <div id="of"><i class="kd"></i><b>Gagal terhubung ke server</b><div id="oft">Main Mode Latihan (Offline)</div></div>
 <div id="apkm"><div class="apkc"><b class="apkt">Tetap main di browser atau download APK?</b><div class="apkb" id="apkb1">Tetap di browser</div><a class="apkb" id="apkb2" href="https://www.mediafire.com/file/oncv6b55oniqapy/A.+WOAS_1.apk/file" target="_blank" rel="noopener">Download</a><label class="apkl"><input type="checkbox" id="apkcb"><span>Jangan tampilkan lagi hari ini</span></label></div></div>
-<div id="lsm"><i class="kp"></i><b>Putar HP ke mode lanskap</b><span>Game ini hanya bisa dimainkan secara lanskap.</span></div>
-<div id="wgm"><div class="wgc"><p>Ingin bermain woas yang lancar di hp kentang dan bisa mabar? Klik link dibawah</p><a class="wgb" href="https://woas-old.edgeone.dev" target="_blank" rel="noopener">https://woas-old.edgeone.dev</a><p>Ingin bermain tic tac toe pro bisa mabar? Klik link dibawah</p><a class="wgb" href="https://tttpro.edgeone.dev" target="_blank" rel="noopener">https://tttpro.edgeone.dev</a><div class="wgb wgx" id="wgcx">Cancel</div></div></div>
+<div id="lsm"><i class="kp"></i><b>Ketuk di mana saja untuk full screen</b><span>Game ini hanya bisa dimainkan secara lanskap.</span></div>
 <div id="ldg"><b>Memuat game</b><div class="ldb"><i></i></div><span>0%</span></div>
+<div id="vid"><video id="vv" src="wg of archer/bg/Loading screen.mp4" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture></video><b>Ketuk untuk mulai</b></div>
 <script>
-function wgGo(){
-var L=['wg of archer/gl2d.js','wg of archer/core.js','wg of archer/input.js','wg of archer/particles.js','wg of archer/player.js','wg of archer/projectiles.js','wg of archer/character.js','wg of archer/spear.js','wg of archer/game-state.js','wg of archer/fitur.js','wg of archer/enemies.js','wg of archer/squad.js','wg of archer/squad-render.js','wg of archer/enemies-render.js','wg of archer/hud.js','wg of archer/duel.js','wg of archer/pvp.js','wg of archer/combo.js','wg of archer/world.js','wg of archer/menu.js','wg of archer/audio.js','wg of archer/main.js','wg of archer/online.js'];
+(function(){
+var L=['wg of archer/log.js','wg of archer/gl2d.js','wg of archer/core.js','wg of archer/input.js','wg of archer/particles.js','wg of archer/player.js','wg of archer/projectiles.js','wg of archer/character.js','wg of archer/spear.js','wg of archer/game-state.js','wg of archer/fitur.js','wg of archer/enemies.js','wg of archer/squad.js','wg of archer/squad-render.js','wg of archer/enemies-render.js','wg of archer/hud.js','wg of archer/duel.js','wg of archer/pvp.js','wg of archer/combo.js','wg of archer/world.js','wg of archer/menu.js','wg of archer/audio.js','wg of archer/main.js','wg of archer/online.js'];
 var bar=document.querySelector('#ldg .ldb i'),tx=document.querySelector('#ldg span'),ld=document.getElementById('ldg');
-var pr=L.map(function(){return 0}),tt=[];
-function show(){
-var s=0;for(var i=0;i<pr.length;i++)s+=pr[i];
-var v=Math.min(100,Math.round(s/L.length*100));
+var started=0,done=0;
+var hd=document.head;
+if(location.protocol!=='file:')for(var i=0;i<L.length;i++){
+var pl=document.createElement('link');
+pl.rel='preload';pl.as='script';pl.href=encodeURI(L[i]);
+hd.appendChild(pl);
+}
+function tick(){
+done++;
+var v=Math.round(done/L.length*100);
 bar.style.width=v+'%';tx.textContent=v+'%';
+if(done>=L.length)requestAnimationFrame(function(){ld.parentNode&&ld.parentNode.removeChild(ld)});
 }
-function get(i){
-return new Promise(function(ok){
-var x=new XMLHttpRequest();
-x.open('GET',encodeURI(L[i]));
-x.onprogress=function(e){if(e.lengthComputable&&e.total){pr[i]=Math.min(.99,e.loaded/e.total);show()}};
-x.onload=function(){pr[i]=1;show();tt[i]=x.status<400?x.responseText:'';ok()};
-x.onerror=function(){pr[i]=1;show();tt[i]='';ok()};
-x.send();
-});
-}
-Promise.all(L.map(function(_,i){return get(i)})).then(function(){
-for(var i=0;i<tt.length;i++){
+function wgGo(){
+if(started)return;started=1;
+ld.style.display='flex';
+var fr=document.createDocumentFragment();
+for(var i=0;i<L.length;i++){
 var s=document.createElement('script');
-s.text=tt[i];
-document.body.appendChild(s);
+s.async=false;
+s.src=encodeURI(L[i]);
+s.onload=s.onerror=tick;
+fr.appendChild(s);
 }
-bar.style.width='100%';tx.textContent='100%';
-requestAnimationFrame(function(){ld.style.display='none'});
-});
+document.body.appendChild(fr);
 }
-document.getElementById('wgcx').addEventListener('click',function(){
-document.getElementById('wgm').style.display='none';
+var vd=document.getElementById('vid'),vv=document.getElementById('vv');
+if(!vd||!vv){wgGo();return}
+var mq=window.matchMedia?window.matchMedia('(orientation:landscape)'):null;
+var gone=0;
+vv.muted=true;
+vv.defaultMuted=true;
+function play(){
+if(gone||document.hidden)return;
+if(mq&&!mq.matches){vv.pause();return}
+var p=vv.play();
+if(p&&p.catch)p.catch(function(){});
+}
+function key(e){
+if(e.key==='Enter'||e.key===' ')end();
+}
+function end(){
+if(gone)return;
+gone=1;
+document.removeEventListener('keydown',key,true);
+document.removeEventListener('visibilitychange',play);
+if(mq){
+if(mq.removeEventListener)mq.removeEventListener('change',play);
+else if(mq.removeListener)mq.removeListener(play);
+}
+vv.pause();
+vv.removeAttribute('src');
+vv.load();
+vd.parentNode&&vd.parentNode.removeChild(vd);
 wgGo();
-});
+}
+vd.addEventListener('click',end);
+vd.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('keydown',key,true);
+document.addEventListener('visibilitychange',play);
+if(mq){
+if(mq.addEventListener)mq.addEventListener('change',play);
+else if(mq.addListener)mq.addListener(play);
+}
+play();
+})();
 </script>
 <script>
 (function(){
@@ -127,19 +162,43 @@ navigator.serviceWorker.register('sw.js').catch(function(){});
 });
 }
 var de=document.documentElement;
-function fs(e){
-if(document.fullscreenElement||document.webkitFullscreenElement)return;
-if(e&&e.target&&e.target.closest&&e.target.closest('#fs'))return;
-var r=de.requestFullscreen||de.webkitRequestFullscreen;
-if(!r)return;
+var PS={capture:true,passive:true};
+function isFs(){return document.fullscreenElement||document.webkitFullscreenElement}
+var rq=de.requestFullscreen||de.webkitRequestFullscreen;
+var so=screen.orientation,lockOk=!!(so&&so.lock),lockAt=0,locked=0;
+function lockL(){
+if(!lockOk||locked)return;
+var n=Date.now();
+if(n-lockAt<2000)return;
+lockAt=n;
 try{
-var p=r.call(de);
+var p=so.lock('landscape');
+if(p&&p.then)p.then(function(){locked=1},function(){});
+else locked=1;
+}catch(x){lockOk=0}
+}
+function fs(e){
+if(isFs()||!rq)return;
+if(e&&e.target&&e.target.closest&&e.target.closest('#fs'))return;
+try{
+var p=rq.call(de);
 if(p&&p.catch)p.catch(function(){});
 }catch(x){}
 }
+function tap(e){
+if(!isFs())fs(e);
+if(!locked)lockL();
+}
 ['click','touchend','pointerup','keydown'].forEach(function(n){
-document.addEventListener(n,fs,true);
+document.addEventListener(n,tap,PS);
 });
+function fsc(){
+locked=0;lockAt=0;
+if(isFs()){de.classList.add('fsd');lockL()}
+}
+document.addEventListener('fullscreenchange',fsc);
+document.addEventListener('webkitfullscreenchange',fsc);
+lockL();
 var m=document.getElementById('apkm');
 var k='apkm_hide';
 function today(){
@@ -153,34 +212,18 @@ function close(){
 if(document.getElementById('apkcb').checked){
 try{localStorage.setItem(k,today());}catch(x){}
 }
-m.style.display='none';
+m.parentNode&&m.parentNode.removeChild(m);
 }
-if(!hidden())m.style.display='flex';
+if(hidden()){
+m.parentNode.removeChild(m);
+}else{
+m.style.display='flex';
 document.getElementById('apkb1').addEventListener('click',close);
 document.getElementById('apkb2').addEventListener('click',close);
 ['touchstart','pointerdown','mousedown'].forEach(function(n){
-m.addEventListener(n,function(e){e.stopPropagation();});
+m.addEventListener(n,function(e){e.stopPropagation();},{passive:true});
 });
-function lockL(){
-try{
-var o=screen.orientation;
-if(o&&o.lock){
-var p=o.lock('landscape');
-if(p&&p.catch)p.catch(function(){});
 }
-}catch(x){}
-}
-document.addEventListener('fullscreenchange',lockL);
-document.addEventListener('webkitfullscreenchange',lockL);
-['click','touchend','pointerup'].forEach(function(n){
-document.addEventListener(n,lockL,true);
-});
-lockL();
-function fsDone(){
-if(document.fullscreenElement||document.webkitFullscreenElement)de.classList.add('fsd');
-}
-document.addEventListener('fullscreenchange',fsDone);
-document.addEventListener('webkitfullscreenchange',fsDone);
 })();
 </script>
 </body>
