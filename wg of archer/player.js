@@ -217,10 +217,9 @@ function ulUp(dt){
 if(SPC){p.ut-=dt;spRain(dt);return}
 p.ut-=dt;p.us-=dt;
 while(p.us<=0){
-p.us+=.03;
+p.us+=ST.gq?.055:.06;
 const ev=evl();
-A.push({x:rnd(cam-30,cam+VW+30),y:rnd(-160,-40),vx:rnd(-40,40),vy:rnd(650,900),tr:[],st:0,l:0,c:.75,an:PI/2,dm:46*AE[ev].d*gDm()*gUd(),pr:AE[ev].pr,hit:[],ev,ul:1,sp:SPC?1:0});
-if(!SPC&&ev>=4&&M.random()<.55)A.push({x:rnd(cam-30,cam+VW+30),y:rnd(-220,-40),vx:rnd(-60,60),vy:rnd(700,980),tr:[],st:0,l:0,c:.8,an:PI/2,dm:0,pr:0,hit:[],ev,ul:1,vf:1});
+A.push({x:rnd(cam-30,cam+VW+30),y:rnd(-160,-40),vx:rnd(-40,40),vy:rnd(650,900),tr:[],st:0,l:0,c:.75,an:PI/2,dm:(ST.gq?84:92)*AE[ev].d*gDm()*gUd(),pr:AE[ev].pr,hit:[],ev,ul:1,sp:SPC?1:0});
 }
 if(!SPC&&evl()==4)uSt(dt);
 if(!SPC&&evl()==5)nUs(dt);

@@ -72,7 +72,7 @@ const st=plEl.scrollTop;
 plEl.className='pf';
 const bn=[0,1,2].map(i=>'<div class="po bn'+i+(pf.bn==i?' on':'')+'" data-o="bn:'+i+'"></div>').join('');
 const av=[0,1,2].map(i=>'<div class="po av'+(pf.av==i?' on':'')+'" data-o="av:'+i+'">'+avTag(i)+'</div>').join('');
-plEl.innerHTML='<div class="pv"><div class="av"></div><span></span></div><div class="pq">Nama</div><input id="pi" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Pemain"><div class="pq">Banner</div><div class="pr">'+bn+'</div><div class="pq">Profil</div><div class="pr">'+av+'</div>';
+plEl.innerHTML='<div class="pv"><div class="av"></div><span></span></div><div class="pc"><div class="pq">Nama</div><input id="pi" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Pemain"><div class="pq">Banner</div><div class="pr">'+bn+'</div><div class="pq">Profil</div><div class="pr">'+av+'</div></div>';
 plEl.querySelector('#pi').value=pf.nm;
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
@@ -173,6 +173,7 @@ document.body.classList.toggle('of',!!v&&!trOn);
 if(v&&!inMenu&&!paused&&!trOn)tp();
 }
 function ofChk(){
+if(/^(localhost|127(\.\d+){3}|\[::1\])$/.test(location.hostname)||/\.localhost$/.test(location.hostname)){ofFail=0;ofSet(0);return}
 if(!/^https?:/.test(location.protocol)){ofFail=0;ofSet(navigator.onLine?0:1);return}
 if(!navigator.onLine)ofFail=M.max(ofFail,1);
 fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(()=>{ofFail=0;ofSet(0)}).catch(()=>{ofFail++;if(ofFail>=2)ofSet(1)});
@@ -378,7 +379,7 @@ sv.eq.push(i);
 save();mOt();
 }
 const FLT=['none','brightness(1.12) contrast(1.08) saturate(1.25)','sepia(.35) saturate(1.3) hue-rotate(-8deg)','contrast(1.25) saturate(1.15)','grayscale(1)','none'];
-const SO=[['gq','Grafik',['Rendah','Sedang','Tinggi']],['pt','Partikel',['Minimum','Sedang','Maksimum']],['fp','FPS',['30','60','Maks']],['fl','Filter',['Normal','Cerah','Hangat','Kontras','Hitam Putih','Shadow']],['bg','Background',['Normal','Arena','Gelap','Gurun','Salju','Gunung Berapi']],['hu','Info FPS / CPU / GPU',['Mati','Nyala']],['ld','Pemulihan FPS otomatis (Loading...)',['Mati','Nyala']]];
+const SO=[['gq','Grafik',['Rendah','Sedang','Tinggi']],['pt','Partikel',['Minimum','Sedang','Maksimum']],['fp','FPS',['30','60','Maks']],['bg','Background',['Normal','Arena','Gelap','Gurun','Salju','Gunung Berapi']],['hu','Info FPS / CPU / GPU',['Mati','Nyala']],['ld','Pemulihan FPS otomatis (Loading...)',['Mati','Nyala']]];
 const WAL='https://www.mediafire.com/file/oncv6b55oniqapy/A.+WOAS_1.apk/file';
 let waP=0;
 function stApply(){

@@ -87,7 +87,7 @@ bg();fxDomBg();
 g.save();g.translate(-cam+(M.random()-.5)*shake,(M.random()-.5)*shake);
 fgS=1;ground();fgS=0;fxDomGr();
 slOn();
-const cl=ST.gq<2||LZ>1,cx0=cam-260,cx1=cam+VW+260;let ecN=0;
+const cl=ST.gq<2||LZ>1,cx0=cam-110,cx1=cam+VW+110;let ecN=0;
 for(const s of S)if(!s.dead&&!(cl&&(s.x<cx0||s.x>cx1)))qDraw(s,drawS);
 for(const e of E)if(!(cl&&(e.x<cx0||e.x>cx1))&&(LZ<2||ecN++<26))qDraw(e,drawEn);
 slOff();

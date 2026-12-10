@@ -294,7 +294,7 @@ PB.prototype.scl=function(){const m=this.m;return M.sqrt(M.abs(m[0]*m[3]-m[1]*m[
 PB.prototype.quad=function(cx,cy,x,y){
 if(!this.cont(cx,cy)){}
 const m=this.m,i=(this.n-1)*2,x0=this.x[i],y0=this.x[i+1],x1=m[0]*cx+m[2]*cy+m[4],y1=m[1]*cx+m[3]*cy+m[5],x2=m[0]*x+m[2]*y+m[4],y2=m[1]*x+m[3]*y+m[5];
-const d=M.abs(x0-2*x1+x2)+M.abs(y0-2*y1+y2),n=M.max(1,M.min(48,M.ceil(M.sqrt(d*1.2))));
+const d=M.abs(x0-2*x1+x2)+M.abs(y0-2*y1+y2),n=M.max(1,M.min(48,M.ceil(M.sqrt(d*(window.LOQ?.4:1.2)))));
 for(let k=1;k<=n;k++){
 const t=k/n,u=1-t,a=u*u,b=2*u*t,c=t*t;
 this.add(a*x0+b*x1+c*x2,a*y0+b*y1+c*y2);
@@ -304,7 +304,7 @@ this.lx=x;this.ly=y;
 PB.prototype.bez=function(ax,ay,bx,by,x,y){
 this.cont(ax,ay);
 const m=this.m,i=(this.n-1)*2,x0=this.x[i],y0=this.x[i+1],x1=m[0]*ax+m[2]*ay+m[4],y1=m[1]*ax+m[3]*ay+m[5],x2=m[0]*bx+m[2]*by+m[4],y2=m[1]*bx+m[3]*by+m[5],x3=m[0]*x+m[2]*y+m[4],y3=m[1]*x+m[3]*y+m[5];
-const d=M.max(M.abs(x0-2*x1+x2)+M.abs(y0-2*y1+y2),M.abs(x1-2*x2+x3)+M.abs(y1-2*y2+y3)),n=M.max(1,M.min(64,M.ceil(M.sqrt(d*2))));
+const d=M.max(M.abs(x0-2*x1+x2)+M.abs(y0-2*y1+y2),M.abs(x1-2*x2+x3)+M.abs(y1-2*y2+y3)),n=M.max(1,M.min(64,M.ceil(M.sqrt(d*(window.LOQ?.7:2)))));
 for(let k=1;k<=n;k++){
 const t=k/n,u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,e=t*t*t;
 this.add(a*x0+b*x1+c*x2+e*x3,a*y0+b*y1+c*y2+e*y3);
@@ -315,7 +315,7 @@ PB.prototype.ellipse=function(cx,cy,rx,ry,rot,a0,a1,ccw){
 let d=a1-a0;
 if(!ccw){if(d>=TAU)d=TAU;else{d%=TAU;if(d<0)d+=TAU}}
 else{if(d<=-TAU)d=-TAU;else{d%=TAU;if(d>0)d-=TAU}}
-const R=M.max(rx,ry)*this.scl(),da=2*M.acos(M.max(-1,1-.18/M.max(R,.0001))),n=M.max(1,M.min(160,M.max(M.ceil(M.abs(d)/da),M.ceil(M.abs(d)/(PI/2))))),cr=M.cos(rot),sr=M.sin(rot);
+const R=M.max(rx,ry)*this.scl(),da=2*M.acos(M.max(-1,1-(window.LOQ?.6:.18)/M.max(R,.0001))),n=M.max(1,M.min(160,M.max(M.ceil(M.abs(d)/da),M.ceil(M.abs(d)/(PI/2))))),cr=M.cos(rot),sr=M.sin(rot);
 let px=0,py=0;
 for(let k=0;k<=n;k++){
 const a=a0+d*k/n,ex=M.cos(a)*rx,ey=M.sin(a)*ry;

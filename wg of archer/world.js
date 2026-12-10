@@ -46,10 +46,10 @@ const RL=[
 {n:18,q:17,sp:520,sv:260,ln:14,lv:16,al:.16,lw:1,sl:.22,ey:1,o:0}
 ];
 function rain(){
-if(!RN||ST.gq<2)return;
+if(!RN||ST.pt<2)return;
 const w=VW+120;
 for(const R of RL){
-const n=R.n+ST.gq*R.q,ey=GY*R.ey;
+const n=R.n+ST.pt*R.q,ey=GY*R.ey;
 g.strokeStyle='rgba(196,200,238,'+R.al+')';g.lineWidth=R.lw;g.beginPath();
 for(let i=0;i<n;i++){
 const sp=R.sp+hs(i+R.o+840)*R.sv,ln=R.ln+hs(i+R.o+850)*R.lv,x=((hs(i+R.o+800)*w+T*sp*R.sl)%w+w)%w-60,y=((hs(i+R.o+820)*ey+T*sp)%ey+ey)%ey;
@@ -252,7 +252,7 @@ rain();
 }
 function splash(){
 if(!RN)return;
-const n=12+ST.gq*14,w=VW+120,sd=.38,hits=[];
+const n=12+ST.pt*14,w=VW+120,sd=.38,hits=[];
 g.save();g.lineWidth=1;g.lineCap='round';
 g.strokeStyle='rgba(196,200,238,.2)';g.beginPath();
 for(let i=0;i<n;i++){
@@ -303,7 +303,7 @@ g.fillStyle='rgba(230,250,220,'+a*.9+')';g.fillRect(x-.6,y-.6,1.2,1.2);
 }
 
 function fxGr(){
-if(ST.gq<2)return;
+if(ST.pt<2)return;
 const u=p.ut>0;
 if(!u&&FXA.sa<=0)return;
 const ec=AE[evl()].c;
@@ -332,12 +332,11 @@ if(u&&!SPC&&evl()==4)fxSky();
 if(u&&!SPC&&evl()==5)nSky();
 }
 function fxTop(){
-if(ST.gq<2)return;
 const e=AE[evl()];
 if(p.ut>0){
 const ak=M.min(1,(UD-p.ut)*4)*M.min(1,p.ut*2.5);
 gl(e.k,p.x,p.y-30,84+M.sin(T*12)*8,.55*ak);
-for(let i=0;i<5;i++){const a=T*5+i*TAU/5;gl(e.k,p.x+M.cos(a)*40,p.y-30+M.sin(a)*40,11,.85*ak)}
+if(ST.pt>1)for(let i=0;i<5;i++){const a=T*5+i*TAU/5;gl(e.k,p.x+M.cos(a)*40,p.y-30+M.sin(a)*40,11,.85*ak,2)}
 }
 if(FXA.sa>0)gl(e.k,p.x+p.f*26,p.y-45,56*(.5+FXA.sa),FXA.sa*1.8);
 }

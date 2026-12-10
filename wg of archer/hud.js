@@ -18,12 +18,9 @@ if(!p.dead&&p.hp<p.mh)bar(p.x,p.y-76,30,p.hp,p.mh,'#d9b878');
 function hud(){
 const x=14,y=14,w=150,r=M.max(0,p.hp/p.mh);
 g.globalAlpha=1;
-if(p.ut>0){
+if(p.ut>0&&ST.gq){
 g.fillStyle='rgba('+AE[evl()].c+','+(.05+.3*M.max(0,(p.ut-UD+.4)/.4))+')';
 g.fillRect(0,0,VW,VH);
-const sg=g.createLinearGradient(0,0,0,VH*.5),sk=M.min(1,(UD-p.ut)*4)*M.min(1,p.ut*2.5),ec=AE[evl()].c;
-sg.addColorStop(0,'rgba('+ec+','+.4*sk+')');sg.addColorStop(1,'rgba('+ec+',0)');
-g.fillStyle=sg;g.fillRect(0,0,VW,VH*.5);
 }
 if(FXA.fl>0){g.fillStyle='rgba('+FXA.fc+','+FXA.fl+')';g.fillRect(0,0,VW,VH)}
 g.fillStyle='rgba(8,10,16,.55)';g.fillRect(x-1,y-1,w+2,9);
@@ -112,4 +109,3 @@ g.fillStyle=WV.n>rb&&!mmOn?'rgba(255,212,90,'+k+')':'rgba(235,225,210,'+.6*k+')'
 g.fillText(duOn?duL2():brOn?'Koin didapat '+brK*20:mmOn?'Koin didapat '+mmCn*50:WV.n>rb?'REKOR BARU!':'Rekor '+sv.hi,VW/2,VH*.4+48);
 }
 }
-

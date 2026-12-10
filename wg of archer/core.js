@@ -2,13 +2,13 @@
 const cv=document.getElementById('c');let g=GX.init(cv);
 const PI=Math.PI,TAU=PI*2,M=Math;
 let W,H,sc,VW,VH,GY,dd,T=0,DT=.016,cam=0,shake=0,gBg,gFg,gGr;
-const STK='pemanah_set_v1',STM={gq:2,fp:2,fl:5,wa:1,bg:5,pt:2,hu:1,ld:1},ST={gq:0,fp:0,fl:0,wa:0,bg:0,pt:0,hu:0,ld:1},GQC=[.6,.85,1.25],FPI=[29.5,13.5,13.5];
+const STK='pemanah_set_v1',STM={gq:2,fp:2,fl:0,wa:1,bg:5,pt:2,hu:1,ld:1},ST={gq:0,fp:0,fl:0,wa:0,bg:0,pt:0,hu:0,ld:1},GQC=[.4,.75,1],FPI=[29.5,13.5,13.5];
 let dq=1,dqG=-1,LZ=0;
 try{const o=JSON.parse(localStorage.getItem(STK)||'null');if(!o&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3)){ST.gq=0;ST.fp=0;ST.pt=0}if(o){for(const k in STM)if(o[k]!=null)ST[k]=M.max(0,M.min(STM[k],o[k]|0));if(o.pt==null)ST.pt=ST.gq}}catch(x){}
 function rs(){
 const oG=GY;
-if(dqG!==ST.gq){dq=1;dqG=ST.gq;LZ=ST.gq==0?1:0;GX.na(0)}
-dd=M.max(.5,M.min(devicePixelRatio||1,GQC[ST.gq])*dq);W=innerWidth;H=innerHeight;
+window.LOQ=ST.gq==0;if(dqG!==ST.gq){dq=1;dqG=ST.gq;LZ=ST.gq==0?1:0;GX.na(ST.gq==0)}
+dd=M.max(.4,M.min(devicePixelRatio||1,GQC[ST.gq])*dq);W=innerWidth;H=innerHeight;
 cv.width=W*dd;cv.height=H*dd;
 sc=M.max(.55,M.min(1.5,H/520,W/600));
 VW=W/sc;VH=H/sc;GY=M.round(VH*.8);
@@ -41,7 +41,7 @@ if(slA){slA=0;g=slO}
 const rnd=(a,b)=>a+M.random()*(b-a);
 const hs=n=>{const s=M.sin(n*127.1+311.7)*43758.5453;return s-M.floor(s)};
 const lr=(a,b,t)=>a+(b-a)*t;
-const QI=[.083,.05,0],QM=new WeakMap();
+const QI=[0,0,0],QM=new WeakMap();
 function qDraw(o,fn){
 const iv=LZ>1?M.max(QI[ST.gq],.1):QI[ST.gq];
 if(!iv){fn(o);return}
