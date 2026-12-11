@@ -12,6 +12,145 @@ const MS=[146.83,164.81,174.61,196,220,233.08,261.63,293.66];
 const MM=[[0,2,4],[4,2,1,0],[2,4,5,4],[7,5,4],[0,1,2,4,2],[4,5,7,5]];
 const BP=[1,0,0,1,1,0,1,0];
 const ct=()=>AU.c.currentTime;
+const MCK='pemanah_mc_v1',MX=30;
+const MC={m:0,i:0,l:[],u:0,el:null,sc:null,cf:null,cg:null,url:null,pt:0,er:0,bad:0,fi:null};
+try{const o=JSON.parse(localStorage.getItem(MCK)||'null');if(o){MC.m=o.m?1:0;MC.i=Math.max(0,o.i|0)}}catch(x){}
+const mcSv=()=>{try{localStorage.setItem(MCK,JSON.stringify({m:MC.m,i:MC.i}))}catch(x){}};
+const mcOn=()=>MC.m==1&&MC.l.length>0;
+const mcEsc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mcDb=()=>new Promise((ok,no)=>{const r=indexedDB.open('pemanah_music',1);r.onupgradeneeded=()=>r.result.createObjectStore('tr',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const mcTx=(m,f)=>mcDb().then(d=>new Promise((ok,no)=>{const tx=d.transaction('tr',m),r=f(tx.objectStore('tr'));tx.oncomplete=()=>{d.close();ok(r.result)};tx.onerror=tx.onabort=()=>{d.close();no(tx.error)}}));
+const mcUiRef=()=>{if(typeof mView!='undefined'&&mView=='s'&&typeof mSt=='function')mSt()};
+function mcEl(){
+if(MC.el)return MC.el;
+const e=new Audio();
+e.preload='auto';
+e.addEventListener('ended',()=>{mcLoad(MC.i+1);mcPoll(1);mcUiRef()});
+e.addEventListener('playing',()=>{MC.er=0});
+e.addEventListener('error',()=>{
+if(!MC.url)return;
+if(++MC.er>MC.l.length){MC.bad=1;return}
+mcLoad(MC.i+1);mcPoll(1);
+});
+MC.el=e;
+return e;
+}
+function mcLoad(i){
+const l=MC.l;
+if(!l.length)return;
+MC.i=((i%l.length)+l.length)%l.length;
+mcSv();
+if(MC.url)URL.revokeObjectURL(MC.url);
+MC.url=URL.createObjectURL(l[MC.i].blob);
+mcEl().src=MC.url;
+}
+function mcStop(){
+const e=MC.el;
+if(!e)return;
+e.pause();
+if(MC.url){URL.revokeObjectURL(MC.url);MC.url=null}
+e.removeAttribute('src');
+}
+function mcConn(){
+const c=AU.c;
+if(!c||!AU.ms||MC.sc||!c.createMediaElementSource)return;
+MC.sc=c.createMediaElementSource(mcEl());
+MC.cf=c.createBiquadFilter();MC.cf.type='lowpass';MC.cf.frequency.value=16000;MC.cf.Q.value=.5;
+MC.cg=c.createGain();MC.cg.gain.value=0;
+MC.sc.connect(MC.cf);MC.cf.connect(MC.cg);MC.cg.connect(AU.ms);
+}
+function mcPoll(f){
+const c=AU.c;
+if(!c||!MC.el&&!mcOn())return;
+const e=mcEl();
+try{mcConn()}catch(x){}
+if(!MC.sc)return;
+const want=mcOn()&&ST.am>0&&!document.hidden&&!MC.bad&&c.state=='running';
+if(!want){if(!e.paused)e.pause();return}
+const now=c.currentTime,gm=inMenu?0:1,dead=gm&&p.dead>0,ps=gm&&paused,hp=gm&&!dead&&p.mh>0?p.hp/p.mh:1;
+MC.cg.gain.setTargetAtTime(AUL[ST.am]*.8*(dead?.25:ps?.55:1)*(AU.dk?AU.dk.gain.value:1),now,.15);
+let cut=16000;
+if(dead)cut=320;else if(ps)cut=650;else if(hp<.35)cut=900*M.pow(17,M.max(0,hp)/.35);
+MC.cf.frequency.setTargetAtTime(cut,now,.3);
+e.loop=MC.l.length==1;
+if(!MC.url)mcLoad(MC.i);
+if(e.paused){
+const n=performance.now();
+if(!f&&n-MC.pt<1000)return;
+MC.pt=n;
+try{const r=e.play();if(r&&r.catch)r.catch(()=>{})}catch(x){}
+}
+}
+function mcKick(){try{mcPoll(1)}catch(x){}}
+async function mcAdd(fs){
+let n=0;
+for(const f of fs){
+if(MC.l.length>=MX)break;
+if(!/^audio\//.test(f.type)&&!/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|weba|webm)$/i.test(f.name))continue;
+const nm=f.name.replace(/\.[^.]+$/,'');
+if(MC.l.some(t=>t.name==nm&&t.size==f.size))continue;
+const t={id:'m'+(++MC.u),name:nm,size:f.size,blob:f};
+try{t.id=await mcTx('readwrite',s=>s.add({name:nm,size:f.size,blob:f}))}catch(x){}
+MC.l.push(t);n++;
+}
+if(n){MC.m=1;MC.bad=0;MC.er=0;mcSv();mcKick()}
+mcUiRef();
+}
+function mcDel(i){
+const t=MC.l[i];
+if(!t)return;
+if(typeof t.id=='number')mcTx('readwrite',s=>s.delete(t.id)).catch(()=>{});
+const cur=i==MC.i;
+MC.l.splice(i,1);
+if(i<MC.i)MC.i--;
+if(cur){mcStop();if(MC.i>=MC.l.length)MC.i=0}
+mcSv();
+mcKick();
+}
+function mcAct(a){
+if(a=='add'){
+if(!MC.fi){
+const e=document.createElement('input');
+e.type='file';e.accept='audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac';e.multiple=true;e.style.display='none';
+e.addEventListener('change',()=>{const fs=[...e.files];e.value='';mcAdd(fs)});
+document.body.appendChild(e);
+MC.fi=e;
+}
+MC.fi.click();
+return;
+}
+const z=a.split(':'),k=z[0],v=+z[1];
+MC.bad=0;MC.er=0;
+if(k=='m'){
+MC.m=v;mcSv();
+if(!v)mcStop();
+}else if(k=='p'){
+MC.m=1;mcStop();MC.i=v;mcSv();
+}else if(k=='d'){
+mcDel(v);
+}else if(k=='n'){
+MC.m=1;mcLoad(MC.i+1);
+}
+mcKick();
+mcUiRef();
+}
+function mcUi(){
+if(!plEl||plEl.className!='st')return;
+const a=[...plEl.querySelectorAll('.pq')].find(e=>e.textContent=='Efek suara');
+if(!a)return;
+let h='<div class="pq">Sumber musik</div><div class="sr"><div class="so'+(MC.m?'':' on')+'" data-mc="m:0">Bawaan</div><div class="so'+(MC.m?' on':'')+'" data-mc="m:1">Musik dari file</div></div>';
+h+='<div class="pq">Musik dari file ('+MC.l.length+'/'+MX+')</div><div class="sr"><div class="so" data-mc="add">+ Tambah musik dari file</div>'+(MC.l.length>1?'<div class="so" data-mc="n:0">Lagu berikutnya</div>':'')+'</div>';
+MC.l.forEach((t,i)=>{
+h+='<div class="sr" style="flex-wrap:nowrap"><div class="so'+(MC.m&&i==MC.i?' on':'')+'" data-mc="p:'+i+'" style="flex:1 1 auto;min-width:0;justify-content:flex-start"><span style="overflow:hidden;text-overflow:ellipsis">'+mcEsc(t.name)+'</span></div><div class="so" data-mc="d:'+i+'" style="flex:0 0 44px">&#10005;</div></div>';
+});
+a.insertAdjacentHTML('beforebegin',h);
+}
+mcTx('readonly',s=>s.getAll()).then(a=>{
+MC.l=a.concat(MC.l);
+if(MC.i>=MC.l.length)MC.i=0;
+mcKick();
+mcUiRef();
+}).catch(()=>{});
 const auRun=()=>!!AU.c&&AU.c.state=='running';
 const auOn=()=>auRun()&&ST.as>0;
 const auOk=(k,ms)=>{const n=performance.now();if(n-(AU.th[k]||0)<(ST.gq<2?ms*1.6:ms))return 0;AU.th[k]=n;return 1};
@@ -626,7 +765,7 @@ let tg=0;
 if(gm&&!p.dead)tg=MU.bs?1:M.min(1,(WV.n-1)/14)*.75+M.min(1,E.length/9)*.2;
 MU.it+=(tg-MU.it)*.12;
 const it=MU.it,dead=gm&&p.dead>0,ps=gm&&paused,hp=gm&&!dead&&p.mh>0?p.hp/p.mh:1;
-AU.mu.gain.setTargetAtTime(AUL[ST.am]*.85*(dead?.25:ps?.55:1),now,.35);
+AU.mu.gain.setTargetAtTime(AUL[ST.am]*.85*(mcOn()?0:1)*(dead?.25:ps?.55:1),now,.35);
 let cut=16000;
 if(dead)cut=320;else if(ps)cut=650;else if(hp<.35)cut=900*M.pow(17,M.max(0,hp)/.35);
 AU.lp.frequency.setTargetAtTime(cut,now,.3);
@@ -636,7 +775,7 @@ n.tg.gain.setTargetAtTime(.05*it,now,.8);
 n.wg.gain.setTargetAtTime(gm?.05-.02*it:.06,now,1.5);
 n.bg.gain.setTargetAtTime(MU.bs?.1:0,now,.6);
 n.dl.frequency.setTargetAtTime(gm?330+520*it+(MU.bs?220:0):360,now,.8);
-if(ST.am>0&&!ps){auSch(now);auAmb(now)}
+if(ST.am>0&&!ps&&!mcOn()){auSch(now);auAmb(now)}
 if(gm&&!dead&&!ps&&hp<.3&&now>=MU.hb){SX.heart();MU.hb=now+.55+hp*3}
 if(gm){
 if(XI.length>MU.xl)SX.drop();
@@ -663,7 +802,7 @@ AU.c=c;
 const ms=c.createGain();ms.gain.value=.9;
 const cp=c.createDynamicsCompressor();
 cp.threshold.value=-14;cp.knee.value=16;cp.ratio.value=5;cp.attack.value=.004;cp.release.value=.2;
-ms.connect(cp);cp.connect(c.destination);
+ms.connect(cp);cp.connect(c.destination);AU.ms=ms;
 AU.sx=c.createGain();AU.sx.gain.value=.9*AUL[ST.as];AU.sx.connect(ms);
 AU.mu=c.createGain();AU.mu.gain.value=0;
 AU.dk=c.createGain();
@@ -886,6 +1025,12 @@ if(f)try{f()}catch(x){}
 };
 
 SO.push(['am','Musik',['Mati','Rendah','Sedang','Tinggi']],['as','Efek suara',['Mati','Rendah','Sedang','Tinggi']]);
+const sm=window.mSt;
+window.mSt=function(){
+const r=sm.apply(this,arguments);
+try{mcUi()}catch(x){}
+return r;
+};
 const ss=window.stSet;
 window.stSet=function(k,v){
 if(k=='am'||k=='as'){
@@ -895,11 +1040,13 @@ return;
 return ss.apply(this,arguments);
 };
 
-const gs=()=>auInit();
+const gs=()=>{auInit();mcKick()};
 for(const ev of['pointerdown','pointerup','touchend','keydown'])addEventListener(ev,gs,{capture:true,passive:true});
 document.addEventListener('click',e=>{
 auInit();
 const t=e.target;
+const mb=t&&t.closest?t.closest('[data-mc]'):null;
+if(mb){mcAct(mb.dataset.mc);return}
 if(!t||!t.closest||!t.closest('#mn,#nm,#fs,#bm')||t.closest('#xz,input'))return;
 const c0=sv.coins,pl=t.closest('[data-a="p"]'),bt=t.closest('.bt');
 setTimeout(()=>{
@@ -918,5 +1065,5 @@ if(document.hidden){if(c.suspend){const r=c.suspend();if(r&&r.catch)r.catch(()=>
 else if(c.resume){const r=c.resume();if(r&&r.catch)r.catch(()=>{})}
 }catch(x){}
 });
-setInterval(()=>{try{auPoll()}catch(x){}},100);
+setInterval(()=>{try{auPoll()}catch(x){}try{mcPoll()}catch(x){}},100);
 })();
