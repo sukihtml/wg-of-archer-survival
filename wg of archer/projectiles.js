@@ -425,7 +425,7 @@ if(a.sp)spShaft();else if(a.ev<5||a.ul)g.drawImage(arrowSpr(AE[M.min(4,a.ev)],M.
 g.restore();
 }
 function drawA(){
-const cl=ST.gq<2;
+const cl=1;
 for(const a of A){if(cl&&(a.x<cam-160||a.x>cam+VW+160))continue;drawA1(a)}
 g.globalAlpha=1;
 }

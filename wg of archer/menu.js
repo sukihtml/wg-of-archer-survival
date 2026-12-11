@@ -189,7 +189,7 @@ document.getElementById('tr').addEventListener('pointerdown',e=>e.stopPropagatio
 document.getElementById('oft').addEventListener('click',()=>{if(inMenu)runStart(5)});
 addEventListener('online',ofChk);
 addEventListener('offline',ofChk);
-setInterval(ofChk,4000);
+setInterval(ofChk,15000);
 ofChk();
 const TB=[['e','Evolusi',28],['s','Skill',29],['u','Tingkatkan',30],['w','Sayap',31],['q','Squad',32]];
 const OTB=[['s','Skill',TB[1][2]],['q','Squad',TB[4][2]]];
@@ -379,7 +379,7 @@ sv.eq.push(i);
 save();mOt();
 }
 const FLT=['none','brightness(1.12) contrast(1.08) saturate(1.25)','sepia(.35) saturate(1.3) hue-rotate(-8deg)','contrast(1.25) saturate(1.15)','grayscale(1)','none'];
-const SO=[['gq','Grafik',['Rendah','Sedang','Tinggi']],['pt','Partikel',['Minimum','Sedang','Maksimum']],['fp','FPS',['30','60','Maks']],['bg','Background',['Normal','Arena','Gelap','Gurun','Salju','Gunung Berapi']],['hu','Info FPS / CPU / GPU',['Mati','Nyala']],['ld','Pemulihan FPS otomatis (Loading...)',['Mati','Nyala']]];
+const SO=[['gq','Grafik',['Rendah','Sedang','Tinggi']],['pt','Partikel',['Minimum','Sedang','Maksimum']],['fp','FPS',['30','60','Maks','20']],['bg','Background',['Normal','Arena','Gelap','Gurun','Salju','Gunung Berapi']],['hu','Info FPS / CPU / GPU',['Mati','Nyala']],['ld','Pemulihan FPS otomatis (Loading...)',['Mati','Nyala']]];
 const WAL='https://www.mediafire.com/file/oncv6b55oniqapy/A.+WOAS_1.apk/file';
 let waP=0;
 function stApply(){
@@ -693,7 +693,7 @@ if(!c)return;
 const m=+c.dataset.d;
 if(m==1){if(!mdOk())return;ykEl.classList.add('on');return}
 if(m==3){if(!duLeft())return;duUse()}
-if(m==4){if(SPC){pvBlk();return}mdClose();pvFind();return}
+if(m==4){mdClose();pvFind();return}
 mdClose();runStart(m);
 });
 ykEl.addEventListener('click',e=>{

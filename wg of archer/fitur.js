@@ -38,7 +38,7 @@ if(Array.isArray(o.cl))xs.cl=o.cl.filter(v=>v>=0&&v<3);
 if(Array.isArray(o.a))for(let i=0;i<xs.a.length;i++)xs.a[i]=M.max(0,o.a[i]|0);
 }
 }catch(x){}
-function xzSave(){try{localStorage.setItem(XSK,JSON.stringify(xs))}catch(x){}}
+let xzL='';function xzSave(){try{const j=JSON.stringify(xs);if(j!==xzL){localStorage.setItem(XSK,j);xzL=j}}catch(x){}}
 setInterval(xzSave,4000);
 addEventListener('pagehide',xzSave);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)xzSave()});

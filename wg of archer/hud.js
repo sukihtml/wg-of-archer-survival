@@ -18,7 +18,7 @@ if(!p.dead&&p.hp<p.mh)bar(p.x,p.y-76,30,p.hp,p.mh,'#d9b878');
 function hud(){
 const x=14,y=14,w=150,r=M.max(0,p.hp/p.mh);
 g.globalAlpha=1;
-if(p.ut>0&&ST.gq){
+if(p.ut>0&&ST.pt){
 g.fillStyle='rgba('+AE[evl()].c+','+(.05+.3*M.max(0,(p.ut-UD+.4)/.4))+')';
 g.fillRect(0,0,VW,VH);
 }

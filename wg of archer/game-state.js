@@ -11,7 +11,7 @@ const BRK='pemanah_bossrush_v1';
 try{brBest=M.max(0,+localStorage.getItem(BRK)|0)}catch(x){}
 const mmT=()=>M.floor(mmTi/60)+':'+('0'+M.floor(mmTi%60)).slice(-2);
 const CG=[1,2,3,0,2,3];
-function save(){try{localStorage.setItem(SK,JSON.stringify(sv))}catch(x){}}
+let svL='';function save(){try{const j=JSON.stringify(sv);if(j!==svL){localStorage.setItem(SK,j);svL=j}}catch(x){}}
 setInterval(save,4000);
 addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});

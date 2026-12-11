@@ -62,7 +62,7 @@ const a=Math.atan2(dy,dx),c=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d))*s;
 return[[x,y],[x+Math.cos(a+c)*l1,y+Math.sin(a+c)*l1],[x+Math.cos(a)*d,y+Math.sin(a)*d]];
 }
 function LB(p,r,c){
-const s=[],LD=ST.gq?1.5:.9;
+const s=[],LD=ST.pt?1.5:.9;
 for(let i=0;i<p.length-1;i++){
 const n=Math.ceil(Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1])*LD)+1;
 for(let j=0;j<n;j++){const t=j/n;s.push([p[i][0]+(p[i+1][0]-p[i][0])*t,p[i][1]+(p[i+1][1]-p[i][1])*t,r[i]+(r[i+1]-r[i])*t,i])}
@@ -207,7 +207,7 @@ q.ox=q.x;q.oy=q.y;
 q.x+=vx+(rest[i][0]-q.x)*k;
 q.y+=vy+g+(rest[i][1]-q.y)*k;
 }
-for(let n=0,N=ST.gq?3:2;n<N;n++)for(let i=1;i<ch.length;i++){
+for(let n=0,N=ST.pt?3:2;n<N;n++)for(let i=1;i<ch.length;i++){
 const p=ch[i-1],q=ch[i],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;
 q.x=p.x+dx/d*len[i];q.y=p.y+dy/d*len[i];
 }
@@ -225,7 +225,7 @@ const TL=lens(TB),SL=lens(SB);
 const mk=(a,x,y)=>a.map(q=>({x:x+q[0],y:y+q[1],ox:x+q[0],oy:y+q[1]}));
 const F={x:0,y:0,vx:0,vy:0,d:1,s:'idle',t:0,ch:0,air:false,ls:0,cb:0,fr:0,ph:0,o:null,ps:'',ct:0,tip:[0,0],acc:0,px:0,tl:null,sc:null};
 const FXL=[],JV=[];
-const fxp=o=>{if(FXL.length<spFQ[ST.gq])FXL.push(o)};
+const fxp=o=>{if(FXL.length<spFQ[ST.pt])FXL.push(o)};
 const CM={on:0,k:'',t:0};
 function cmSet(o){CM.on=1;CM.k=o.k;CM.t=o.t||0;p.x=o.x;p.y=o.y;p.f=o.f;p.vx=0;p.vy=0;p.on=o.y>=GY-1?1:0;p.sh=0;if(o.us!=null)p.us=o.us;p.at=-1;p.sk1=-1;p.s3=-1}
 function cmEnd(){if(!CM.on)return;CM.on=0;p.y=GY;p.vy=0;p.vx=0;p.on=1}
@@ -324,9 +324,9 @@ if((p.sk1>=0&&p.sk1<.2)||d.s==='skill2'){g.save();g.globalAlpha=.35+.3*M.sin(d.f
 for(const q of FXL){
 g.save();g.globalAlpha=q.l/q.m;
 if(q.k==='stk'){const lx=M.min(q.x,q.x+q.w),ww=M.abs(q.w);R(lx,q.y-2,ww,1,P.i);R(lx,q.y+2,ww,1,P.i);R(lx,q.y-1,ww,3,'#fff')}
-else if(q.k==='bolt'){let px=q.x,py=GY-330;for(let i=1;i<=11;i++){const ny=GY-330+i*30,nx=q.x+(i<11?M.round(M.sin(q.s+i*2.1)*14):0);PL([px,py-1],[nx,ny-1],P.i);if(ST.gq)PL([px+1,py],[nx+1,ny],P.i);PL([px,py],[nx,ny],'#fff');px=nx;py=ny}}
+else if(q.k==='bolt'){let px=q.x,py=GY-330;for(let i=1;i<=11;i++){const ny=GY-330+i*30,nx=q.x+(i<11?M.round(M.sin(q.s+i*2.1)*14):0);PL([px,py-1],[nx,ny-1],P.i);if(ST.pt)PL([px+1,py],[nx+1,ny],P.i);PL([px,py],[nx,ny],'#fff');px=nx;py=ny}}
 else if(q.k==='mk'){g.globalAlpha=(.4+.4*M.sin(d.fr*.7))*q.l/q.m;for(let i=-12;i<=12;i+=4)R(q.x+i,GY+1,2,1,P.i);R(q.x-9,GY+3,18,1,P.i)}
-else{const n=M.max(2,M.round(M.abs(q.x1-q.x0)/4));let px=q.x0,py=q.y;for(let i=1;i<=n;i++){const nx=q.x0+(q.x1-q.x0)*i/n,ny=q.y+(i<n?M.round(M.sin(q.s+i*2.3)*6):0);PL([px,py-1],[nx,ny-1],P.i);if(ST.gq)PL([px,py+1],[nx,ny+1],P.i);PL([px,py],[nx,ny],'#fff');px=nx;py=ny}}
+else{const n=M.max(2,M.round(M.abs(q.x1-q.x0)/4));let px=q.x0,py=q.y;for(let i=1;i<=n;i++){const nx=q.x0+(q.x1-q.x0)*i/n,ny=q.y+(i<n?M.round(M.sin(q.s+i*2.3)*6):0);PL([px,py-1],[nx,ny-1],P.i);if(ST.pt)if(ST.pt)PL([px,py+1],[nx,ny+1],P.i);PL([px,py],[nx,ny],'#fff');px=nx;py=ny}}
 g.restore();
 }
 for(const j of JV){
@@ -384,7 +384,7 @@ for(let i=0,k=spQ(16);i<k;i++){const b=rnd(0,TAU),v=rnd(120,320);sp(3,p.x,p.y-30
 ban('Skill 2: Hujan Tombak');
 }
 function spRain(dt){
-const e=AE[p.vt],iv=spRI[0][ST.gq];
+const e=AE[p.vt],iv=spRI[0][ST.pt];
 p.us-=dt;
 while(p.us<=0){
 p.us+=iv;
@@ -483,7 +483,7 @@ const a=Math.atan2(dy,dx),c=Math.acos((l1*l1+d*d-l2*l2)/(2*l1*d))*s;
 return[[x,y],[x+Math.cos(a+c)*l1,y+Math.sin(a+c)*l1],[x+Math.cos(a)*d,y+Math.sin(a)*d]];
 }
 function LB(p,r,c){
-const s=[],LD=ST.gq?1.5:.9;
+const s=[],LD=ST.pt?1.5:.9;
 for(let i=0;i<p.length-1;i++){
 const n=Math.ceil(Math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1])*LD)+1;
 for(let j=0;j<n;j++){const t=j/n;s.push([p[i][0]+(p[i+1][0]-p[i][0])*t,p[i][1]+(p[i+1][1]-p[i][1])*t,r[i]+(r[i+1]-r[i])*t,i])}
@@ -649,7 +649,7 @@ q.ox=q.x;q.oy=q.y;
 q.x+=vx+(rest[i][0]-q.x)*k;
 q.y+=vy+g+(rest[i][1]-q.y)*k;
 }
-for(let n=0,N=ST.gq?3:2;n<N;n++)for(let i=1;i<ch.length;i++){
+for(let n=0,N=ST.pt?3:2;n<N;n++)for(let i=1;i<ch.length;i++){
 const p=ch[i-1],q=ch[i],dx=q.x-p.x,dy=q.y-p.y,d=Math.hypot(dx,dy)||1;
 q.x=p.x+dx/d*len[i];q.y=p.y+dy/d*len[i];
 }
@@ -668,7 +668,7 @@ const mk=(a,x,y)=>a.map(q=>({x:x+q[0],y:y+q[1],ox:x+q[0],oy:y+q[1]}));
 const F={x:0,y:0,vx:0,vy:0,d:1,s:'idle',t:0,ch:0,air:false,ls:0,cb:0,fr:0,ph:0,o:null,ps:'',ct:0,tip:[0,0],acc:0,px:0,tl:null,sc:null,type:'baz',am:3};
 const RK=[],MS=[],CK=[],BM=[];
 const FXL=[];
-const fxp=o=>{if(FXL.length<spFQ[ST.gq])FXL.push(o)};
+const fxp=o=>{if(FXL.length<spFQ[ST.pt])FXL.push(o)};
 const CM={on:0,k:'',t:0};
 function cmSet(o){CM.on=1;CM.k=o.k;CM.t=o.t||0;p.x=o.x;p.y=o.y;p.f=o.f;p.vx=0;p.vy=0;p.on=o.y>=GY-1?1:0;p.sh=0;if(o.us!=null)p.us=o.us;p.at=-1;p.sk1=-1;p.s3=-1;p.rl=-1}
 function cmEnd(){if(!CM.on)return;CM.on=0;p.y=GY;p.vy=0;p.vx=0;p.on=1;p.rl=-1;F.am=3}
@@ -824,7 +824,7 @@ ring(p.x,p.y-30,e.c,80);ring(p.x,GY-4,e.c,160);
 for(let i=0,k=spQ(16);i<k;i++){const b=rnd(0,TAU),v=rnd(120,320);sp(3,p.x,p.y-30,M.cos(b)*v,M.sin(b)*v-120,rnd(.4,.8),2,e.c,500,2)}
 }
 function spRain(dt){
-const e=AE[p.vt],iv=spRI[1][ST.gq];
+const e=AE[p.vt],iv=spRI[1][ST.pt];
 p.us-=dt;
 while(p.us<=0){
 p.us+=iv;

@@ -359,7 +359,7 @@ const dm=M.max(1,gDm())*gUd(),ad=AE[evl()].d;
 for(const e of E){
 if(e.dd||e.x<cam-60||e.x>cam+VW+60)continue;
 hurtE(e,9*ad*dm+e.mh*.004,M.random()<.5?1:-1);
-if(DS.length<130)DS.push({x:e.x+rnd(-14,14),y:e.y-rnd(8,56)*e.sz,an:rnd(-1.3,1.3)+(M.random()<.5?0:PI),ln:rnd(60,130)*M.max(1,e.sz*.6),l:.22,m:.22,w:rnd(2,4)});
+if(DS.length<(ST.pt?130:40))DS.push({x:e.x+rnd(-14,14),y:e.y-rnd(8,56)*e.sz,an:rnd(-1.3,1.3)+(M.random()<.5?0:PI),ln:rnd(60,130)*M.max(1,e.sz*.6),l:.22,m:.22,w:rnd(2,4)});
 }
 }
 function domFin(){
@@ -381,7 +381,7 @@ for(const e of E){if(!e.dd&&!e.boss){e.wu=0;e.cd=M.max(e.cd,.5)}}
 if(te<.9)shake=M.max(shake,5*(1-te/.9));
 if(te>.9&&p.dn>.9){
 p.dsp-=dt;
-while(p.dsp<=0){p.dsp+=.05;if(DS.length<130){domSl();domSl()}}
+while(p.dsp<=0){p.dsp+=.05;if(DS.length<(ST.pt?130:40)){domSl();domSl()}}
 p.dht-=dt;
 if(p.dht<=0){p.dht+=.1;domHit()}
 shake=M.max(shake,2.2);
