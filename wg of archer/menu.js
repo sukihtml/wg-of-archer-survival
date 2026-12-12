@@ -542,6 +542,53 @@ plEl.className='st';
 plEl.innerHTML='<div class="ms"><b>Kode Redeem</b><span>Masukkan kode untuk mendapat hadiah koin. Setiap kode hanya bisa dipakai sekali.</span><input id="rdi" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan kode"><div id="rdm"></div><div class="bt" data-rd="1">Klaim</div></div>';
 cnEl.textContent=sv.coins;
 }
+const EVN='6285928976092',EVE=new Date(2027,0,1,23,59,59,999).getTime();
+function evIcon(cv){
+const g=cv.getContext('2d');
+g.clearRect(0,0,112,112);
+const rr=(x,y,w,h,r)=>{g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()};
+const st=(x,y,s)=>{g.beginPath();g.moveTo(x,y-s);g.quadraticCurveTo(x,y,x+s,y);g.quadraticCurveTo(x,y,x,y+s);g.quadraticCurveTo(x,y,x-s,y);g.quadraticCurveTo(x,y,x,y-s);g.fill()};
+g.lineWidth=2;
+g.strokeStyle='rgba(60,10,20,.45)';
+let q=g.createLinearGradient(0,54,0,104);q.addColorStop(0,'#ff6b81');q.addColorStop(1,'#b82a44');
+g.fillStyle=q;rr(18,54,76,50,6);g.fill();g.stroke();
+q=g.createLinearGradient(0,38,0,58);q.addColorStop(0,'#ff93a2');q.addColorStop(1,'#e0405b');
+g.fillStyle=q;rr(12,38,88,19,5);g.fill();g.stroke();
+q=g.createLinearGradient(50,0,62,0);q.addColorStop(0,'#ffe27a');q.addColorStop(1,'#e6a91c');
+g.fillStyle=q;g.fillRect(50,38,12,66);
+g.strokeStyle='rgba(120,70,0,.45)';g.strokeRect(50,38,12,66);
+g.fillStyle='rgba(255,255,255,.22)';rr(23,60,6,38,3);g.fill();
+for(const d of[-1,1]){
+g.save();g.translate(56+d*15,30);g.rotate(d*.45);
+q=g.createLinearGradient(0,-10,0,10);q.addColorStop(0,'#ffe27a');q.addColorStop(1,'#e0a017');
+g.fillStyle=q;g.strokeStyle='rgba(120,70,0,.55)';
+g.beginPath();g.ellipse(0,0,17,10,0,0,Math.PI*2);g.fill();g.stroke();
+g.fillStyle='rgba(180,110,0,.45)';
+g.beginPath();g.ellipse(0,1,8,4,0,0,Math.PI*2);g.fill();
+g.restore();
+}
+g.fillStyle='#ffd45a';g.strokeStyle='rgba(120,70,0,.55)';
+g.beginPath();g.arc(56,34,8,0,Math.PI*2);g.fill();g.stroke();
+g.fillStyle='#fff6c8';
+st(98,16,9);st(14,20,7);st(104,52,5);
+}
+function mEv(){
+plEl.className='st';
+const on=Date.now()<=EVE;
+plEl.innerHTML='<div class="ms"><b>Event Mini</b><span>Syarat: upload video singkat WG of Archer Survival ke sosmed, lalu kirim link videonya ke WhatsApp.</span><span>Berakhir: 1 Januari 2027</span><span>Pemenang: view terbanyak (minimal 7.000 view)</span><span>Pemenang diumumkan: 3 Januari 2027</span></div><div class="ms"><b>Hadiah</b><span>Juara 1: Grup WhatsApp 1000 member</span><span>Juara 2: 10.000 koin</span><span>Juara 3: Jetpack 7 hari</span>'+(on?'<div class="bt" data-evw="1">Kirim Link ke WhatsApp</div>':'<div class="bt ds">Event sudah berakhir</div>')+'</div>';
+cnEl.textContent=sv.coins;
+}
+function evSend(){
+let id='';
+try{id=gid()}catch(x){}
+window.open('https://wa.me/'+EVN+'?text='+encodeURIComponent('Halo, saya ikut Event Mini WG of Archer Survival.\nLink video: \nID Pemain: '+id),'_blank');
+}
+const evEl=document.createElement('div');
+evEl.className='ev';
+evEl.dataset.a='e';
+evEl.innerHTML='<canvas width="112" height="112"></canvas><span>Event Mini</span>';
+const mcEl=mhEl.querySelector('.mc');
+if(mcEl){mcEl.insertBefore(evEl,mcEl.firstChild);evIcon(evEl.querySelector('canvas'))}
 function rdClaim(){
 const inp=plEl.querySelector('#rdi');
 if(!inp)return;
@@ -565,6 +612,7 @@ function mList(){
 if(mView=='s'){mSt();return}
 if(mView=='g'){mGf();return}
 if(mView=='r'){mRd();return}
+if(mView=='e'){mEv();return}
 if(mView=='b'){mLb();return}
 if(mView=='f'){mPf();return}
 if(mView=='o'){mOt();return}
@@ -595,7 +643,7 @@ mView=v;mPrev=sv.sel;
 mnEl.dataset.v=v;
 mhEl.style.display=v=='h'?'flex':'none';
 pnEl.style.display=v=='h'?'none':'flex';
-ptEl.textContent=v=='k'?'Karakter':v=='b'?'Leaderboard':v=='f'?'Profil':v=='s'?'Pengaturan':v=='g'?'Bonus':v=='r'?'Redeem':v=='m'?'Misi':v=='o'?'Skill & Squad':'Toko';
+ptEl.textContent=v=='k'?'Karakter':v=='b'?'Leaderboard':v=='f'?'Profil':v=='s'?'Pengaturan':v=='g'?'Bonus':v=='r'?'Redeem':v=='e'?'Event Mini':v=='m'?'Misi':v=='o'?'Skill & Squad':'Toko';
 cnEl.textContent=sv.coins;
 tbEl.style.display=v=='t'||v=='o'?'flex':'none';
 if(v=='t'||v=='o')tbDraw();
@@ -666,6 +714,8 @@ const wa=e.target.closest('[data-w]');
 if(wa&&mView=='g'){stShare();return}
 const rd=e.target.closest('[data-rd]');
 if(rd&&mView=='r'){rdClaim();return}
+const evw=e.target.closest('[data-evw]');
+if(evw&&mView=='e'){evSend();return}
 const o=e.target.closest('[data-o]');
 if(o){const q=o.dataset.o.split(':');pf[q[0]]=+q[1];pfSave();pfDraw();mPf();return}
 const c=e.target.closest('.cd');

@@ -273,3 +273,7 @@ body.tr #tr{display:flex}
 #oft{margin-top:6px;padding:10px 18px;border-radius:12px;background:#2b3a5e;border:1px solid rgba(255,255,255,.2);color:#e8dfcc;font-size:14px;font-weight:700;cursor:pointer}
 #md .mdc canvas{width:48px;height:48px}
 #md .mdc .rkb,#md .mdc .lb{margin-top:3px}
+#mh .mc .ev{pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:2px;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+#mh .mc .ev canvas{width:clamp(34px,11vh,48px);height:clamp(34px,11vh,48px);animation:evb 1.6s ease-in-out infinite}
+#mh .mc .ev span{font-size:10px;font-weight:800;text-transform:uppercase;color:#fff;white-space:nowrap;line-height:1.1;text-shadow:-1px -1px 0 #090c18,1px -1px 0 #090c18,-1px 1px 0 #090c18,1px 1px 0 #090c18}
+@keyframes evb{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
