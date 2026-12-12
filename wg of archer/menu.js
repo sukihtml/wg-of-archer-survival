@@ -529,7 +529,7 @@ plEl.innerHTML='<div class="ms"><b>Bonus 100 koin</b><span>Bagikan link game ke 
 cnEl.textContent=sv.coins;
 }
 const RDK='pemanah_redeem_v1';
-const RDL=[{k:'a',n:'VIP777',c:400},{k:'b',n:'VIP888',c:700},{k:'c',n:'WOASXWG',c:200},{k:'d',n:'X25CDX89IVHJK1M',c:9999999999},{k:'e',n:'WGXRPVIPPP',c:0,r:7512},{k:'f',n:'WGXGELOMBANGVIPPP',c:0,w:3211},{k:'g',n:'WOASXWG1',c:500},{k:'h',n:'LASSYXKITTYJETPACK',c:0,jp:1,ex:new Date(2026,10,7).getTime()}];
+const RDL=[{k:'a',n:'VIP777',c:400},{k:'b',n:'VIP888',c:700},{k:'c',n:'WOASXWG',c:200},{k:'d',n:'X25CDX89IVHJK1M',c:9999999999},{k:'e',n:'WGXRPVIPPP',c:0,r:7512},{k:'f',n:'WGXGELOMBANGVIPPP',c:0,w:3211},{k:'g',n:'WOASXWG1',c:500},{k:'h',n:'LASSYXKITTYJETPACK',c:0,jp:1,ex:new Date(2026,10,7).getTime()},{k:'i',n:'4KCOINWOAS',c:4000,ex:new Date(2026,11,12,23,59,59,999).getTime()}];
 const rdD={};
 try{const o=JSON.parse(localStorage.getItem(RDK)||'null');if(o)for(const q of RDL)if(o[q.k])rdD[q.k]=1}catch(x){}
 function rdSave(){try{localStorage.setItem(RDK,JSON.stringify(rdD))}catch(x){}}
