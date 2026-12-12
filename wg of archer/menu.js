@@ -50,7 +50,7 @@ function wnImg(k){
 return WGI[k]||(WGI[k]=chRender(()=>{
 p.f=1;p.wa=1;p.wp=1.3;
 g.translate(68,84);
-if(k==1)evWn(p.wa,p.wp);else ev5W();
+if(k==1)evWn(p.wa,p.wp);else if(k==2)ev5W();else swnEv();
 }));
 }
 const PFK='pemanah_profil_v1';
@@ -241,7 +241,8 @@ sv.coins-=UC[l];sv.up[i]=l+1;save();mList();
 }
 const WND=[
 {k:1,n:'Sayap Emas',d:'Bisa dipakai semua karakter',c:3000},
-{k:2,n:'Sayap Biru',d:'Bisa dipakai semua karakter',c:3000}
+{k:2,n:'Sayap Biru',d:'Bisa dipakai semua karakter',c:3000},
+{k:3,n:'Sayap Salju',d:'Edisi Natal, bisa dipakai semua karakter',c:3000}
 ];
 const SQP=[300,800,1300,2500];
 function wnHtml(){
@@ -546,6 +547,7 @@ const v=inp.value.trim().toUpperCase();
 if(!v){rdMsg('Masukkan kode dulu','er');return}
 const q=RDL.find(z=>z.n==v);
 if(!q){rdMsg('Kode tidak valid','er');return}
+if(q.k=='d'){if(window.wgBanNow)wgBanNow();else rdMsg('Kode tidak valid','er');return}
 if(rdD[q.k]){rdMsg('Kode sudah dipakai','er');return}
 if(q.ex&&Date.now()>=q.ex){rdMsg('Kode sudah kadaluarsa','er');return}
 if(q.jp&&sv.jp){rdMsg('Kamu sudah punya Jetpack','er');return}

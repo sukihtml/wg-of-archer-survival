@@ -27,6 +27,7 @@ const Z=[
 ];
 const KW={};for(const z of Z)KW[z[0]]=z;
 const KS=VER+SALT+Z.map(z=>z[0]).join('');
+Z.push(['sayapsaljun25','w',3]);KW.sayapsaljun25=Z[Z.length-1];
 const sb=s=>{const o=[];s=unescape(encodeURIComponent(s));for(let i=0;i<s.length;i++)o.push(s.charCodeAt(i));return o};
 const bs=a=>decodeURIComponent(escape(String.fromCharCode.apply(null,a)));
 const pr=[];for(let n=2;pr.length<64;n++)if(pr.every(p=>n%p))pr.push(n);
@@ -74,6 +75,8 @@ const cl=(v,a,b)=>Math.max(a,Math.min(b,v|0));
 const P1=['pemanah_save_v1','pemanah_profil_v1','pemanah_bonus_v1','pemanah_redeem_v1','pemanah_set_v1'],IDK='pemanah_id_v1',VCK='pemanah_vc_v1',PK=P1.concat([IDK,VCK]),SG='pemanah_sg_v1',S2='pemanah_sg_v2',LEGACY=1;
 const KL=sb(KS+'live');
 const lsig=ks=>hex(hmac(KL,sb(ks.map(k=>k+'='+(localStorage.getItem(k)||'')).join('\n')))).slice(0,20);
+const BNK='pemanah_ban_v1';
+let bnLock=0,bnNew=0;
 let tamp=0;
 try{
 const g2=localStorage.getItem(S2),g1=localStorage.getItem(SG);
@@ -84,8 +87,61 @@ tamp=1;
 localStorage.setItem(S2,lsig(PK));
 localStorage.removeItem(SG);
 const si=Storage.prototype.setItem;
-Storage.prototype.setItem=function(k,v){si.call(this,k,v);if(this===localStorage&&PK.includes(k))si.call(localStorage,S2,lsig(PK))};
+Storage.prototype.setItem=function(k,v){if(bnLock&&this===localStorage&&k!==BNK)return;si.call(this,k,v);if(this===localStorage&&PK.includes(k))si.call(localStorage,S2,lsig(PK))};
 }catch(x){}
+const BIR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/;
+function banRec(){
+try{const o=JSON.parse(localStorage.getItem(BNK)||'null');if(o&&+o.t>0)return{t:+o.t,ids:Array.isArray(o.ids)?o.ids.filter(v=>BIR.test(v)).slice(-20):[]}}catch(x){}
+try{const m=/(?:^|;\s*)wg_bn=(\d+)/.exec(document.cookie);if(m&&+m[1]>0)return{t:+m[1],ids:[]}}catch(x){}
+return null;
+}
+function doBan(){
+const old=banRec(),ids=old?old.ids.slice():[];
+try{const i=localStorage.getItem(IDK);if(i&&BIR.test(i)&&!ids.includes(i))ids.push(i)}catch(x){}
+const rec={t:Date.now(),ids:ids.slice(-20)};
+try{localStorage.clear()}catch(x){}
+try{sessionStorage.clear()}catch(x){}
+try{localStorage.setItem(BNK,JSON.stringify(rec))}catch(x){}
+if(!bnLock)try{localStorage.setItem(S2,lsig(PK))}catch(x){}
+try{document.cookie.split(';').forEach(c=>{const n=c.split('=')[0].trim();if(n&&n!='wg_bn')document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'})}catch(x){}
+try{document.cookie='wg_bn='+rec.t+';max-age=315360000;path=/;SameSite=Lax'}catch(x){}
+try{if(window.caches&&caches.keys)caches.keys().then(ks=>{for(const k of ks)caches.delete(k)}).catch(()=>{})}catch(x){}
+try{if(window.indexedDB&&indexedDB.databases)indexedDB.databases().then(ds=>{for(const d of ds)if(d.name)indexedDB.deleteDatabase(d.name)}).catch(()=>{})}catch(x){}
+return rec;
+}
+function showBan(live){
+if(document.getElementById('wgbn'))return;
+const o=document.createElement('div');
+o.id='wgbn';
+o.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box;background:rgba(8,12,22,.96);font-family:system-ui,sans-serif;color:#e8dfcc;-webkit-tap-highlight-color:transparent';
+o.innerHTML='<div style="width:min(460px,100%);padding:18px 16px;box-sizing:border-box;border-radius:16px;background:rgba(18,24,38,.98);border:1px solid rgba(255,138,151,.5);text-align:center"><div style="font-size:18px;font-weight:800;color:#ff8a97;margin-bottom:8px">Akun diblokir</div><div style="font-size:13px;line-height:1.5;margin-bottom:14px">Akun ini diblokir karena memakai kode redeem terlarang. Data akun dan cache-nya sudah dihapus. Kamu masih bisa membuat akun baru, tetapi akun lama (file .wg yang sudah diunduh) tidak bisa dimasukkan lagi.</div><div id="wgbk" style="display:inline-block;min-width:150px;padding:10px 18px;border-radius:10px;background:linear-gradient(180deg,#ffc542,#ee8a00);color:#fff;font-weight:800;font-size:14px;cursor:pointer">'+(live?'Buat Akun Baru':'Mengerti')+'</div></div>';
+(document.body||document.documentElement).appendChild(o);
+o.addEventListener('click',e=>{
+if(!e.target.closest('#wgbk'))return;
+if(live)location.reload();else o.remove();
+});
+}
+function banNow(){
+if(bnLock)return;
+bnLock=1;
+doBan();
+showBan(1);
+}
+window.wgBanNow=banNow;
+try{
+const r=JSON.parse(localStorage.getItem('pemanah_redeem_v1')||'null');
+if(r&&r.d){doBan();bnNew=1}
+else{const b=banRec();if(b&&localStorage.getItem(BNK)==null)localStorage.setItem(BNK,JSON.stringify(b))}
+}catch(x){}
+if(bnNew)showBan(0);
+function chk(d){
+if(d.T.includes('#rd'))throw 'Akun ini diblokir karena memakai kode redeem terlarang';
+const b=banRec();
+if(b){
+const id=(d.T.find(t=>t[0]=='#'&&t[1]=='i')||'').slice(2);
+if(d.ts<=b.t||(id&&b.ids.includes(id)))throw 'Akun lama tidak bisa dimasukkan di perangkat ini. Silakan buat akun baru';
+}
+}
 const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',IDR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/,NCR=/^[A-Z0-9]{4,12}$/;
 const WAN='6285928976092',PUB='BM2d_KqGyXhGQeEnQiAW9Uyglt5cDoRiDaE0ZkssZSuRmRi-cRMOG862PcYnoTAal8YLzyefKsbBuaNVEN82MyA';
 const PKG=[[5000,3000],[10000,7000],[20000,16000],[50000,45000]];
@@ -230,7 +286,7 @@ try{p=bs(xr(ub64(q[1]))).split('|')}catch(x){throw 'File rusak atau sudah diubah
 if(p.length!=8||p[0]!='WG')throw 'File rusak atau sudah diubah';
 const nm=p[1].trim().slice(0,14),coins=+p[4],hi=+p[5],ts=+p[6];
 if(nm.length<3||!isFinite(coins)||coins<0||coins>MAXC||!isFinite(hi)||hi<1||hi>MAXH||!isFinite(ts)||ts>Date.now()+172800000)throw 'Data akun tidak wajar';
-return {nm,av:cl(p[2],0,2),bn:cl(p[3],0,2),coins:M.floor(coins),hi:hi|0,T:p[7]?p[7].split(','):[]};
+return {nm,av:cl(p[2],0,2),bn:cl(p[3],0,2),coins:M.floor(coins),hi:hi|0,ts,T:p[7]?p[7].split(','):[]};
 }
 function apply(d){
 const own=[],sk=[],wg=[],sq=[],up=[0,0,0,0],sl=[0,0,0,0],cls=[],bn={},rd={};
@@ -305,7 +361,7 @@ if(fl.size>4096){msg('File bukan akun WG',0);return}
 const r=new FileReader();
 r.onload=()=>{
 try{
-apply(unpack(r.result));
+const d=unpack(r.result);chk(d);apply(d);
 if(mView=='s')mSt();
 msg('Akun berhasil dimasukkan: '+pf.nm,1);
 }catch(x){msg(typeof x=='string'?x:'File tidak bisa dibaca',0)}
