@@ -145,6 +145,8 @@ if(d.ts<=b.t||(id&&b.ids.includes(id)))throw 'Akun lama tidak bisa dimasukkan di
 const AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',IDR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/,NCR=/^[A-Z0-9]{4,12}$/;
 const WAN='6285928976092',PUB='BM2d_KqGyXhGQeEnQiAW9Uyglt5cDoRiDaE0ZkssZSuRmRi-cRMOG862PcYnoTAal8YLzyefKsbBuaNVEN82MyA';
 const PKG=[[5000,3000],[10000,7000],[20000,16000],[50000,45000]];
+const SWS=new Date(2026,11,12).getTime(),SWE=new Date(2026,11,25).getTime();
+const swOn=()=>{const t=Date.now();return t>=SWS&&t<SWE};
 const nf=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
 function gid(){
 let v=localStorage.getItem(IDK);
@@ -173,13 +175,14 @@ try{
 if(!vk)vk=await crypto.subtle.importKey('raw',new Uint8Array(ub64(PUB)),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
 ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},vk,new Uint8Array(ub64(q[2])),new Uint8Array(sb(q[1])));
 }catch(x){}
-if(!ok||d.length!=4)throw 'Kode voucher tidak valid';
-const c=+d[1],e=+d[3];
-if(!NCR.test(d[2])||!(c>=1&&c<=1e6)||c%1)throw 'Kode voucher tidak valid';
+if(!ok||(d.length!=4&&d.length!=5))throw 'Kode voucher tidak valid';
+const c=+d[1],e=+d[3],w=d.length==5?d[4]:'';
+if(!NCR.test(d[2])||(w?(w!='SW'||c!==0):(!(c>=1&&c<=1e6)||c%1)))throw 'Kode voucher tidak valid';
 if(d[0]!==gid())throw 'Voucher ini untuk ID pemain lain';
 if(!(e>Date.now()/1000))throw 'Voucher sudah kedaluwarsa';
 if(used().includes(d[2]))throw 'Voucher sudah dipakai';
-return {c,n:d[2]};
+if(w&&sv.wg.includes(3))throw 'Kamu sudah punya Sayap Salju';
+return {c,n:d[2],w:w?1:0};
 }
 function tmsg(t,ok){
 const m=document.getElementById('tpm');
@@ -195,10 +198,11 @@ const u=used();
 u.push(r.n);
 localStorage.setItem(VCK,JSON.stringify(u.slice(-200)));
 sv.coins+=r.c;
+if(r.w){if(!sv.wg.includes(3))sv.wg.push(3);sv.ws=3}
 save();
 cnEl.textContent=sv.coins;
 i.value='';
-tmsg('Berhasil! +'+nf(r.c)+' koin',1);
+tmsg(r.w?'Berhasil! Sayap Salju didapat':'Berhasil! +'+nf(r.c)+' koin',1);
 }catch(x){tmsg(typeof x=='string'?x:'Kode voucher tidak valid',0)}
 busy=0;
 }
@@ -227,6 +231,13 @@ const t=b.dataset.t;
 if(t=='x')tClose();
 else if(t=='c')cp(gid());
 else if(t=='k')klaim();
+else if(t=='pw'){
+if(!swOn()){tClose();return}
+const a=document.createElement('a');
+a.href='https://wa.me/'+WAN+'?text='+encodeURIComponent('Halo, saya mau beli Sayap Salju (Rp15.000).\nID Pemain: '+gid());
+a.target='_blank';a.rel='noopener';
+document.body.appendChild(a);a.click();a.remove();
+}
 else if(t[0]=='p'){
 const q=PKG[+t.slice(1)];
 if(!q)return;
@@ -246,7 +257,7 @@ o.addEventListener('click',tClick);
 o.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter'&&e.target.id=='tpi'){e.preventDefault();klaim()}});
 }
 const ct=typeof coinTag=='string'?coinTag:'';
-o.innerHTML='<div class="tw"><div class="th"><b>Top-up Koin</b><div class="tx" data-t="x">&times;</div></div><div class="pq">ID Pemain</div><div class="ti"><span>'+gid()+'</span><div class="bt" data-t="c">Salin</div></div><div class="pq">Pilih paket, lalu bayar lewat WhatsApp</div><div class="tg">'+PKG.map((q,i)=>'<div class="tc"><div class="rc">'+ct+nf(q[1])+'</div><small>Rp'+nf(q[0])+'</small><div class="bt" data-t="p'+i+'">Pesan</div></div>').join('')+'</div><div class="pq">Punya kode voucher?</div><div class="tv"><input id="tpi" autocomplete="off" spellcheck="false" placeholder="Tempel kode voucher"><div class="bt" data-t="k">Klaim</div></div><div class="pq" id="tpm"></div></div>';
+o.innerHTML='<div class="tw"><div class="th"><b>Top-up Koin</b><div class="tx" data-t="x">&times;</div></div><div class="pq">ID Pemain</div><div class="ti"><span>'+gid()+'</span><div class="bt" data-t="c">Salin</div></div><div class="pq">Pilih paket, lalu bayar lewat WhatsApp</div><div class="tg">'+PKG.map((q,i)=>'<div class="tc"><div class="rc">'+ct+nf(q[1])+'</div><small>Rp'+nf(q[0])+'</small><div class="bt" data-t="p'+i+'">Pesan</div></div>').join('')+'</div>'+(swOn()&&typeof wnImg=='function'?'<div class="tc" style="flex-direction:row;gap:8px;padding:8px 10px"><img src="'+wnImg(3)+'" alt="" style="width:44px;height:44px;object-fit:contain;flex:none"><div style="flex:1;min-width:0;text-align:left"><div style="font:700 13px system-ui,sans-serif;color:#ffd45a">Sayap Salju (Eksklusif)</div><small>Rp15.000 - sampai 24 Des 2026</small></div><div class="bt" data-t="pw" style="width:auto;min-width:64px;padding:0 12px">Pesan</div></div>':'')+'<div class="pq">Punya kode voucher?</div><div class="tv"><input id="tpi" autocomplete="off" spellcheck="false" placeholder="Tempel kode voucher"><div class="bt" data-t="k">Klaim</div></div><div class="pq" id="tpm"></div></div>';
 o.classList.add('on');
 }
 const find=(t,i)=>Z.find(z=>z[1]==t&&z[2]===i);

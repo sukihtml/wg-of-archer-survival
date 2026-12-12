@@ -7,6 +7,7 @@ const q=p.wa;
 if(M.random()<dt*(4+q*8)&&P.length<240){const l=rnd(1.4,2.4);P.push({t:8,x:p.x-p.f*rnd(8,40),y:p.y-rnd(40,92),vx:-p.f*rnd(6,36)+p.vx*.4,vy:rnd(-26,6),l,m:l,r:rnd(4.5,7.5),c:'255,238,180',gv:rnd(12,26),dg:.7,an:rnd(0,TAU),sp:rnd(-4,4)})}
 if(M.random()<dt*(12+q*16))sp(1,p.x-p.f*rnd(6,50),p.y-rnd(30,100),rnd(-10,10),rnd(-20,-4),rnd(.5,.9),rnd(6,11),'p');
 }
+if(wgT()==3)swnFx(dt);
 if(wgT()==2){
 const q=p.wa;
 if(M.random()<dt*(8+q*12)&&P.length<240){const l=rnd(.9,1.6);P.push({t:10,x:p.x-p.f*rnd(6,34),y:p.y-rnd(36,88),vx:-p.f*rnd(4,24)+p.vx*.3,vy:rnd(-22,2),l,m:l,r:rnd(2.6,4.4),c:'190,225,255',gv:6,dg:.8,an:rnd(0,TAU),sp:rnd(-5,5)})}
@@ -502,6 +503,7 @@ g.save();g.translate(wx,hy);g.rotate(ln);
 if(p.vt==4)evWg(sn);
 if(wgT()==1&&p.wa>.01)evWn(p.wa,p.wp);
 if(wgT()==2)ev5W();
+if(wgT()==3)swnEv();
 if(p.vt==5)ev5R(0,-1,13);
 const cs=sn*5+p.air*3+id*.6,cw=M.sin(T*2.3)*1.3+M.sin(T*5.1+1)*.5*sn,cl=p.vt*2.6,cx=-5.2-p.vt*.8-cs+cw-lg*5;
 g.fillStyle=PV.cape[p.vt];g.beginPath();g.moveTo(-3,-20);

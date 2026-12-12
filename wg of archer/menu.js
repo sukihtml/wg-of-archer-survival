@@ -242,12 +242,13 @@ sv.coins-=UC[l];sv.up[i]=l+1;save();mList();
 const WND=[
 {k:1,n:'Sayap Emas',d:'Bisa dipakai semua karakter',c:3000},
 {k:2,n:'Sayap Biru',d:'Bisa dipakai semua karakter',c:3000},
-{k:3,n:'Sayap Salju',d:'Edisi Natal, bisa dipakai semua karakter',c:3000}
+{k:3,n:'Sayap Salju',d:'Eksklusif Natal, bisa dipakai semua karakter',c:3000,x:1}
 ];
 const SQP=[300,800,1300,2500];
 function wnHtml(){
 let h='';
 for(const s of WND){
+if(s.x&&!sv.wg.includes(s.k))continue;
 const ow=sv.wg.includes(s.k),on=sv.ws==s.k;
 const b=!ow?'<div class="bt'+(sv.coins>=s.c?'':' no')+'">'+coinTag+s.c+'</div>':on?'<div class="bt">Lepas</div>':'<div class="bt">Pakai</div>';
 h+='<div class="cd wn'+(on?' on':'')+'" data-y="'+s.k+'"><div class="ic ch"><img src="'+wnImg(s.k)+'"></div><b>'+s.n+'</b><small>'+s.d+'</small>'+b+'</div>';
@@ -289,6 +290,7 @@ return;
 k=+k;
 const s=WND.find(q=>q.k==k);
 if(sv.wg.includes(k)){sv.ws=sv.ws==k?0:k;save();mList();return}
+if(!s||s.x)return;
 if(sv.coins<s.c){
 const b=plEl.querySelector('[data-y="'+k+'"] .bt');
 if(b)b.textContent='Koin kurang';
@@ -530,7 +532,7 @@ plEl.innerHTML='<div class="ms"><b>Bonus 100 koin</b><span>Bagikan link game ke 
 cnEl.textContent=sv.coins;
 }
 const RDK='pemanah_redeem_v1';
-const RDL=[{k:'a',n:'VIP777',c:400},{k:'b',n:'VIP888',c:700},{k:'c',n:'WOASXWG',c:200},{k:'d',n:'X25CDX89IVHJK1M',c:9999999999},{k:'e',n:'WGXRPVIPPP',c:0,r:7512},{k:'f',n:'WGXGELOMBANGVIPPP',c:0,w:3211},{k:'g',n:'WOASXWG1',c:500},{k:'h',n:'LASSYXKITTYJETPACK',c:0,jp:1,ex:new Date(2026,10,7).getTime()},{k:'i',n:'4KCOINWOAS',c:4000,ex:new Date(2026,11,12,23,59,59,999).getTime()}];
+const RDL=[{k:'a',n:'VIP777',c:400},{k:'b',n:'VIP888',c:700},{k:'c',n:'WOASXWG',c:200},{k:'e',n:'WGXRPVIPPP',c:0,r:7512},{k:'f',n:'WGXGELOMBANGVIPPP',c:0,w:3211},{k:'g',n:'WOASXWG1',c:500},{k:'h',n:'LASSYXKITTYJETPACK',c:0,jp:1,ex:new Date(2026,10,7).getTime()},{k:'i',n:'4KCOINWOAS',c:4000,ex:new Date(2026,11,12,23,59,59,999).getTime()},{k:'j',n:'SAYAPSALJU25',c:0,wg:3,st:new Date(2026,11,25).getTime(),ex:new Date(2026,11,27,23,59,59,999).getTime()}];
 const rdD={};
 try{const o=JSON.parse(localStorage.getItem(RDK)||'null');if(o)for(const q of RDL)if(o[q.k])rdD[q.k]=1}catch(x){}
 function rdSave(){try{localStorage.setItem(RDK,JSON.stringify(rdD))}catch(x){}}
@@ -547,14 +549,15 @@ const v=inp.value.trim().toUpperCase();
 if(!v){rdMsg('Masukkan kode dulu','er');return}
 const q=RDL.find(z=>z.n==v);
 if(!q){rdMsg('Kode tidak valid','er');return}
-if(q.k=='d'){if(window.wgBanNow)wgBanNow();else rdMsg('Kode tidak valid','er');return}
 if(rdD[q.k]){rdMsg('Kode sudah dipakai','er');return}
+if(q.st&&Date.now()<q.st){rdMsg('Kode belum aktif','er');return}
 if(q.ex&&Date.now()>=q.ex){rdMsg('Kode sudah kadaluarsa','er');return}
+if(q.wg&&sv.wg.includes(q.wg)){rdMsg('Kamu sudah punya Sayap Salju','er');return}
 if(q.jp&&sv.jp){rdMsg('Kamu sudah punya Jetpack','er');return}
-rdD[q.k]=1;sv.coins+=q.c;if(q.jp)sv.jp=1;if(q.r!=null){pvS.rp=q.r;pvS.w=313;pvSave()}if(q.w!=null){if(q.w>sv.hi)sv.hi=q.w;sv.cw=q.w}save();rdSave();
+rdD[q.k]=1;sv.coins+=q.c;if(q.jp)sv.jp=1;if(q.wg){sv.wg.push(q.wg);sv.ws=q.wg}if(q.r!=null){pvS.rp=q.r;pvS.w=313;pvSave()}if(q.w!=null){if(q.w>sv.hi)sv.hi=q.w;sv.cw=q.w}save();rdSave();
 inp.value='';
 cnEl.textContent=sv.coins;
-rdMsg(q.jp?'Berhasil! Jetpack Lassy × Kitty didapat':q.w!=null?'Berhasil! Gelombang kamu jadi '+q.w:q.r!=null?'Berhasil! RP kamu jadi '+q.r:'Berhasil! +'+q.c.toLocaleString('id-ID')+' koin','ok');
+rdMsg(q.wg?'Berhasil! Sayap Salju didapat':q.jp?'Berhasil! Jetpack Lassy × Kitty didapat':q.w!=null?'Berhasil! Gelombang kamu jadi '+q.w:q.r!=null?'Berhasil! RP kamu jadi '+q.r:'Berhasil! +'+q.c.toLocaleString('id-ID')+' koin','ok');
 }
 plEl.addEventListener('keydown',e=>{if(e.target.id=='rdi'){e.stopPropagation();if(e.key=='Enter'){e.preventDefault();rdClaim();e.target.blur()}}});
 stApply();
