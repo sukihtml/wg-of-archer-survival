@@ -575,7 +575,7 @@ st(98,16,9);st(14,20,7);st(104,52,5);
 function mEv(){
 plEl.className='st';
 const on=Date.now()<=EVE;
-plEl.innerHTML='<div class="ms"><b>Event Mini</b><span>Syarat: upload video singkat WG of Archer Survival ke sosmed, lalu kirim link videonya ke WhatsApp.</span><span>Berakhir: 1 Januari 2027</span><span>Pemenang: view terbanyak (minimal 7.000 view)</span><span>Pemenang diumumkan: 3 Januari 2027</span></div><div class="ms"><b>Hadiah</b><span>Juara 1: Grup WhatsApp 1000 member</span><span>Juara 2: 10.000 koin</span><span>Juara 3: Jetpack 7 hari</span>'+(on?'<div class="bt" data-evw="1">Kirim Link ke WhatsApp</div>':'<div class="bt ds">Event sudah berakhir</div>')+'</div>';
+plEl.innerHTML='<div class="ms"><b>Event Mini</b><span>Syarat: upload video singkat WG of Archer Survival ke sosmed, lalu kirim link videonya ke WhatsApp.</span><span>Berakhir: 1 Januari 2027</span><span>Pemenang: view terbanyak (minimal 7.000 view)</span><span>Pemenang diumumkan: 3 Januari 2027</span></div><div class="ms"><b>Hadiah</b><span>Juara 1: Grup WhatsApp 1000 member</span><span>Juara 2: 10.000 koin</span><span>Juara 3: Grup wa 300 member</span>'+(on?'<div class="bt" data-evw="1">Kirim Link ke WhatsApp</div>':'<div class="bt ds">Event sudah berakhir</div>')+'</div>';
 cnEl.textContent=sv.coins;
 }
 function evSend(){
