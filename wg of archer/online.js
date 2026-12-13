@@ -1,8 +1,9 @@
 let olRole='',olOn='',olH=0,olG=0,olD=0,olSolo=0,olBusy=0,olPeer=null,olC=null,olCs=[],olMode='c',olSz=2,olCode='',olMsgT='',olMt=null,olLb={n:[],m:'c',z:2};
-let olOp={r:null,a:0,w:0,v:0,n:''},olNid=0,olDt=0,olEt=0,olBn=null,olLm=null,olDx=0,olTm=1,olLt=0;
-const OLK=Object.keys(p),OLX=OLK.indexOf('x'),OLF=OLK.indexOf('f'),OLV=OLK.indexOf('vx');
+let olOp={r:null,a:0,w:0,v:0,n:''},olNid=0,olDt=0,olEt=0,olBn=null,olLm=null,olDx=0,olTm=1,olLt=0,olTk=0,olTo=0,olPend=null,olPt=0,olMtT=0;
+const OLK=Object.keys(p),OLX=OLK.indexOf('x'),OLF=OLK.indexOf('f'),OLV=OLK.indexOf('vx'),OLP=OLK.length;
 const OLS=new WeakSet(),OLB=new Set(['q','b','m']),OLZ=['Solo','Duo','Trio','Squad'];
 const OLN=()=>String(pf.nm||'Pemanah').slice(0,14);
+const olNum=v=>typeof v=='number'&&isFinite(v),olFx=v=>olNum(v)?+v.toFixed(2):0,olRv2=r=>Array.isArray(r)&&r.length==OLP&&r.every(olNum),olBadK=k=>k=='__proto__'||k=='constructor'||k=='prototype';
 const olEsc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const olCss=document.createElement('style');
 olCss.textContent='#olp{position:fixed;inset:0;z-index:12;display:none;align-items:center;justify-content:center;background:rgba(6,9,18,.88);font-family:system-ui,sans-serif;color:#e8dfcc;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;box-sizing:border-box}#olp.on{display:flex}.olc{width:min(460px,100%);max-height:100%;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:14px;box-sizing:border-box;border-radius:14px;background:rgba(18,24,38,.97);border:1px solid rgba(220,228,244,.16)}.olc b{font-size:17px;color:#ffd45a}.olc span,.olc em{font-size:12px;font-style:normal;color:rgba(232,223,204,.75)}.olr{display:flex;gap:6px;flex-wrap:wrap}.olr>*{flex:1 1 90px}.olb{display:flex;align-items:center;justify-content:center;min-height:32px;padding:0 10px;border-radius:16px;font-size:12px;font-weight:600;background:rgba(212,176,120,.3);border:1px solid rgba(228,198,146,.45);color:#f4e8d2;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;box-sizing:border-box}.olb.on{background:#c9a24a;color:#2a2008}.olb.gh{background:none;border-color:rgba(220,228,244,.18);color:rgba(222,229,244,.75)}.olk{font-size:30px;font-weight:800;letter-spacing:.2em;text-align:center;color:#ffe09a;cursor:pointer}#oli{height:34px;border-radius:10px;border:1px solid rgba(220,228,244,.25);background:rgba(8,12,22,.7);color:#fff;font-size:16px;text-align:center;letter-spacing:.2em;text-transform:uppercase;outline:none;box-sizing:border-box;width:100%}.olq{display:flex;justify-content:space-between;align-items:center;padding:5px 9px;border-radius:8px;background:rgba(255,255,255,.06);font-size:13px}.mdc.mol{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px),linear-gradient(110deg,#0f4a3a,#4be0a8)}';
@@ -14,7 +15,7 @@ function olBody(){
 if(olMt)return '<b>'+olEsc(olMt[0])+'</b><span>'+olEsc(olMt[1])+'</span><div class="olb on" data-o="ok">Oke</div>';
 let h='<b>Mabar Online</b>';
 if(!olRole){
-h+='<span>Nama kamu: '+olEsc(OLN())+'. Nama ini terlihat oleh temanmu.</span><div class="olb on" data-o="mk">Buat Room</div><input id="oli" maxlength="5" placeholder="KODE ROOM" autocomplete="off" spellcheck="false"><div class="olb" data-o="jn">Gabung Room</div><div class="olb" data-o="bt">Duo / Trio / Squad bareng Bot Pro</div>';
+h+='<span>Nama kamu: '+olEsc(OLN())+'. Nama ini terlihat oleh temanmu.</span><div class="olb on" data-o="mk">Buat Room</div><input id="oli" maxlength="5" placeholder="KODE ROOM" autocomplete="off" spellcheck="false"><div class="olb" data-o="jn">Gabung Room</div><div class="olb" data-o="bt">Duo / Trio / Squad bareng Bot Pro</div><div class="olb gh" data-o="x">Kembali</div>';
 }else{
 const ho=olRole=='h',nm=ho?[OLN()].concat(olCs.filter(o=>o.ok).map(o=>o.n)):(olLb.n||[]),md=ho?olMode:olLb.m,z=ho?olSz:olLb.z;
 if(!olSolo)h+='<span>Kode room, kasih ke temanmu:</span><div class="olk" data-o="cp">'+olEsc(olCode)+'</div>';
@@ -31,31 +32,46 @@ if(olMsgT)h+='<em>'+olEsc(olMsgT)+'</em>';
 return h;
 }
 function olUI(){
-const i=document.getElementById('oli'),v=i?i.value:'';
+const i=document.getElementById('oli'),v=i?i.value:'',f=!!i&&document.activeElement===i;
 olEl.innerHTML='<div class="olc">'+olBody()+'</div>';
 const n=document.getElementById('oli');
-if(n&&v)n.value=v;
+if(n){if(v)n.value=v;if(f)n.focus()}
 }
-function olSay(t){olMsgT=t;olUI()}
+function olSay(t){
+olMsgT=t;olUI();
+clearTimeout(olMtT);
+if(!olBusy)olMtT=setTimeout(()=>{if(olMsgT==t){olMsgT='';olUI()}},3500);
+}
 function olOpen(){
-if(SPC||sv.sel==6){olMt=['Belum didukung','Karakter ini belum bisa dipakai di mabar online. Pilih karakter panah lain.'];}
+if(SPC||sv.sel==6){olMt=['Belum didukung','Karakter ini belum bisa dipakai di mabar online. Pilih karakter panah lain.']}
 else olMt=null;
+olMsgT='';
 mdClose();olEl.classList.add('on');olUI();
 }
 function olModal(t,x){olMt=[t,x];olEl.classList.add('on');olUI()}
-function olSend(c,m){try{if(c&&c.open)c.send(m)}catch(x){}}
-function olAll(m){for(const o of olCs)if(o.ok)olSend(o.c,m)}
+function olSend(c,m,l){
+try{
+if(!c||!c.open)return;
+if(l&&c.dataChannel&&c.dataChannel.bufferedAmount>262144)return;
+c.send(m);
+}catch(x){}
+}
+function olAll(m,l){for(const o of olCs)if(o.ok)olSend(o.c,m,l)}
 function olOpC(){return olRole=='g'?olC:(olCs[0]&&olCs[0].c)}
 function olPc(id){const o=olCs.find(z=>z.id==id);return o&&o.c}
 function olLoad(){
-return new Promise((ok,no)=>{
+if(window.Peer)return Promise.resolve();
+const u=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js'];
+const t=i=>new Promise((ok,no)=>{
 if(window.Peer)return ok();
 const s=document.createElement('script');
-s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';
-s.onload=()=>window.Peer?ok():no();
-s.onerror=()=>no();
+const to=setTimeout(()=>{s.remove();no()},9000);
+s.src=u[i];
+s.onload=()=>{clearTimeout(to);window.Peer?ok():no()};
+s.onerror=()=>{clearTimeout(to);s.remove();no()};
 document.head.appendChild(s);
 });
+return t(0).catch(()=>t(1));
 }
 function olGen(){
 const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -64,13 +80,16 @@ for(let i=0;i<5;i++)s+=a[M.floor(M.random()*a.length)];
 return s;
 }
 function olKill(){
-const pr=olPeer;
-olPeer=null;olC=null;olCs=[];olRole='';olOn='';olH=0;olG=0;olD=0;olSolo=0;olBusy=0;
+const a=olPeer,b=olPend;
+olTk++;
+clearTimeout(olTo);olTo=0;
+olPeer=null;olPend=null;olC=null;olCs=[];olRole='';olOn='';olH=0;olG=0;olD=0;olSolo=0;olBusy=0;olDx=0;
+olLb={n:[],m:'c',z:2};
 for(let i=S.length-1;i>=0;i--)if(S[i].ol)S.splice(i,1);
-if(pr)setTimeout(()=>{try{pr.destroy()}catch(x){}},400);
+for(const x of [a,b])if(x)setTimeout(()=>{try{x.destroy()}catch(e){}},400);
 }
 function olLeave(){
-if(!olRole&&!olOn&&!olPeer)return;
+if(!olRole&&!olOn&&!olPeer&&!olPend&&!olBusy)return;
 try{
 if(olRole=='g')olSend(olC,{t:'bye'});
 else if(olRole=='h')olAll({t:'bye'});
@@ -94,59 +113,93 @@ olKill();olMsgT=m;olUI();
 function olHostGo(){
 if(olBusy)return;
 olBusy=1;olSay('Menghubungkan...');
+const tk=olTk;
 olLoad().then(()=>{
+if(tk!==olTk)return;
 let n=0;
 const t=()=>{
-const code=olGen(),pr=new Peer('wgoas-'+code);
-pr.on('open',()=>{olPeer=pr;olCode=code;olRole='h';olSolo=0;olMode='c';olBusy=0;olMsgT='';olUI()});
-pr.on('connection',olAcc);
-pr.on('disconnected',()=>{try{pr.reconnect()}catch(x){}});
+if(tk!==olTk)return;
+const code=olGen();
+let pr;
+try{pr=new Peer('wgoas-'+code)}catch(x){olKill();olSay('Gagal membuat room');return}
+olPend=pr;
+clearTimeout(olTo);
+olTo=setTimeout(()=>{if(tk===olTk&&olPeer!==pr){olKill();olSay('Server tidak merespons. Coba lagi.')}},12000);
+pr.on('open',()=>{
+if(tk!==olTk){try{pr.destroy()}catch(x){}return}
+clearTimeout(olTo);olTo=0;
+olPeer=pr;olCode=code;olRole='h';olSolo=0;olMode='c';olBusy=0;olMsgT='';olUI();
+});
+pr.on('connection',c=>{
+if(tk===olTk&&olPeer===pr)olAcc(c);
+else try{c.close()}catch(x){}
+});
+pr.on('disconnected',()=>{
+if(tk!==olTk||olPeer!==pr)return;
+setTimeout(()=>{try{if(tk===olTk&&olPeer===pr&&!pr.destroyed&&pr.disconnected)pr.reconnect()}catch(x){}},1500);
+});
 pr.on('error',e=>{
+if(tk!==olTk||olPend!==pr)return;
 if(e.type=='unavailable-id'&&n++<5){try{pr.destroy()}catch(x){}t();return}
 if(olPeer===pr)return;
-olBusy=0;olSay('Gagal membuat room');
+olKill();olSay('Gagal membuat room');
 });
 };
 t();
-}).catch(()=>{olBusy=0;olSay('Gagal memuat WebRTC. Cek koneksi internet.')});
+}).catch(()=>{if(tk!==olTk)return;olBusy=0;olSay('Gagal memuat WebRTC. Cek koneksi internet.')});
 }
 function olJoin(){
-const i=document.getElementById('oli'),code=(i?i.value:'').trim().toUpperCase();
-if(code.length<4){olSay('Masukkan kode room');return}
+const i=document.getElementById('oli'),code=(i?i.value:'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(olBusy)return;
+if(code.length<5){olSay('Masukkan kode room 5 karakter');return}
 olBusy=1;olSay('Menghubungkan...');
+const tk=olTk;
 olLoad().then(()=>{
-const pr=new Peer();
+if(tk!==olTk)return;
+let pr;
+try{pr=new Peer()}catch(x){olKill();olSay('Gagal terhubung');return}
 olPeer=pr;
-const to=setTimeout(()=>{if(!olC){olKill();olSay('Room tidak ditemukan')}},12000);
+clearTimeout(olTo);
+olTo=setTimeout(()=>{if(tk===olTk&&!olC){olKill();olSay('Room tidak ditemukan')}},15000);
 pr.on('open',()=>{
-const c=pr.connect('wgoas-'+code,{reliable:true,serialization:'json'});
+if(tk!==olTk)return;
+let c;
+try{c=pr.connect('wgoas-'+code,{reliable:true,serialization:'json'})}catch(x){olKill();olSay('Gagal terhubung');return}
 c.on('open',()=>{
-clearTimeout(to);
-olC=c;olRole='g';olCode=code;olBusy=0;olMsgT='';
-c.send({t:'hi',n:OLN()});
+if(tk!==olTk){try{c.close()}catch(x){}return}
+clearTimeout(olTo);olTo=0;
+olC=c;olRole='g';olCode=code;olBusy=0;olMsgT='';olLt=performance.now();
+olSend(c,{t:'hi',n:OLN(),k:OLP});
 olUI();
 });
-c.on('data',olGm);
-c.on('close',()=>olLost('Koneksi ke host terputus'));
-c.on('error',()=>olLost('Koneksi ke host terputus'));
+c.on('data',m=>{
+if(tk!==olTk||olC!==c)return;
+try{olGm(m)}catch(x){console.error(x)}
+});
+c.on('close',()=>{if(tk===olTk&&olC===c)olLost('Koneksi ke host terputus')});
+c.on('error',()=>{
+if(tk!==olTk)return;
+if(olC===c)olLost('Koneksi ke host terputus');
+else{olKill();olSay('Gagal terhubung ke room')}
+});
 });
 pr.on('error',e=>{
-clearTimeout(to);
-if(olRole)return;
+if(tk!==olTk||olRole)return;
 olKill();
 olSay(e.type=='peer-unavailable'?'Room tidak ditemukan':'Gagal terhubung');
 });
-}).catch(()=>{olBusy=0;olSay('Gagal memuat WebRTC. Cek koneksi internet.')});
+}).catch(()=>{if(tk!==olTk)return;olBusy=0;olSay('Gagal memuat WebRTC. Cek koneksi internet.')});
 }
 function olAcc(c){
-if(olOn||olCs.length>=3||olSolo){
+if(olOn||olRole!='h'||olCs.length>=3||olSolo){
 c.on('open',()=>{olSend(c,{t:'no'});setTimeout(()=>{try{c.close()}catch(x){}},400)});
 return;
 }
 const o={c,id:c.peer,n:'',ok:0,lt:performance.now()};
+const old=olCs.find(z=>z.id==o.id);
+if(old){olCs.splice(olCs.indexOf(old),1);try{old.c.close()}catch(x){}}
 olCs.push(o);
-c.on('data',m=>olHm(o,m));
+c.on('data',m=>{try{olHm(o,m)}catch(x){console.error(x)}});
 c.on('close',()=>olDrop(o));
 c.on('error',()=>olDrop(o));
 }
@@ -160,7 +213,7 @@ if(duS==2&&duF)return;
 olFin('Lawan keluar','Kamu menang karena lawan terputus.');
 return;
 }
-if(olOn=='c'){ban(o.n+' keluar');olTm=M.max(1,olTm-1);return}
+if(olOn=='c'){if(o.ok)ban(o.n+' keluar');olTm=M.max(1,olTm-1);return}
 if(olRole=='h')olLbx();
 }
 function olLbx(){
@@ -169,48 +222,73 @@ olAll({t:'lb',n,m:olMode,z:olSz});
 olUI();
 }
 function olHm(o,m){
-if(!m||!m.t)return;
+if(!m||typeof m.t!='string')return;
 o.lt=performance.now();
-if(m.t=='hi'){o.n=String(m.n||'Pemain').slice(0,14);o.ok=1;olLbx();return}
+if(m.t=='hi'){
+if(m.k!==OLP){olSend(o.c,{t:'no',r:1});setTimeout(()=>{try{o.c.close()}catch(x){}},400);olDrop(o);return}
+o.n=String(m.n||'Pemain').slice(0,14);o.ok=1;olLbx();return;
+}
 if(m.t=='bye'){olDrop(o);return}
-if(!olOn)return;
+if(m.t=='pg'||!o.ok||!olOn)return;
 if(m.t=='st'){
-if(olOn=='d'){olOp.r=m.r;olOp.a=m.a;olOp.w=m.w;olOp.v=m.v;return}
+if(!olRv2(m.r)||!olNum(m.a)||!olNum(m.w))return;
+if(olOn=='d'){olOp.r=m.r;olOp.a=m.a;olOp.w=m.w;olOp.v=olNum(m.v)?m.v:VW;return}
 const s=S.find(z=>z.pid==o.id);
 if(s)olAp(s,m);
 }else if(m.t=='ar'){
-olAr(m);
+if(!olAr(m))return;
 if(olOn=='c')for(const x of olCs)if(x!==o&&x.ok)olSend(x.c,{t:'ar',x:m.x,y:m.y,vx:m.vx,vy:m.vy,c:m.c,e:m.e});
 }else if(m.t=='he'){
+if(olOn!='c'||!olNum(m.d)||m.d<=0||m.d>1e7)return;
 const e=E.find(z=>z.nid==m.i);
-if(e&&!e.dd)hurtE(e,m.d,m.x);
-}else if(m.t=='hit')olHit(m.f,m.x);
+if(e&&!e.dd)hurtE(e,m.d,m.x<0?-1:1);
+}else if(m.t=='hit'){
+if(olOn=='d'&&olNum(m.f)&&olNum(m.x))olHit(M.max(0,M.min(1,m.f)),m.x);
+}
 }
 function olGm(m){
-if(!m||!m.t)return;
+if(!m||typeof m.t!='string')return;
 olLt=performance.now();
-if(m.t=='lb'){olLb=m;olUI();return}
-if(m.t=='go'){olRun(m.m,m.z,m.h);return}
-if(m.t=='no'){olLost('Room penuh atau sedang bermain');return}
+if(m.t=='pg'){olSend(olC,{t:'pg'});return}
+if(m.t=='lb'){
+if(olOn||!Array.isArray(m.n))return;
+olLb={n:m.n.slice(0,4).map(x=>String(x).slice(0,14)),m:m.m=='d'?'d':'c',z:M.max(1,M.min(4,(m.z|0)||2))};
+olUI();return;
+}
+if(m.t=='go'){
+if(!olOn&&(m.m=='c'||m.m=='d'))olRun(m.m,M.max(1,M.min(4,(m.z|0)||1)),String(m.h||'').slice(0,14));
+return;
+}
+if(m.t=='no'){olLost(m.r?'Versi game berbeda. Muat ulang game kamu.':'Room penuh atau sedang bermain');return}
 if(m.t=='bye'){olLost('Host keluar dari room');return}
 if(!olOn)return;
-if(m.t=='st'){olOp.r=m.r;olOp.a=m.a;olOp.w=m.w;olOp.v=m.v}
-else if(m.t=='sn')olSn(m);
+if(m.t=='st'){
+if(olRv2(m.r)&&olNum(m.a)&&olNum(m.w)){olOp.r=m.r;olOp.a=m.a;olOp.w=m.w;olOp.v=olNum(m.v)?m.v:VW}
+}else if(m.t=='sn'){if(olOn=='c')olSn(m)}
 else if(m.t=='ar')olAr(m);
-else if(m.t=='bk')olBkIn();
-else if(m.t=='dmg'){olDx=1;try{hurtP(m.d,m.x)}finally{olDx=0}}
-else if(m.t=='hit')olHit(m.f,m.x);
-else if(m.t=='end')olFin('Boss Rush Co-op selesai','Bos dikalahkan: '+m.k+'  -  Koin didapat: '+m.k*20);
+else if(m.t=='bk'){if(olOn=='c')olBkIn()}
+else if(m.t=='dmg'){
+if(olOn!='c'||!olNum(m.d)||m.d<=0||m.d>1e7)return;
+olDx=1;
+try{hurtP(m.d,olNum(m.x)?m.x:p.x)}finally{olDx=0}
+}else if(m.t=='hit'){
+if(olOn=='d'&&olNum(m.f)&&olNum(m.x))olHit(M.max(0,M.min(1,m.f)),m.x);
+}else if(m.t=='end'){
+if(olOn=='c'){const k=olNum(m.k)?m.k|0:0;olFin('Boss Rush Co-op selesai','Bos dikalahkan: '+k+'  -  Koin didapat: '+k*20)}
+}
 }
 function olGo(){
+if(olOn||olRole!='h')return;
 const hs=olCs.filter(o=>o.ok);
 if(olMode=='d'&&hs.length!=1){olSay('Mode 1 vs 1 butuh tepat 2 pemain');return}
+for(const o of olCs)if(!o.ok){olSend(o.c,{t:'no'});setTimeout(()=>{try{o.c.close()}catch(x){}},400)}
 olCs=hs;
 const z=M.max(olSz,1+hs.length);
 olAll({t:'go',m:olMode,z,h:OLN()});
 olRun(olMode,z,'');
 }
 function olRun(m,z,hn){
+if(olOn)return;
 olOn=m;olD=m=='d'?1:0;olH=m=='c'&&olRole!='g'?1:0;olG=m=='c'&&olRole=='g'?1:0;
 olMsgT='';olMt=null;olEl.classList.remove('on');
 olOp={r:null,a:0,w:0,v:VW,n:olRole=='g'?(hn||'Lawan'):((olCs[0]&&olCs[0].n)||'Lawan')};
@@ -228,11 +306,7 @@ const s={ol:1,rm:bt?0:1,bt,pid:id,nm:n,c:{n},id:0,q,ws:bt?[1,2,1][i%3]:0,x:p.x+(
 S.push(s);
 return s;
 }
-function olPk(){
-const r=[];
-for(let i=0;i<OLK.length;i++){const v=p[OLK[i]];r.push(typeof v=='number'?+v.toFixed(2):v)}
-return r;
-}
+function olPk(){return OLK.map(k=>olFx(p[k]))}
 function olAp(s,m){
 const q=s.q,r=m.r;
 for(let i=0;i<OLK.length;i++)q[OLK[i]]=r[i];
@@ -247,7 +321,7 @@ if(!s.ol)continue;
 if(s.bt){
 const q=s.q;
 q.x=s.x;q.f=s.f;q.vx=s.vx;q.hp=s.hp;q.mh=s.mh;q.dead=s.dead>0?1:0;
-pl.push({i:s.pid,n:s.nm,r:OLK.map(k=>q[k]),a:s.al,w:s.ws,b:1});
+pl.push({i:s.pid,n:s.nm,r:OLK.map(k=>olFx(q[k])),a:olFx(s.al),w:s.ws,b:1});
 }else if(s.raw)pl.push({i:s.pid,n:s.nm,r:s.raw,a:s.tal,w:s.ws,b:0});
 }
 const en=[],pr=[];
@@ -273,27 +347,35 @@ pr.push(o);
 return{t:'sn',p:pl,e:en,r:pr,b:olBn};
 }
 function olSn(m){
+if(!Array.isArray(m.p)||!Array.isArray(m.e)||!Array.isArray(m.r))return;
 const ids=new Set();
-for(const d of m.p){
+for(const d of m.p.slice(0,8)){
+if(!d||d.i==null||!olRv2(d.r)||!olNum(d.a)||!olNum(d.w))continue;
 if(olPeer&&d.i==olPeer.id)continue;
 ids.add(d.i);
 let s=S.find(z=>z.pid==d.i);
-if(!s){s=olMk(d.i,d.n,d.b,0);s.rm=1;s.x=d.r[OLX];s.tx=s.x}
+if(!s){s=olMk(d.i,String(d.n||'Pemain').slice(0,14),d.b?1:0,0);s.rm=1;s.x=d.r[OLX];s.tx=s.x}
 olAp(s,d);
 }
 for(let i=S.length-1;i>=0;i--)if(S[i].ol&&!ids.has(S[i].pid))S.splice(i,1);
 const seen=new Set();
-for(const d of m.e){
+for(const d of m.e.slice(0,40)){
+if(!d||!olNum(d.nid)||!olNum(d.x))continue;
 let e=E.find(z=>z.nid==d.nid);
 if(!e){e={hl:[]};e.x=d.x;E.push(e)}
-for(const k in d)if(k!='x')e[k]=d[k];
+for(const k in d)if(k!='x'&&k!='hl'&&!olBadK(k)&&typeof d[k]!='object')e[k]=d[k];
 e.tx=d.x;
 seen.add(d.nid);
 }
 for(let i=E.length-1;i>=0;i--)if(!seen.has(E[i].nid))E.splice(i,1);
 for(let i=Pr.length-1;i>=0;i--)if(OLB.has(Pr[i].t))Pr.splice(i,1);
-for(const o of m.r){o.hs=[];o.tr=[];Pr.push(o)}
-if(m.b)ban(m.b);
+for(const d of m.r.slice(0,60)){
+if(!d||!OLB.has(d.t)||!olNum(d.x)||!olNum(d.y))continue;
+const o={};
+for(const k in d)if(!olBadK(k)&&typeof d[k]!='object')o[k]=d[k];
+o.hs=[];o.tr=[];Pr.push(o);
+}
+if(typeof m.b=='string')ban(m.b.slice(0,80));
 }
 function olUpE(dt){
 const k=M.min(1,dt*15);
@@ -304,9 +386,12 @@ if(e.tx!=null)e.x+=(e.tx-e.x)*k;
 }
 }
 function olAr(m){
-const a={x:m.x,y:m.y,vx:m.vx,vy:m.vy,tr:[],st:0,l:0,c:m.c,an:M.atan2(m.vy,m.vx),dm:0,pr:0,hit:[],ev:m.e,vf:1};
+if(!(olNum(m.x)&&olNum(m.y)&&olNum(m.vx)&&olNum(m.vy)&&olNum(m.c)&&olNum(m.e)&&m.e>=0&&m.e<AE.length&&m.e%1==0))return 0;
+if(A.length>400)return 0;
+const a={x:m.x,y:m.y,vx:m.vx,vy:m.vy,tr:[],st:0,l:0,c:M.max(0,M.min(1,m.c)),an:M.atan2(m.vy,m.vx),dm:0,pr:0,hit:[],ev:m.e,vf:1};
 OLS.add(a);
 A.push(a);
+return 1;
 }
 function olHit(f,x){
 if(p.dead>0||duS!=1)return;
@@ -460,16 +545,22 @@ if(msg&&msg!==olLm){olLm=msg;olBn=msg.t}
 if(p.dead>0&&!olAlive()){olEt+=dt;if(olEt>2.5){olEt=0;const k=brK;olAll({t:'end',k});olFin('Boss Rush Co-op selesai','Bos dikalahkan: '+k+'  -  Koin didapat: '+k*20)}}
 else olEt=0;
 }
+function olLobby(nw){
+if(olRole=='h'&&olPeer){
+for(const o of olCs.slice())if(nw-o.lt>(o.ok?12000:8000)){try{o.c.close()}catch(x){}olDrop(o)}
+if(nw-olPt>2000){olPt=nw;olAll({t:'pg'})}
+}else if(olRole=='g'&&olC&&nw-olLt>12000)olLost('Koneksi ke host terputus');
+}
 function olLoop(){
-if(!olOn||inMenu)return;
 const nw=performance.now();
+if(!olOn){olLobby(nw);return}
+if(inMenu)return;
 if(olRole=='h'){
 for(const o of olCs.slice())if(o.ok&&nw-o.lt>10000){try{o.c.close()}catch(x){}olDrop(o)}
 if(!olOn)return;
 }else if(olRole=='g'&&nw-olLt>10000){olLost('Koneksi ke host terputus');return}
-if(olH){olAll(olSnap());olBn=null;return}
-const m={t:'st',r:olPk(),a:M.max(0,GY-p.y),w:sv.ws,v:VW};
-olSend(olOn=='d'?olOpC():olC,m);
+if(olH){olAll(olSnap(),1);olBn=null;return}
+olSend(olOn=='d'?olOpC():olC,{t:'st',r:olPk(),a:M.max(0,GY-p.y),w:sv.ws,v:VW},1);
 }
 setInterval(olLoop,66);
 function olHud(){
@@ -522,7 +613,7 @@ return;
 if(e.ol){
 if(e.dd||duS!=1)return;
 const s=e.sh>.6&&dx==-e.f?d*.15:d,h0=e.hp;
-olSend(olOpC(),{t:'hit',f:s/e.mh,x:p.x});
+olSend(olOpC(),{t:'hit',f:s/M.max(1,e.mh),x:p.x});
 e.hp=h0+1e6;olHe(e,d,dx);e.hp=M.max(1,h0-s);
 return;
 }
@@ -575,7 +666,7 @@ olUe(dt);
 };
 const olUh=upH;
 upH=function(dt){
-if(olOn=='c'&&p.dead>3)p.dead=3;
+if(olOn&&p.dead>2)p.dead=2;
 olUh(dt);
 };
 const olDs=drawS;
@@ -609,13 +700,18 @@ if(!t)return;
 const k=t.dataset.o;
 if(k=='mk')olHostGo();
 else if(k=='jn')olJoin();
-else if(k=='bt'){olRole='h';olSolo=1;olMode='c';olSz=2;olCode='';olCs=[];olMsgT='';olUI()}
+else if(k=='bt'){olBusy=0;olRole='h';olSolo=1;olMode='c';olSz=2;olCode='';olCs=[];olMsgT='';olUI()}
 else if(k=='mc'||k=='md'){olMode=k=='mc'?'c':'d';olLbx()}
 else if(k=='z'){olSz=+t.dataset.z;olLbx()}
 else if(k=='go')olGo();
-else if(k=='cp'){try{navigator.clipboard.writeText(olCode)}catch(x){}olSay('Kode disalin')}
-else if(k=='x'){olLeave();olEl.classList.remove('on');mdOpen()}
-else if(k=='ok'){olMt=null;olEl.classList.remove('on');mdOpen()}
+else if(k=='cp'){
+let r=null;
+try{r=navigator.clipboard.writeText(olCode)}catch(x){}
+if(r&&r.then)r.then(()=>olSay('Kode disalin'),()=>olSay('Gagal menyalin, salin manual'));
+else olSay('Gagal menyalin, salin manual');
+}
+else if(k=='x'){olLeave();olMsgT='';olEl.classList.remove('on');mdOpen()}
+else if(k=='ok'){olMt=null;olMsgT='';olEl.classList.remove('on');mdOpen()}
 });
 ['keydown','keyup','keypress','pointerdown','touchstart','mousedown'].forEach(n=>olEl.addEventListener(n,e=>e.stopPropagation()));
 (function(){
