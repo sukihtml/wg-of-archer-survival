@@ -28,6 +28,7 @@ const Z=[
 const KW={};for(const z of Z)KW[z[0]]=z;
 const KS=VER+SALT+Z.map(z=>z[0]).join('');
 Z.push(['sayapsaljun25','w',3]);KW.sayapsaljun25=Z[Z.length-1];
+Z.push(['frostnoel25','o',6]);KW.frostnoel25=Z[Z.length-1];
 const sb=s=>{const o=[];s=unescape(encodeURIComponent(s));for(let i=0;i<s.length;i++)o.push(s.charCodeAt(i));return o};
 const bs=a=>decodeURIComponent(escape(String.fromCharCode.apply(null,a)));
 const pr=[];for(let n=2;pr.length<64;n++)if(pr.every(p=>n%p))pr.push(n);
@@ -177,12 +178,13 @@ ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},vk,new Uint8Array(ub
 }catch(x){}
 if(!ok||(d.length!=4&&d.length!=5))throw 'Kode voucher tidak valid';
 const c=+d[1],e=+d[3],w=d.length==5?d[4]:'';
-if(!NCR.test(d[2])||(w?(w!='SW'||c!==0):(!(c>=1&&c<=1e6)||c%1)))throw 'Kode voucher tidak valid';
+if(!NCR.test(d[2])||(w?((w!='SW'&&w!='FN')||c!==0):(!(c>=1&&c<=1e6)||c%1)))throw 'Kode voucher tidak valid';
 if(d[0]!==gid())throw 'Voucher ini untuk ID pemain lain';
 if(!(e>Date.now()/1000))throw 'Voucher sudah kedaluwarsa';
 if(used().includes(d[2]))throw 'Voucher sudah dipakai';
-if(w&&sv.wg.includes(3))throw 'Kamu sudah punya Sayap Salju';
-return {c,n:d[2],w:w?1:0};
+if(w=='SW'&&sv.wg.includes(3))throw 'Kamu sudah punya Sayap Salju';
+if(w=='FN'&&sv.own.includes(6))throw 'Kamu sudah punya Frost Noel';
+return {c,n:d[2],w:w=='FN'?2:w?1:0};
 }
 function tmsg(t,ok){
 const m=document.getElementById('tpm');
@@ -198,11 +200,12 @@ const u=used();
 u.push(r.n);
 localStorage.setItem(VCK,JSON.stringify(u.slice(-200)));
 sv.coins+=r.c;
-if(r.w){if(!sv.wg.includes(3))sv.wg.push(3);sv.ws=3}
+if(r.w==1){if(!sv.wg.includes(3))sv.wg.push(3);sv.ws=3}
+if(r.w==2){sv.own.push(6);if(mView=='t'||mView=='k')mList()}
 save();
 cnEl.textContent=sv.coins;
 i.value='';
-tmsg(r.w?'Berhasil! Sayap Salju didapat':'Berhasil! +'+nf(r.c)+' koin',1);
+tmsg(r.w==2?'Berhasil! Frost Noel didapat':r.w?'Berhasil! Sayap Salju didapat':'Berhasil! +'+nf(r.c)+' koin',1);
 }catch(x){tmsg(typeof x=='string'?x:'Kode voucher tidak valid',0)}
 busy=0;
 }
@@ -238,6 +241,13 @@ a.href='https://wa.me/'+WAN+'?text='+encodeURIComponent('Halo, saya mau beli Say
 a.target='_blank';a.rel='noopener';
 document.body.appendChild(a);a.click();a.remove();
 }
+else if(t=='pf'){
+if(!swOn()){tClose();return}
+const a=document.createElement('a');
+a.href='https://wa.me/'+WAN+'?text='+encodeURIComponent('Halo, saya mau beli Frost Noel (Rp15.000).\\nID Pemain: '+gid());
+a.target='_blank';a.rel='noopener';
+document.body.appendChild(a);a.click();a.remove();
+}
 else if(t[0]=='p'){
 const q=PKG[+t.slice(1)];
 if(!q)return;
@@ -247,6 +257,7 @@ a.target='_blank';a.rel='noopener';
 document.body.appendChild(a);a.click();a.remove();
 }
 }
+window.tOpen=tOpen;
 function tOpen(){
 let o=document.getElementById('tp');
 if(!o){
@@ -257,7 +268,7 @@ o.addEventListener('click',tClick);
 o.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter'&&e.target.id=='tpi'){e.preventDefault();klaim()}});
 }
 const ct=typeof coinTag=='string'?coinTag:'';
-o.innerHTML='<div class="tw"><div class="th"><b>Top-up Koin</b><div class="tx" data-t="x">&times;</div></div><div class="pq">ID Pemain</div><div class="ti"><span>'+gid()+'</span><div class="bt" data-t="c">Salin</div></div><div class="pq">Pilih paket, lalu bayar lewat WhatsApp</div><div class="tg">'+PKG.map((q,i)=>'<div class="tc"><div class="rc">'+ct+nf(q[1])+'</div><small>Rp'+nf(q[0])+'</small><div class="bt" data-t="p'+i+'">Pesan</div></div>').join('')+'</div>'+(swOn()&&typeof wnImg=='function'?'<div class="tc" style="flex-direction:row;gap:8px;padding:8px 10px"><img src="'+wnImg(3)+'" alt="" style="width:44px;height:44px;object-fit:contain;flex:none"><div style="flex:1;min-width:0;text-align:left"><div style="font:700 13px system-ui,sans-serif;color:#ffd45a">Sayap Salju (Eksklusif)</div><small>Rp15.000 - sampai 24 Des 2026</small></div><div class="bt" data-t="pw" style="width:auto;min-width:64px;padding:0 12px">Pesan</div></div>':'')+'<div class="pq">Punya kode voucher?</div><div class="tv"><input id="tpi" autocomplete="off" spellcheck="false" placeholder="Tempel kode voucher"><div class="bt" data-t="k">Klaim</div></div><div class="pq" id="tpm"></div></div>';
+o.innerHTML='<div class="tw"><div class="th"><b>Top-up Koin</b><div class="tx" data-t="x">&times;</div></div><div class="pq">ID Pemain</div><div class="ti"><span>'+gid()+'</span><div class="bt" data-t="c">Salin</div></div><div class="pq">Pilih paket, lalu bayar lewat WhatsApp</div><div class="tg">'+PKG.map((q,i)=>'<div class="tc"><div class="rc">'+ct+nf(q[1])+'</div><small>Rp'+nf(q[0])+'</small><div class="bt" data-t="p'+i+'">Pesan</div></div>').join('')+'</div>'+(swOn()&&typeof wnImg=='function'?'<div class="tc" style="flex-direction:row;gap:8px;padding:8px 10px"><img src="'+wnImg(3)+'" alt="" style="width:44px;height:44px;object-fit:contain;flex:none"><div style="flex:1;min-width:0;text-align:left"><div style="font:700 13px system-ui,sans-serif;color:#ffd45a">Sayap Salju (Eksklusif)</div><small>Rp15.000 - sampai 24 Des 2026</small></div><div class="bt" data-t="pw" style="width:auto;min-width:64px;padding:0 12px">Pesan</div></div>':'')+(swOn()&&typeof chImg=='function'?'<div class="tc" style="flex-direction:row;gap:8px;padding:8px 10px"><img src="'+chImg(6)+'" alt="" style="width:44px;height:44px;object-fit:contain;flex:none"><div style="flex:1;min-width:0;text-align:left"><div style="font:700 13px system-ui,sans-serif;color:#ffd45a">Frost Noel (Eksklusif)</div><small>Rp15.000 - sampai 24 Des 2026</small></div><div class="bt" data-t="pf" style="width:auto;min-width:64px;padding:0 12px">Pesan</div></div>':'')+'<div class="pq">Punya kode voucher?</div><div class="tv"><input id="tpi" autocomplete="off" spellcheck="false" placeholder="Tempel kode voucher"><div class="bt" data-t="k">Klaim</div></div><div class="pq" id="tpm"></div></div>';
 o.classList.add('on');
 }
 const find=(t,i)=>Z.find(z=>z[1]==t&&z[2]===i);

@@ -120,6 +120,7 @@ if(a.ob)alHit(x,y);
 for(let j=0;j<4;j++)sp(3,x,y,rnd(-140,140),rnd(-140,60),rnd(.15,.3),1.5,'255,215,150',400,2);
 if(a.ev==4&&!a.sp)sHit(x,y,a);
 if(a.ev==5&&!a.sp)nHit(x,y,a);
+if(a.ev==6&&!a.sp)ncHit(x,y,a);
 if(a.pr>0){a.pr--;break}
 return true;
 }

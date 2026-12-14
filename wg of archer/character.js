@@ -13,6 +13,7 @@ const q=p.wa;
 if(M.random()<dt*(8+q*12)&&P.length<240){const l=rnd(.9,1.6);P.push({t:10,x:p.x-p.f*rnd(6,34),y:p.y-rnd(36,88),vx:-p.f*rnd(4,24)+p.vx*.3,vy:rnd(-22,2),l,m:l,r:rnd(2.6,4.4),c:'190,225,255',gv:6,dg:.8,an:rnd(0,TAU),sp:rnd(-5,5)})}
 if(M.random()<dt*(24+q*20))sp(1,p.x-p.f*rnd(6,56),p.y-rnd(30,100),rnd(-8,8),rnd(-18,-3),rnd(.5,.9),rnd(5,9),'s');
 }
+if(p.vt==6){ncEvFx(dt);return}
 if(p.vt==5){
 if(M.random()<dt*16&&P.length<240){const l=rnd(.8,1.5),a=rnd(0,TAU);P.push({t:10,x:p.x+M.cos(a)*rnd(10,22),y:p.y-rnd(8,70),vx:rnd(-6,6),vy:rnd(-26,-8),l,m:l,r:rnd(1.6,3),c:'205,232,255',gv:0,dg:.6,an:rnd(0,TAU),sp:rnd(-5,5)})}
 if(M.random()<dt*12)sp(1,p.x+rnd(-14,14),p.y-rnd(4,80),rnd(-6,6),rnd(-20,-6),rnd(.5,.9),rnd(4,8),'s');
@@ -473,6 +474,7 @@ ov(gx,0,1.2+v*.2,2.2+v*.25,PV.bk[v]);
 }
 }
 function drawP(part){
+if(p.vt==6){ncDraw(part);return}
 const sn=M.min(1,M.abs(p.vx)/190),ph=p.wk,id=M.sin(T*1.9),ce=p.ch,da=p.da,sh=p.sh;
 const sx=(1+p.sq*.55)*(1+p.vt*.03),sy=(1-p.sq*.55+p.air*M.min(.1,M.abs(p.vy)/6000))*(1+p.vt*.03);
 const hy=-26-(1-M.abs(M.sin(ph)))*2.4*sn*(1-p.air)+id*.45;

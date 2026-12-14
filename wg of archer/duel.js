@@ -253,7 +253,7 @@ q.an=M.atan2(q.vy,q.vx);q.tr.push({x:q.x,y:q.y});if(q.tr.length>16)q.tr.shift();
 q.vy+=430*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;
 if(M.random()<.6)sp(1,q.x-q.vx*.01,q.y-q.vy*.01,rnd(-8,8),rnd(-8,8),.3,8+q.c*6,a.k);
 if(q.c>.5&&M.random()<.5)sp(5,q.x-q.vx*.02,q.y-q.vy*.02,rnd(-24,24),rnd(-24,24),rnd(.3,.5),1.5,a.s,60,2);
-if(q.v==4)sTrP(q,dt);else if(q.v==5)nTrP(q,dt);
+if(q.v==4)sTrP(q,dt);else if(q.v==5)nTrP(q,dt);else if(q.v==6)ncTrP(q,dt);
 if(M.random()<.5)sp(3,q.x,q.y,rnd(-40,40),rnd(-40,40),rnd(.15,.3),1.6,a.c,200,2);
 let h=0;
 if(!p.dead&&p.inv<=0&&M.abs(q.x-p.x)<14&&q.y>p.y-62&&q.y<p.y+2){hurtP(q.dm,q.x-sgn(q.vx)*50);h=1}

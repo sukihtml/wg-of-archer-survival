@@ -1,5 +1,5 @@
 let inMenu=1,mView='h',mPrev=sv.sel;
-const CP=[0,200,550,1300,4200,5500];
+const CP=[0,200,550,1300,4200,5500,8000];
 const mnEl=document.getElementById('mn'),mhEl=document.getElementById('mh'),pnEl=document.getElementById('pn'),plEl=document.getElementById('pl'),ptEl=document.getElementById('pt'),cnEl=document.getElementById('cn');
 const tbEl=document.getElementById('tb');
 let shT='e';
@@ -532,7 +532,8 @@ plEl.innerHTML='<div class="ms"><b>Bonus 100 koin</b><span>Bagikan link game ke 
 cnEl.textContent=sv.coins;
 }
 const RDK='pemanah_redeem_v1';
-const RDL=[{k:'a',n:'VIP777',c:400},{k:'b',n:'VIP888',c:700},{k:'c',n:'WOASXWG',c:200},{k:'e',n:'WGXRPVIPPP',c:0,r:7512},{k:'f',n:'WGXGELOMBANGVIPPP',c:0,w:3211},{k:'g',n:'WOASXWG1',c:500},{k:'h',n:'LASSYXKITTYJETPACK',c:0,jp:1,ex:new Date(2026,10,7).getTime()},{k:'i',n:'4KCOINWOAS',c:4000,ex:new Date(2026,11,12,23,59,59,999).getTime()},{k:'j',n:'SAYAPSALJU25',c:0,wg:3,st:new Date(2026,11,25).getTime(),ex:new Date(2026,11,27,23,59,59,999).getTime()}];
+const RDL=[{k:'a',n:'VIP777',c:400},{k:'b',n:'VIP888',c:700},{k:'c',n:'WOASXWG',c:200},{k:'e',n:'WGXRPVIPPP',c:0,r:7512},{k:'f',n:'WGXGELOMBANGVIPPP',c:0,w:3211},{k:'g',n:'WOASXWG1',c:500},{k:'h',n:'LASSYXKITTYJETPACK',c:0,jp:1,ex:new Date(2026,10,7).getTime()},{k:'i',n:'4KCOINWOAS',c:4000,ex:new Date(2026,11,12,23,59,59,999).getTime()},{k:'j',n:'SAYAPSALJU25',c:0,wg:3,st:new Date(2026,11,25).getTime(),ex:new Date(2026,11,27,23,59,59,999).getTime()},{k:'l',n:'WGCHRISTMAS',c:0,ch:6,st:new Date(2026,11,25).getTime()}];
+const FNE=new Date(2026,11,25).getTime();
 const rdD={};
 try{const o=JSON.parse(localStorage.getItem(RDK)||'null');if(o)for(const q of RDL)if(o[q.k])rdD[q.k]=1}catch(x){}
 function rdSave(){try{localStorage.setItem(RDK,JSON.stringify(rdD))}catch(x){}}
@@ -600,11 +601,12 @@ if(rdD[q.k]){rdMsg('Kode sudah dipakai','er');return}
 if(q.st&&Date.now()<q.st){rdMsg('Kode belum aktif','er');return}
 if(q.ex&&Date.now()>=q.ex){rdMsg('Kode sudah kadaluarsa','er');return}
 if(q.wg&&sv.wg.includes(q.wg)){rdMsg('Kamu sudah punya Sayap Salju','er');return}
+if(q.ch&&sv.own.includes(q.ch)){rdMsg('Kamu sudah punya Frost Noel','er');return}
 if(q.jp&&sv.jp){rdMsg('Kamu sudah punya Jetpack','er');return}
-rdD[q.k]=1;sv.coins+=q.c;if(q.jp)sv.jp=1;if(q.wg){sv.wg.push(q.wg);sv.ws=q.wg}if(q.r!=null){pvS.rp=q.r;pvS.w=313;pvSave()}if(q.w!=null){if(q.w>sv.hi)sv.hi=q.w;sv.cw=q.w}save();rdSave();
+rdD[q.k]=1;sv.coins+=q.c;if(q.ch)sv.own.push(q.ch);if(q.jp)sv.jp=1;if(q.wg){sv.wg.push(q.wg);sv.ws=q.wg}if(q.r!=null){pvS.rp=q.r;pvS.w=313;pvSave()}if(q.w!=null){if(q.w>sv.hi)sv.hi=q.w;sv.cw=q.w}save();rdSave();
 inp.value='';
 cnEl.textContent=sv.coins;
-rdMsg(q.wg?'Berhasil! Sayap Salju didapat':q.jp?'Berhasil! Jetpack Lassy × Kitty didapat':q.w!=null?'Berhasil! Gelombang kamu jadi '+q.w:q.r!=null?'Berhasil! RP kamu jadi '+q.r:'Berhasil! +'+q.c.toLocaleString('id-ID')+' koin','ok');
+rdMsg(q.ch?'Berhasil! Frost Noel didapat':q.wg?'Berhasil! Sayap Salju didapat':q.jp?'Berhasil! Jetpack Lassy × Kitty didapat':q.w!=null?'Berhasil! Gelombang kamu jadi '+q.w:q.r!=null?'Berhasil! RP kamu jadi '+q.r:'Berhasil! +'+q.c.toLocaleString('id-ID')+' koin','ok');
 }
 plEl.addEventListener('keydown',e=>{if(e.target.id=='rdi'){e.stopPropagation();if(e.key=='Enter'){e.preventDefault();rdClaim();e.target.blur()}}});
 stApply();
@@ -626,6 +628,7 @@ if(k&&!ow)continue;
 let b;
 if(k)b=i==sv.sel&&!SPC?'<div class="bt ds">Dipilih</div>':'<div class="bt">Pilih</div>';
 else if(ow)b='<div class="bt ds">Dimiliki</div>';
+else if(i==6)b=Date.now()<FNE?'<div class="bt">Rp15.000</div>':'<div class="bt ds">Kode Redeem</div>';
 else b='<div class="bt'+(sv.coins>=CP[i]?'':' no')+'">'+coinTag+CP[i]+'</div>';
 a.push('<div class="cd'+((k?i==sv.sel&&!SPC:i==mPrev)?' on':'')+'" data-i="'+i+'"><div class="ic ch"><img src="'+chImg(i)+'"></div><b>'+AE[i].n+'</b><small>HP x'+GRM[i]+'  Damage x'+GRM[i]+'</small>'+b+'</div>');
 }
@@ -651,6 +654,7 @@ if(v!='h')mList();
 }
 function buyCh(i){
 if(sv.own.includes(i))return;
+if(i==6){if(Date.now()<FNE)tOpen();return}
 if(sv.coins<CP[i]){
 const b=plEl.querySelector('[data-i="'+i+'"] .bt');
 if(b)b.textContent='Koin kurang';
