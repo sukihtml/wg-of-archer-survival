@@ -1,10 +1,11 @@
-const CACHE = "wg-archer-v22";
+const CACHE = "wg-archer-v23";
 
 const ASSETS = [
   "./",
   "index.html",
   "manifest.json",
   "wg of archer/style.css",
+  "wg of archer/log.js",
   "wg of archer/gl2d.js",
   "wg of archer/core.js",
   "wg of archer/input.js",
@@ -12,6 +13,7 @@ const ASSETS = [
   "wg of archer/player.js",
   "wg of archer/projectiles.js",
   "wg of archer/character.js",
+  "wg of archer/wing-snow.js",
   "wg of archer/spear.js",
   "wg of archer/game-state.js",
   "wg of archer/fitur.js",
