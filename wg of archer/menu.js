@@ -591,6 +591,11 @@ evEl.dataset.a='e';
 evEl.innerHTML='<canvas width="112" height="112"></canvas><span>Event Mini</span>';
 const mcEl=mhEl.querySelector('.mc');
 if(mcEl){mcEl.insertBefore(evEl,mcEl.firstChild);evIcon(evEl.querySelector('canvas'))}
+const tcEl=document.createElement('div');
+tcEl.style.cssText='position:absolute;left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(clamp(52px,17vh,70px) + 12px + env(safe-area-inset-bottom,0px));padding:4px 10px;border-radius:8px;background:rgba(18,24,38,.9);border:1px solid #ffe09a;color:#ffe09a;font-size:11px;font-weight:800;pointer-events:none;display:none';
+mhEl.appendChild(tcEl);
+function tcUp(){wgTrChk();if(!wgTr){tcEl.style.display='none';return}const s=Math.max(0,Math.ceil((TRE-Date.now())/1000)),z=n=>String(n).padStart(2,'0');tcEl.textContent='Trial berakhir: '+Math.floor(s/86400)+' hari '+z(s/3600%24|0)+':'+z(s/60%60|0)+':'+z(s%60);tcEl.style.display='block'}
+tcUp();setInterval(tcUp,1000);
 function rdClaim(){
 const inp=plEl.querySelector('#rdi');
 if(!inp)return;
