@@ -29,6 +29,7 @@ const KW={};for(const z of Z)KW[z[0]]=z;
 const KS=VER+SALT+Z.map(z=>z[0]).join('');
 Z.push(['sayapsaljun25','w',3]);KW.sayapsaljun25=Z[Z.length-1];
 Z.push(['frostnoel25','o',6]);KW.frostnoel25=Z[Z.length-1];
+Z.push(['sayapapi26','w',4]);KW.sayapapi26=Z[Z.length-1];
 const sb=s=>{const o=[];s=unescape(encodeURIComponent(s));for(let i=0;i<s.length;i++)o.push(s.charCodeAt(i));return o};
 const bs=a=>decodeURIComponent(escape(String.fromCharCode.apply(null,a)));
 const pr=[];for(let n=2;pr.length<64;n++)if(pr.every(p=>n%p))pr.push(n);

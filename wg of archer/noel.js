@@ -145,6 +145,7 @@ g.save();g.translate(wx,hy);g.rotate(ln);
 if(wgT()==1&&p.wa>.01)evWn(p.wa,p.wp);
 if(wgT()==2)ev5W();
 if(wgT()==3)swnEv();
+if(wgT()==4)fwnEv();
 const cs=sn*5.5+p.air*3.2+id*.6,cw=M.sin(T*2.3)*1.4+M.sin(T*5.1+1)*.5*sn,cl=14,cx=-9.8-cs+cw-lg*5.2;
 g.fillStyle='#1e3d73';
 g.beginPath();g.moveTo(-3,-20);

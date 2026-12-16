@@ -50,7 +50,7 @@ function wnImg(k){
 return WGI[k]||(WGI[k]=chRender(()=>{
 p.f=1;p.wa=1;p.wp=1.3;
 g.translate(68,84);
-if(k==1)evWn(p.wa,p.wp);else if(k==2)ev5W();else swnEv();
+if(k==1)evWn(p.wa,p.wp);else if(k==2)ev5W();else if(k==4)fwnEv();else swnEv();
 }));
 }
 const PFK='pemanah_profil_v1';
@@ -242,7 +242,8 @@ sv.coins-=UC[l];sv.up[i]=l+1;save();mList();
 const WND=[
 {k:1,n:'Sayap Emas',d:'Bisa dipakai semua karakter',c:3000},
 {k:2,n:'Sayap Biru',d:'Bisa dipakai semua karakter',c:3000},
-{k:3,n:'Sayap Salju',d:'Eksklusif Natal, bisa dipakai semua karakter',c:3000,x:1}
+{k:3,n:'Sayap Salju',d:'Eksklusif Natal, bisa dipakai semua karakter',c:3000,x:1},
+{k:4,n:'Sayap Api',d:'Gaya phoenix, bisa dipakai semua karakter',c:3000}
 ];
 const SQP=[300,800,1300,2500];
 function wnHtml(){
