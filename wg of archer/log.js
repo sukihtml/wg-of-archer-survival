@@ -183,8 +183,8 @@ if(!NCR.test(d[2])||(w?((w!='SW'&&w!='FN')||c!==0):(!(c>=1&&c<=1e6)||c%1)))throw
 if(d[0]!==gid())throw 'Voucher ini untuk ID pemain lain';
 if(!(e>Date.now()/1000))throw 'Voucher sudah kedaluwarsa';
 if(used().includes(d[2]))throw 'Voucher sudah dipakai';
-if(w=='SW'&&sv.wg.includes(3))throw 'Kamu sudah punya Sayap Salju';
-if(w=='FN'&&sv.own.includes(6))throw 'Kamu sudah punya Frost Noel';
+if(w=='SW'&&wgPerm('wg').includes(3))throw 'Kamu sudah punya Sayap Salju';
+if(w=='FN'&&wgPerm('own').includes(6))throw 'Kamu sudah punya Frost Noel';
 return {c,n:d[2],w:w=='FN'?2:w?1:0};
 }
 function tmsg(t,ok){
@@ -201,8 +201,8 @@ const u=used();
 u.push(r.n);
 localStorage.setItem(VCK,JSON.stringify(u.slice(-200)));
 sv.coins+=r.c;
-if(r.w==1){if(!sv.wg.includes(3))sv.wg.push(3);sv.ws=3}
-if(r.w==2){sv.own.push(6);if(mView=='t'||mView=='k')mList()}
+if(r.w==1){wgGive('wg',3);sv.ws=3}
+if(r.w==2){wgGive('own',6);if(mView=='t'||mView=='k')mList()}
 save();
 cnEl.textContent=sv.coins;
 i.value='';
@@ -275,14 +275,14 @@ o.classList.add('on');
 const find=(t,i)=>Z.find(z=>z[1]==t&&z[2]===i);
 function pack(){
 const T=[];
-for(const i of sv.own)T.push(find('o',i)[0]);
-if(sv.own.includes(sv.sel))T.push('@'+find('o',sv.sel)[0]);
+for(const i of wgPerm('own'))T.push(find('o',i)[0]);
+if(wgPerm('own').includes(sv.sel))T.push('@'+find('o',sv.sel)[0]);
 for(const k of sv.sk){const z=find('k',k);if(z)T.push(z[0])}
 for(const k of sv.ek){const z=find('k',k);if(z&&sv.sk.includes(k))T.push('@'+z[0])}
 for(let i=0;i<4;i++)if(sv.up[i]>0)T.push(find('u',i)[0]+'.'+sv.up[i]);
 if(sv.lk>0)T.push(find('z',0)[0]+'.'+sv.lk);
-for(const k of sv.wg)T.push(find('w',k)[0]);
-if(sv.ws&&sv.wg.includes(sv.ws))T.push('@'+find('w',sv.ws)[0]);
+for(const k of wgPerm('wg'))T.push(find('w',k)[0]);
+if(sv.ws&&wgPerm('wg').includes(sv.ws))T.push('@'+find('w',sv.ws)[0]);
 if(sv.jp)T.push(find('j',0)[0]);
 if(sv.wl>0)T.push(find('e',0)[0]+'.'+sv.wl);
 for(const i of sv.sq)T.push(find('q',i)[0]+'.'+sv.sl[i]);
@@ -347,7 +347,7 @@ ek=ek.filter((v,i)=>sk.includes(v)&&ek.indexOf(v)==i).slice(0,3);
 eq=eq.filter((v,i)=>sq.includes(v)&&eq.indexOf(v)==i).slice(0,2);
 sv.coins=d.coins;sv.hi=d.hi;sv.own.length=0;sv.own.push(...own);sv.sel=sel;
 for(let i=0;i<4;i++){sv.up[i]=up[i];sv.sl[i]=sl[i]}
-sv.wg.length=0;sv.wg.push(...wg);sv.ws=ws;
+sv.wg.length=0;sv.wg.push(...wg);sv.ws=ws;own.forEach(v=>wgGive('own',v));wg.forEach(v=>wgGive('wg',v));
 sv.sq.length=0;sv.sq.push(...sq);
 sv.sk=sk;sv.ek=ek;sv.eq=eq;sv.lk=lk;sv.wl=wl;sv.jp=jp;sv.cw=1;
 pf.nm=d.nm;pf.av=d.av;pf.bn=d.bn;pf.cl=cls;pf.ok=1;

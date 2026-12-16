@@ -43,7 +43,7 @@ duT=fin&&w?4.2:2.8;
 let nw=0;
 if(fin){
 if(pvOn)pvRes(w);
-else if(w&&!olD&&!sv.wg.includes(1)){sv.wg.push(1);save();nw=1}
+else if(w&&!olD&&!wgPerm('wg').includes(1)){wgGive('wg',1);save();nw=1}
 }
 ban(nw?'Kamu menang  -  Sayap Emas didapat!':fin?(w?'Kamu menang  '+duP+' - '+duB:(pvOn||olD?'Kamu kalah  ':'Bot menang  ')+duB+' - '+duP):(w?'Babak '+duR+' untukmu':'Babak '+duR+(pvOn||olD?' untuk lawan':' untuk bot')));
 }

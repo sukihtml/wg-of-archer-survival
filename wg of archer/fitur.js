@@ -74,8 +74,8 @@ const XAC=[
 {n:'Kolektor Item',u:'item',v:()=>xs.t.i,l:[[10,100],[50,300],[200,800]]},
 {n:'Pemilih Buff',u:'buff',v:()=>xs.t.f,l:[[10,100],[50,300],[150,800]]},
 {n:'Pasukan Lengkap',u:'anggota squad',v:()=>sv.sq.length,l:[[2,200],[4,600]]},
-{n:'Kolektor Karakter',u:'karakter',v:()=>sv.own.length,l:[[3,300],[6,1000]]},
-{n:'Bersayap',u:'sayap',v:()=>sv.wg.length,l:[[1,200],[2,500]]}
+{n:'Kolektor Karakter',u:'karakter',v:()=>wgPerm('own').length,l:[[3,300],[6,1000]]},
+{n:'Bersayap',u:'sayap',v:()=>wgPerm('wg').length,l:[[1,200],[2,500]]}
 ];
 function xzMisi(){
 xzRoll();

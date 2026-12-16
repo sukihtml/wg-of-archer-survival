@@ -11,7 +11,14 @@ const BRK='pemanah_bossrush_v1';
 try{brBest=M.max(0,+localStorage.getItem(BRK)|0)}catch(x){}
 const mmT=()=>M.floor(mmTi/60)+':'+('0'+M.floor(mmTi%60)).slice(-2);
 const CG=[1,2,3,0,2,3];
-let svL='';function save(){try{const j=JSON.stringify(sv);if(j!==svL){localStorage.setItem(SK,j);svL=j}}catch(x){}}
+const TRK='pemanah_trial_v1',TRE=new Date(2026,11,26).getTime();
+let wgTr=null;
+const wgPerm=k=>wgTr?sv[k].filter(v=>!wgTr[k].includes(v)):sv[k];
+function wgGive(k,v){if(!sv[k].includes(v))sv[k].push(v);if(wgTr)wgTr[k]=wgTr[k].filter(x=>x!==v)}
+function wgTrStart(){const own=[...Array(AE.length).keys()].filter(v=>!sv.own.includes(v)),wg=[1,2,3,4].filter(v=>!sv.wg.includes(v));wgTr={own,wg,sel:sv.sel,ws:sv.ws};sv.own.push(...own);sv.wg.push(...wg)}
+function wgTrChk(){if(!wgTr||Date.now()<TRE)return;const own=wgPerm('own'),wg=wgPerm('wg');wgTr=null;sv.own.splice(0,sv.own.length,...own);sv.wg.splice(0,sv.wg.length,...wg);if(!own.includes(sv.sel))sv.sel=0;if(!wg.includes(sv.ws))sv.ws=0;try{localStorage.removeItem(TRK)}catch(x){}if(typeof mList=='function'&&typeof mView!='undefined'&&mView!='h')mList()}
+try{const t=JSON.parse(localStorage.getItem(TRK)||'null');if(t){wgTr={own:t.own.filter(v=>!sv.own.includes(v)),wg:t.wg.filter(v=>!sv.wg.includes(v))};sv.own.push(...wgTr.own);sv.wg.push(...wgTr.wg);if(sv.own.includes(t.sel))sv.sel=t.sel;if(t.ws===0||sv.wg.includes(t.ws))sv.ws=t.ws;wgTrChk()}}catch(x){}
+let svL='';function save(){try{wgTrChk();let o=sv;if(wgTr){wgTr.sel=sv.sel;wgTr.ws=sv.ws;localStorage.setItem(TRK,JSON.stringify(wgTr));o={...sv,own:wgPerm('own'),wg:wgPerm('wg'),sel:wgTr.own.includes(sv.sel)?0:sv.sel,ws:wgTr.wg.includes(sv.ws)?0:sv.ws}}const j=JSON.stringify(o);if(j!==svL){localStorage.setItem(SK,j);svL=j}}catch(x){}}
 setInterval(save,4000);
 addEventListener('pagehide',save);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
