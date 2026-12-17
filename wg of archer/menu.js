@@ -94,7 +94,6 @@ g=og;sv.ws=w0;SPC=c0;
 return PSH[key]=GX.url(x);
 }
 function mPf(){
-if(pfTab=='m'){frView();return}
 const st=plEl.scrollTop;
 plEl.className='pf';
 const po=(k,i,c,h)=>'<div class="po '+c+(pf[k]==i?' on':'')+'" data-o="'+k+':'+i+'">'+h+'</div>';
@@ -297,7 +296,7 @@ setInterval(ofChk,15000);
 ofChk();
 const TB=[['e','Evolusi',28],['s','Skill',29],['u','Tingkatkan',30],['w','Sayap',31],['q','Squad',32]];
 const OTB=[['s','Skill',TB[1][2]],['q','Squad',TB[4][2]]];
-const PTB=[['p','Profil',19],['m','Teman',32]];
+const PTB=[['p','Profil',19]];
 function tbDraw(){const o=mView=='o',f=mView=='f';tbEl.innerHTML=(o?OTB:f?PTB:TB).map(q=>'<div class="tbb'+((o?otT:f?pfTab:shT)==q[0]?' on':'')+'" data-t="'+q[0]+'">'+ui(q[2])+'<span>'+q[1]+'</span></div>').join('')}
 const UC=[100,300,700,1200,1800,2500,3300,4200,5200,6300];
 const LKC=l=>250+100*l+12*l*l;
@@ -724,6 +723,7 @@ if(mView=='r'){mRd();return}
 if(mView=='e'){mEv();return}
 if(mView=='b'){mLb();return}
 if(mView=='f'){mPf();return}
+if(mView=='n'){frView();return}
 if(mView=='o'){mOt();return}
 if(mView=='m'){xzMisi();return}
 plEl.className='';
@@ -753,9 +753,9 @@ mView=v;mPrev=sv.sel;
 mnEl.dataset.v=v;
 mhEl.style.display=v=='h'?'flex':'none';
 pnEl.style.display=v=='h'?'none':'flex';
-ptEl.textContent=v=='k'?'Karakter':v=='b'?'Leaderboard':v=='f'?'Profil':v=='s'?'Pengaturan':v=='g'?'Bonus':v=='r'?'Redeem':v=='e'?'Event Mini':v=='m'?'Misi':v=='o'?'Skill & Squad':'Toko';
+ptEl.textContent=v=='k'?'Karakter':v=='b'?'Leaderboard':v=='f'?'Profil':v=='n'?'Teman':v=='s'?'Pengaturan':v=='g'?'Bonus':v=='r'?'Redeem':v=='e'?'Event Mini':v=='m'?'Misi':v=='o'?'Skill & Squad':'Toko';
 cnEl.textContent=sv.coins;
-tbEl.style.display=v=='t'||v=='o'||v=='f'?'flex':'none';
+tbEl.style.display=v=='t'||v=='o'?'flex':'none';
 if(v=='f')pfTab='p';
 if(v=='t'||v=='o'||v=='f')tbDraw();
 if(v!='h')mList();
@@ -830,7 +830,7 @@ if(rd&&mView=='r'){rdClaim();return}
 const evw=e.target.closest('[data-evw]');
 if(evw&&mView=='e'){evSend();return}
 const fo=e.target.closest('[data-f]');
-if(fo&&mView=='f'){frAct(fo.dataset.f);return}
+if(fo&&mView=='n'){frAct(fo.dataset.f);return}
 const o=e.target.closest('[data-o]');
 if(o){const q=o.dataset.o.split(':');pfPick(q[0],+q[1]);return}
 const c=e.target.closest('.cd');

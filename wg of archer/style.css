@@ -317,3 +317,13 @@ body.tr #tr{display:flex}
 #frt{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:20;pointer-events:none;font:700 13px system-ui,sans-serif;color:#e8dfcc;white-space:nowrap}
 #frt.on{color:#6fe08a}
 #mn img{pointer-events:none}
+.lr .bt{min-width:56px;height:26px;padding:0 8px;cursor:pointer}
+.lr .fst{text-align:right}
+#frq,#fwl{display:flex;flex-direction:column;gap:6px}
+.fqb .bt{flex:1}
+#fiv,#fqr{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(8,12,22,.9);font-family:system-ui,sans-serif;color:#e8dfcc;-webkit-tap-highlight-color:transparent}
+#fqr .nc{align-items:center;text-align:center;max-height:94vh;overflow-y:auto}
+#fqr canvas{width:min(220px,48vh);height:min(220px,48vh);border-radius:8px;image-rendering:pixelated;background:#fff}
+#fqr video{width:min(300px,70vw);height:min(220px,44vh);object-fit:cover;border-radius:12px;background:#000}
+#fiv .bt,#fqr .bt{cursor:pointer;flex:none}
+#mh .mb[data-a="n"][data-b]::after{content:attr(data-b);position:absolute;top:3px;right:4px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#e5484d;color:#fff;font:700 10px/15px system-ui,sans-serif;text-align:center}

@@ -128,7 +128,7 @@ olTo=setTimeout(()=>{if(tk===olTk&&olPeer!==pr){olKill();olSay('Server tidak mer
 pr.on('open',()=>{
 if(tk!==olTk){try{pr.destroy()}catch(x){}return}
 clearTimeout(olTo);olTo=0;
-olPeer=pr;olCode=code;olRole='h';olSolo=0;olMode='c';olBusy=0;olMsgT='';olUI();
+olPeer=pr;olCode=code;olRole='h';olSolo=0;olMode='c';olBusy=0;olMsgT='';olUI();frIvGo();
 });
 pr.on('connection',c=>{
 if(tk===olTk&&olPeer===pr)olAcc(c);
@@ -148,8 +148,8 @@ olKill();olSay('Gagal membuat room');
 t();
 }).catch(()=>{if(tk!==olTk)return;olBusy=0;olSay('Gagal memuat WebRTC. Cek koneksi internet.')});
 }
-function olJoin(){
-const i=document.getElementById('oli'),code=(i?i.value:'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function olJoin(cd){
+const i=document.getElementById('oli'),code=(cd||(i?i.value:'')).toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(olBusy)return;
 if(code.length<5){olSay('Masukkan kode room 5 karakter');return}
 olBusy=1;olSay('Menghubungkan...');
@@ -726,8 +726,8 @@ c.querySelector('.u').style.cssText=uiS(36);
 r.appendChild(c);
 c.addEventListener('click',e=>{e.stopPropagation();olOpen()});
 })();
-const FRK='pemanah_teman_v1',FRP='woasf-',FRR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/,FRM=20;
-let frs=[],frSel='',frTmp=null,frFind='',frDel='',frPr=null,frMe='',frUp=0,frLd=0,frTo=0;
+const FRK='pemanah_teman_v1',FRQ='pemanah_teman_rq_v1',FRP='woasf-',FRR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/,FRM=20,FRN=30,QRP='WOASF:';
+let frs=[],frQi=[],frQo=[],frRj={},frSel='',frTmp=null,frFind='',frDel='',frPr=null,frMe='',frUp=0,frLd=0,frTo=0,frIvQ=null,frIvIn=null,frIvOn=0,frCam=null,frDc=null,frJc=null;
 const frSt={},frWait={};
 function frClean(d){
 if(!d||typeof d!='object')return null;
@@ -735,9 +735,32 @@ const n=(v,a,b)=>M.max(a,M.min(b,M.floor(+v||0)));
 const ph=typeof d.ph=='string'&&d.ph.length<=40000&&/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(d.ph)?d.ph:'';
 return{n:String(d.n||'Pemain').slice(0,14),av:d.av==10?10:n(d.av,0,2),bn:n(d.bn,0,2),lc:d.lc==null?-1:n(d.lc,-1,LCI.length-1),ph,sel:n(d.sel,0,AE.length-1),ws:n(d.ws,0,4),sp:d.sp?1:0,hi:n(d.hi,0,99999),co:n(d.co,0,1e11),ch:n(d.ch,0,AE.length),wg:n(d.wg,0,4),sq:n(d.sq,0,4),sk:n(d.sk,0,SKD.length)};
 }
-try{const a=JSON.parse(localStorage.getItem(FRK)||'[]');if(Array.isArray(a))for(const f of a){const d=f&&FRR.test(f.id)&&frClean(f.d);if(d&&frs.length<FRM)frs.push({id:f.id,d})}}catch(x){}
-const frSave=()=>{try{localStorage.setItem(FRK,JSON.stringify(frs))}catch(x){}};
+try{const a=JSON.parse(localStorage.getItem(FRK)||'[]');if(Array.isArray(a))for(const f of a){const d=f&&FRR.test(f.id)&&frClean(f.d);if(d&&frs.length<FRM)frs.push({id:f.id,d,ls:M.max(0,+f.ls||0)})}}catch(x){}
+try{
+const o=JSON.parse(localStorage.getItem(FRQ)||'null');
+if(o){
+const rd=a=>{const r=[];if(Array.isArray(a))for(const f of a){const d=f&&FRR.test(f.id)&&!r.some(q=>q.id==f.id)&&frClean(f.d);if(d&&r.length<FRN)r.push({id:f.id,d,ts:+f.ts||0})}return r};
+frQi=rd(o.i);frQo=rd(o.o);
+if(o.r&&typeof o.r=='object')for(const k in o.r)if(FRR.test(k)&&+o.r[k]>Date.now()-6048e5)frRj[k]=+o.r[k];
+}
+}catch(x){}
+function frBd(){
+const b=document.querySelector('#mh .mb[data-a="n"]');
+if(!b)return;
+if(frQi.length)b.dataset.b=frQi.length>9?'9+':frQi.length;
+else delete b.dataset.b;
+}
+const frSave=()=>{try{localStorage.setItem(FRK,JSON.stringify(frs));localStorage.setItem(FRQ,JSON.stringify({i:frQi,o:frQo,r:frRj}))}catch(x){}frBd()};
+frBd();
+const frGet=id=>frs.find(q=>q.id==id)||frQi.find(q=>q.id==id)||frQo.find(q=>q.id==id)||(frTmp&&frTmp.id==id?frTmp:null);
 const frMine=()=>({n:pf.nm,av:pf.av,bn:pf.bn,lc:pf.lc>=0&&pfTier(pf.lc)?pf.lc:-1,ph:pf.av==10?pfFt:'',sel:sv.sel,ws:sv.ws,sp:SPC,hi:sv.hi,co:sv.coins,ch:wgPerm('own').length,wg:wgPerm('wg').length,sq:sv.sq.length,sk:sv.sk.length});
+function frAgo(t){
+const s=M.max(0,(Date.now()-t)/1000);
+if(s<90)return 'baru saja';
+if(s<3600)return M.floor(s/60)+' mnt lalu';
+if(s<86400)return M.floor(s/3600)+' jam lalu';
+return M.floor(s/86400)+' hari lalu';
+}
 function frStart(){
 if(!pf.ok||frLd||!navigator.onLine)return;
 const me=wgGid();
@@ -749,7 +772,7 @@ if(frPr)try{frPr.destroy()}catch(x){}
 const pr=new Peer(FRP+me);
 frPr=pr;frMe=me;frUp=0;
 pr.on('open',()=>{if(frPr!==pr)return;frUp=1;frPing();frPaint()});
-pr.on('connection',c=>{c.on('data',q=>{if(q&&q.t=='q')try{c.send({t:'p',d:frMine()})}catch(x){}})});
+pr.on('connection',c=>{c.on('data',q=>{try{frRecv(c,q)}catch(x){}})});
 pr.on('disconnected',()=>{if(frPr!==pr)return;frUp=0;frPaint()});
 pr.on('error',e=>{
 if(frPr!==pr)return;
@@ -758,14 +781,86 @@ else if(e.type=='unavailable-id'){frUp=0;try{pr.destroy()}catch(x){}}
 });
 }).catch(()=>{frLd=0});
 }
+function frSend(id,m,ok,no){
+if(!frUp||!frPr)return;
+let c,t,dn=0;
+try{c=frPr.connect(FRP+id,{reliable:true})}catch(x){return}
+if(!c)return;
+const end=()=>{clearTimeout(t);setTimeout(()=>{try{c.close()}catch(x){}},800)};
+t=setTimeout(()=>{if(!dn&&no)no();try{c.close()}catch(x){}},12000);
+c.on('open',()=>{try{c.send(m);dn=1;if(ok)ok()}catch(x){}end()});
+}
+function frRecv(c,q){
+if(!q||typeof q!='object')return;
+const pid=String(c.peer||''),id=pid.slice(FRP.length);
+if(pid.indexOf(FRP)!=0||!FRR.test(id)||id==pfId())return;
+if(q.t=='q'){try{c.send({t:'p',d:frMine()})}catch(x){}return}
+if(q.t=='rq'){frGotRq(c,id,q);return}
+if(q.t=='ac'||q.t=='rj'){frRes(id,q);return}
+if(q.t=='rm'){
+const n=frs.length+frQi.length;
+frs=frs.filter(z=>z.id!=id);frQi=frQi.filter(z=>z.id!=id);delete frSt[id];
+if(frs.length+frQi.length!=n){if(frSel==id)frSel='';frSave();frPaint()}
+return;
+}
+if(q.t=='iv'){
+if(!frs.some(z=>z.id==id)||typeof q.c!='string'||!/^[A-Z0-9]{5}$/.test(q.c))return;
+frIvIn={id,c:q.c,t:Date.now()};
+frIvChk();
+}
+}
+function frGotRq(c,id,q){
+const rep=m=>{try{c.send(m)}catch(x){}};
+const d=frClean(q.d);
+if(!d)return;
+const f=frs.find(z=>z.id==id);
+if(f){f.d=d;frSave();rep({t:'ac',d:frMine()});return}
+if(frRj[id]){delete frRj[id];frSave();rep({t:'rj'});return}
+if(frQo.some(z=>z.id==id)&&frs.length<FRM){
+frQo=frQo.filter(z=>z.id!=id);
+frs.push({id,d,ls:Date.now()});
+frSave();rep({t:'ac',d:frMine()});frToast(d.n+' jadi temanmu',1);frPaint();
+return;
+}
+const i=frQi.find(z=>z.id==id);
+if(i){i.d=d;frSave();rep({t:'rk'});return}
+if(frQi.length>=FRN)return;
+frQi.push({id,d,ts:Date.now()});
+frSave();rep({t:'rk'});
+frToast(d.n+' ingin berteman',1);
+frPaint();
+}
+function frRes(id,q){
+const o=frQo.find(z=>z.id==id);
+if(!o)return;
+if(q.t=='ac'){
+const d=frClean(q.d)||o.d;
+if(!frs.some(z=>z.id==id)){
+if(frs.length>=FRM){frToast('Daftar teman penuh',0);return}
+frs.push({id,d,ls:Date.now()});
+}
+frQo=frQo.filter(z=>z.id!=id);
+frSave();
+frToast(d.n+' menerima pertemananmu',1);
+}else if(q.t=='rj'){
+frQo=frQo.filter(z=>z.id!=id);
+frSave();
+frToast(o.d.n+' menolak pertemananmu',0);
+}else return;
+frPaint();
+}
 function frAsk(id){
 if(frWait[id]||!frUp)return;
 let c;
 try{c=frPr.connect(FRP+id,{reliable:true})}catch(x){return}
 if(!c)return;
 frWait[id]={c,t:setTimeout(()=>frEnd(id,null),12000)};
-c.on('open',()=>{try{c.send({t:'q'})}catch(x){}});
-c.on('data',q=>{if(q&&q.t=='p')frEnd(id,frClean(q.d))});
+c.on('open',()=>{try{if(frQo.some(q=>q.id==id))c.send({t:'rq',d:frMine()});c.send({t:'q'})}catch(x){}});
+c.on('data',q=>{
+if(!q||typeof q!='object')return;
+if(q.t=='p')frEnd(id,frClean(q.d));
+else frRes(id,q);
+});
 }
 function frEnd(id,d){
 const w=frWait[id];
@@ -775,19 +870,21 @@ clearTimeout(w.t);
 setTimeout(()=>{try{w.c.close()}catch(x){}},500);
 const f=frs.find(q=>q.id==id),old=frSt[id];
 frSt[id]=d?1:0;
-if(f&&d){f.d=d;frSave()}
+if(f&&d){f.d=d;f.ls=Date.now();frSave()}
 if(f&&old!==frSt[id]&&(d||old===1))frToast(f.d.n+(d?' online':' offline'),d);
 if(frFind==id){
 frFind='';
-if(d||f){frSel=id;if(!f)frTmp={id,d}}
-frMsg(d?'':f?'Teman sedang offline':'Tidak ditemukan atau sedang offline');
+const k=frGet(id);
+if(d||k){frSel=id;if(!k)frTmp={id,d}}
+frMsg(d?'':k?'Teman sedang offline':'Tidak ditemukan atau sedang offline');
 }
 frPaint();
 }
 function frPing(){
 if(!frUp)return;
 for(const f of frs)frAsk(f.id);
-if(frSel&&!frs.some(q=>q.id==frSel))frAsk(frSel);
+for(const q of frQo)frAsk(q.id);
+if(frSel&&!frs.some(q=>q.id==frSel)&&!frQo.some(q=>q.id==frSel))frAsk(frSel);
 }
 function frToast(t,on){
 if(!inMenu)return;
@@ -800,35 +897,49 @@ frTo=setTimeout(()=>o.remove(),2600);
 }
 function frMsg(t){const e=plEl.querySelector('#fm');if(e)e.textContent=t}
 const frAv=d=>d.av==10&&d.ph?'<img class="af" src="'+d.ph+'">':'<i class="ka" style="--c:'+(d.av<3?d.av:0)+'"></i>';
-const frTag=id=>{const s=frUp?frSt[id]:0;return'<em class="fst'+(s?' on':'')+'">'+(s==null?'Memeriksa':s?'Online':'Offline')+'</em>'};
+const frTag=id=>{
+const s=frUp?frSt[id]:0,f=frs.find(q=>q.id==id);
+if(s==null)return'<em class="fst">Memeriksa</em>';
+if(s)return'<em class="fst on">Online</em>';
+return'<em class="fst">'+(f&&f.ls?'Terakhir online '+frAgo(f.ls):'Offline')+'</em>';
+};
 function frCardH(f){
-const d=f.d,id=f.id,saved=frs.some(q=>q.id==id),w=d.sp?0:d.ws||(d.sel>=5?2:0),wn=WND.find(q=>q.k==w);
+const d=f.d,id=f.id,fr=frs.some(q=>q.id==id),qi=frQi.some(q=>q.id==id),qo=frQo.some(q=>q.id==id),on=frUp&&frSt[id]===1,w=d.sp?0:d.ws||(d.sel>=5?2:0),wn=WND.find(q=>q.k==w);
+let b;
+if(fr)b='<div class="bt" data-f="hapus">'+(frDel==id?'Yakin hapus?':'Hapus Teman')+'</div>'+(on?'<div class="bt" data-f="ajak">Ajak Mabar</div>':'');
+else if(qi)b='<div class="bt" data-f="trm:'+id+'">Terima</div><div class="bt ds" data-f="tlk:'+id+'">Tolak</div>';
+else if(qo)b='<div class="bt ds" data-f="batal">Batalkan Permintaan</div>';
+else b='<div class="bt" data-f="simpan">Tambah Teman</div>';
 const stat=[['Rekor Gelombang',d.hi],['Koin',d.co],['Karakter',d.ch+'/'+AE.length],['Sayap',d.wg+'/4'],['Squad',d.sq+'/4'],['Skill',d.sk+'/'+SKD.length]].map(q=>'<div><b>'+q[1]+'</b><small>'+q[0]+'</small></div>').join('');
-return '<div class="pv fpv bn'+d.bn+'"><div class="av">'+frAv(d)+'</div><span>'+(d.lc>=0?ui(LCI[d.lc]):'')+esc(d.n)+'</span><div class="pid">ID '+id+'</div>'+frTag(id)+'<div class="bt" data-f="'+(saved?'hapus':'simpan')+'">'+(saved?(frDel==id?'Yakin hapus?':'Hapus Teman'):'Tambah Teman')+'</div></div>'
+return '<div class="pv fpv bn'+d.bn+'"><div class="av">'+frAv(d)+'</div><span>'+(d.lc>=0?ui(LCI[d.lc]):'')+esc(d.n)+'</span><div class="pid">ID '+id+'</div>'+frTag(id)+b+'</div>'
 +'<div class="psh"><img src="'+pfShot(d.sel,d.ws,d.sp)+'"><b>'+(d.sp?'Lassy × Kitty':AE[d.sel].n)+'</b><small>'+(wn?wn.n:'Tanpa sayap')+'</small></div>'
 +'<div class="pst">'+stat+'</div>';
 }
 function frPaint(){
-if(!inMenu||mView!='f'||pfTab!='m')return;
+if(!inMenu||mView!='n')return;
 const card=plEl.querySelector('#fcard');
 if(!card)return;
-const f=frs.find(q=>q.id==frSel)||(frTmp&&frTmp.id==frSel?frTmp:null);
-card.innerHTML=f?frCardH(f):'<div class="ms"><b>Profil Teman</b><span>Cari ID atau pilih teman dari daftar.</span></div>';
+const f=frGet(frSel);
+card.innerHTML=f?frCardH(f):'<div class="ms"><b>Profil Teman</b><span>Cari ID, scan QR, atau pilih teman dari daftar.</span></div>';
+const row=(q,b)=>'<div class="lr'+(q.id==frSel?' me':'')+'" data-f="buka:'+q.id+'"><b><div class="av">'+frAv(q.d)+'</div></b><div class="nm"><span>'+esc(q.d.n)+'</span><small>'+q.id+'</small></div>'+b+'</div>';
+plEl.querySelector('#frh').textContent=frQi.length?'Permintaan Teman '+frQi.length:'';
+plEl.querySelector('#frq').innerHTML=frQi.map(q=>row(q,'<div class="bt" data-f="trm:'+q.id+'">Terima</div><div class="bt ds" data-f="tlk:'+q.id+'">Tolak</div>')).join('');
 plEl.querySelector('#fjd').textContent='Daftar Teman '+frs.length+'/'+FRM+(frUp?'':'  -  kamu belum terhubung');
-plEl.querySelector('#flist').innerHTML=frs.length?frs.map(q=>'<div class="lr'+(q.id==frSel?' me':'')+'" data-f="buka:'+q.id+'"><b><div class="av">'+frAv(q.d)+'</div></b><div class="nm"><span>'+esc(q.d.n)+'</span><small>'+q.id+'</small></div>'+frTag(q.id)+'</div>').join(''):'<div class="ms"><span>Belum ada teman.</span></div>';
+plEl.querySelector('#flist').innerHTML=frs.length?frs.map(q=>row(q,frTag(q.id))).join(''):'<div class="ms"><span>Belum ada teman.</span></div>';
+plEl.querySelector('#fwh').textContent=frQo.length?'Menunggu Persetujuan '+frQo.length:'';
+plEl.querySelector('#fwl').innerHTML=frQo.map(q=>row(q,'<em class="fst">Menunggu</em>')).join('');
 }
 function frView(){
 const st=plEl.scrollTop;
 plEl.className='pf';
-plEl.innerHTML='<div class="pfl" id="fcard"></div><div class="pc"><div class="pq">ID kamu</div><div class="pnm"><div class="fid">'+pfId()+'</div><div class="bt" data-o="cp:0">Salin ID</div></div><div class="pq">Cari teman lewat ID</div><div class="pnm"><input id="fi" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ID TEMAN"><div class="bt" data-f="cari">Cari</div></div><div class="pq" id="fm"></div><div class="pq" id="fjd"></div><div id="flist"></div></div>';
+plEl.innerHTML='<div class="pfl" id="fcard"></div><div class="pc"><div class="pq">ID kamu</div><div class="pnm"><div class="fid">'+pfId()+'</div><div class="bt" data-o="cp:0">Salin ID</div></div><div class="pnm fqb"><div class="bt" data-f="qr">QR Saya</div><div class="bt" data-f="scan">Scan QR</div></div><div class="pq">Cari teman lewat ID</div><div class="pnm"><input id="fi" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ID TEMAN"><div class="bt" data-f="cari">Cari</div></div><div class="pq" id="fm"></div><div class="pq" id="frh"></div><div id="frq"></div><div class="pq" id="fjd"></div><div id="flist"></div><div class="pq" id="fwh"></div><div id="fwl"></div></div>';
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
 frPaint();
 frStart();
 frPing();
 }
-function frSearch(){
-const i=plEl.querySelector('#fi'),id=(i?i.value:'').toUpperCase().replace(/\s/g,'');
+function frLook(id){
 if(!FRR.test(id)){frMsg('ID tidak valid');return}
 if(id==pfId()){frMsg('Itu ID kamu');return}
 if(!frUp){frStart();frMsg('Belum terhubung. Cek internet lalu coba lagi.');return}
@@ -836,22 +947,348 @@ frFind=id;frDel='';
 frMsg('Mencari...');
 frAsk(id);
 }
+function frSearch(){
+const i=plEl.querySelector('#fi');
+frLook((i?i.value:'').toUpperCase().replace(/\s/g,''));
+}
+function frInvite(id){
+if(!frs.some(q=>q.id==id))return;
+if(!frUp||frSt[id]!==1){frMsg('Teman sedang offline');return}
+if(SPC||sv.sel==6){frMsg('Karakter ini belum bisa dipakai di mabar online. Pilih karakter panah lain.');return}
+if(olBusy||olRole||olOn)return;
+frIvQ={id,t:Date.now()};
+olOpen();
+olHostGo();
+}
+function frIvGo(){
+const q=frIvQ;
+frIvQ=null;
+if(!q||Date.now()-q.t>20000||!olCode)return;
+const f=frs.find(z=>z.id==q.id);
+frSend(q.id,{t:'iv',c:olCode},()=>olSay('Undangan dikirim ke '+(f?f.d.n:'teman')),()=>olSay('Teman tidak merespons'));
+}
+function frIvX(){
+frIvIn=null;frIvOn=0;
+const o=document.getElementById('fiv');
+if(o)o.remove();
+}
+function frIvJoin(v){
+if(olOn||olRole)return;
+olOpen();
+if(olMt)return;
+olJoin(v.c);
+}
+function frIvChk(){
+const v=frIvIn;
+if(!v||frIvOn)return;
+if(Date.now()-v.t>120000){frIvIn=null;return}
+if(!inMenu||olOn||olRole||olBusy)return;
+const f=frs.find(z=>z.id==v.id);
+if(!f){frIvIn=null;return}
+frIvOn=1;
+const o=document.createElement('div');
+o.id='fiv';
+o.innerHTML='<div class="nc"><b>Ajakan Mabar</b><span>'+esc(f.d.n)+' mengajakmu mabar online.</span><div class="yr"><div class="bt ds" data-x="0">Tolak</div><div class="bt" data-x="1">Gabung</div></div></div>';
+o.addEventListener('click',e=>{
+const b=e.target.closest('[data-x]');
+if(!b)return;
+frIvX();
+if(b.dataset.x=='1')frIvJoin(v);
+});
+['pointerdown','touchstart','mousedown','keydown','keyup'].forEach(n=>o.addEventListener(n,e=>e.stopPropagation()));
+document.body.appendChild(o);
+}
 function frAct(a){
 const[k,v]=a.split(':');
 if(k=='cari'){frSearch();return}
+if(k=='qr'){frQrShow();return}
+if(k=='scan'){frScan();return}
+if(k=='ajak'){frInvite(frSel);return}
 if(k=='buka'){frSel=v;frDel='';frMsg('');frAsk(v)}
 else if(k=='simpan'){
 if(!frTmp||frTmp.id!=frSel)return;
 if(frs.length>=FRM){frMsg('Daftar teman penuh');return}
-frs.push(frTmp);frTmp=null;frSave();
+if(frQo.length>=FRN){frMsg('Terlalu banyak permintaan tertunda');return}
+const t=frTmp;
+frQo.push({id:t.id,d:t.d,ts:Date.now()});
+frTmp=null;frSave();
+frAsk(t.id);
+frMsg('Permintaan dikirim. Menunggu persetujuan.');
+}else if(k=='batal'){
+const id=frSel;
+if(!frQo.some(q=>q.id==id))return;
+frQo=frQo.filter(q=>q.id!=id);
+frSel='';frSave();
+frSend(id,{t:'rm'});
+frMsg('Permintaan dibatalkan');
+}else if(k=='trm'){
+const q=frQi.find(z=>z.id==v);
+if(!q)return;
+if(frs.length>=FRM){frMsg('Daftar teman penuh');return}
+frQi=frQi.filter(z=>z.id!=v);
+frQo=frQo.filter(z=>z.id!=v);
+frs.push({id:v,d:q.d,ls:Date.now()});
+frSel=v;frDel='';frSave();
+frSend(v,{t:'ac',d:frMine()});
+frMsg('');
+frAsk(v);
+}else if(k=='tlk'){
+if(!frQi.some(z=>z.id==v))return;
+frQi=frQi.filter(z=>z.id!=v);
+frRj[v]=Date.now();
+if(frSel==v)frSel='';
+frSave();
+frSend(v,{t:'rj'},()=>{delete frRj[v];frSave()});
 }else if(k=='hapus'){
 if(frDel!=frSel)frDel=frSel;
-else{frs=frs.filter(q=>q.id!=frSel);delete frSt[frSel];frSel='';frDel='';frSave()}
+else{
+const id=frSel;
+frs=frs.filter(q=>q.id!=id);delete frSt[id];frSel='';frDel='';frSave();
+frSend(id,{t:'rm'});
+}
 }
 frPaint();
+}
+function qrMake(s){
+const bt=[];
+for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(c>127)return null;bt.push(c)}
+const VT=[0,[16,10,1],[28,16,1],[44,26,1],[64,18,2]],CP=[0,14,26,42,62];
+let v=1;
+while(v<=4&&bt.length>CP[v])v++;
+if(v>4)return null;
+const dc=VT[v][0],ec=VT[v][1],nb=VT[v][2],n=17+4*v;
+const bits=[];
+const put=(x,l)=>{for(let i=l-1;i>=0;i--)bits.push((x>>i)&1)};
+put(4,4);put(bt.length,8);
+for(const b of bt)put(b,8);
+for(let i=0;i<4&&bits.length<dc*8;i++)bits.push(0);
+while(bits.length%8)bits.push(0);
+const cw=[];
+for(let i=0;i<bits.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bits[i+j];cw.push(b)}
+for(let i=0;cw.length<dc;i++)cw.push(i%2?0x11:0xEC);
+const ex=new Array(512),lg=new Array(256);
+let x=1;
+for(let i=0;i<255;i++){ex[i]=x;lg[x]=i;x<<=1;if(x&256)x^=0x11d}
+for(let i=255;i<512;i++)ex[i]=ex[i-255];
+const ml=(a,b)=>a&&b?ex[lg[a]+lg[b]]:0;
+let gp=[1];
+for(let i=0;i<ec;i++){
+const nx=new Array(gp.length+1).fill(0);
+for(let j=0;j<gp.length;j++){nx[j]^=gp[j];nx[j+1]^=ml(gp[j],ex[i])}
+gp=nx;
+}
+const rs=d=>{
+const r=new Array(ec).fill(0);
+for(const b of d){const f=b^r.shift();r.push(0);for(let i=0;i<ec;i++)r[i]^=ml(gp[i+1],f)}
+return r;
+};
+const k=dc/nb,bl=[],eb=[],all=[];
+for(let i=0;i<nb;i++){const d=cw.slice(i*k,(i+1)*k);bl.push(d);eb.push(rs(d))}
+for(let i=0;i<k;i++)for(const d of bl)all.push(d[i]);
+for(let i=0;i<ec;i++)for(const e of eb)all.push(e[i]);
+const mx=[],fn=[];
+for(let i=0;i<n;i++){mx.push(new Array(n).fill(0));fn.push(new Array(n).fill(0))}
+const set=(r,c,d)=>{mx[r][c]=d;fn[r][c]=1};
+const fp=(r,c)=>{
+for(let dy=-1;dy<=7;dy++)for(let dx=-1;dx<=7;dx++){
+const y=r+dy,z=c+dx;
+if(y<0||z<0||y>=n||z>=n)continue;
+const d=dy>=0&&dy<=6&&dx>=0&&dx<=6&&(dy==0||dy==6||dx==0||dx==6||(dy>=2&&dy<=4&&dx>=2&&dx<=4));
+set(y,z,d?1:0);
+}
+};
+fp(0,0);fp(0,n-7);fp(n-7,0);
+for(let i=8;i<n-8;i++){set(6,i,i%2==0?1:0);set(i,6,i%2==0?1:0)}
+if(v>1){
+const p=4*v+10;
+for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(p+dy,p+dx,M.max(M.abs(dy),M.abs(dx))!=1?1:0);
+}
+const fm=m=>{
+let r=m<<10;
+for(let i=14;i>=10;i--)if((r>>i)&1)r^=0x537<<(i-10);
+return((m<<10)|r)^0x5412;
+};
+const wf=(m,pt)=>{
+const b=fm(m),g=i=>(b>>i)&1;
+for(let i=0;i<=5;i++)pt(i,8,g(i));
+pt(7,8,g(6));pt(8,8,g(7));pt(8,7,g(8));
+for(let i=9;i<15;i++)pt(8,14-i,g(i));
+for(let i=0;i<8;i++)pt(8,n-1-i,g(i));
+for(let i=8;i<15;i++)pt(n-15+i,8,g(i));
+pt(n-8,8,1);
+};
+wf(0,(r,c)=>{fn[r][c]=1});
+mx[n-8][8]=1;
+let bi=0,up=1;
+const tb=all.length*8;
+for(let c=n-1;c>0;c-=2){
+if(c==6)c--;
+for(let i=0;i<n;i++){
+const r=up?n-1-i:i;
+for(let j=0;j<2;j++){
+const z=c-j;
+if(fn[r][z])continue;
+mx[r][z]=bi<tb?(all[bi>>3]>>(7-(bi&7)))&1:0;
+bi++;
+}
+}
+up=!up;
+}
+const MF=[(r,c)=>(r+c)%2==0,(r,c)=>r%2==0,(r,c)=>c%3==0,(r,c)=>(r+c)%3==0,(r,c)=>(((r/2)|0)+((c/3)|0))%2==0,(r,c)=>(r*c)%2+(r*c)%3==0,(r,c)=>((r*c)%2+(r*c)%3)%2==0,(r,c)=>(((r+c)%2)+((r*c)%3))%2==0];
+const pen=t=>{
+let s=0,dk=0;
+for(let a=0;a<2;a++)for(let i=0;i<n;i++){
+let run=1,pc=-1,w=0;
+for(let j=0;j<n;j++){
+const c=a?t[j][i]:t[i][j];
+if(!a)dk+=c;
+if(c==pc){run++;if(run==5)s+=3;else if(run>5)s++}else run=1;
+pc=c;
+w=((w<<1)|c)&2047;
+if(j>=10&&(w==1488||w==93))s+=40;
+}
+}
+for(let r=0;r<n-1;r++)for(let c=0;c<n-1;c++){
+const a=t[r][c];
+if(a==t[r][c+1]&&a==t[r+1][c]&&a==t[r+1][c+1])s+=3;
+}
+s+=M.max(0,M.ceil(M.abs(dk*20-n*n*10)/(n*n))-1)*10;
+return s;
+};
+let best=null,bs=1e9;
+for(let m=0;m<8;m++){
+const t=mx.map(r=>r.slice());
+for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(!fn[r][c]&&MF[m](r,c))t[r][c]^=1;
+wf(m,(r,c,d)=>{t[r][c]=d});
+const sc=pen(t);
+if(sc<bs){bs=sc;best=t}
+}
+return best;
+}
+function frQrX(){
+const c=frCam;
+frCam=null;
+if(c){
+c.on=0;clearTimeout(c.t);
+if(c.s)for(const t of c.s.getTracks())try{t.stop()}catch(x){}
+}
+const o=document.getElementById('fqr');
+if(o)o.remove();
+}
+function frQrBox(h){
+frQrX();
+const o=document.createElement('div');
+o.id='fqr';
+o.innerHTML='<div class="nc">'+h+'</div>';
+o.addEventListener('click',e=>{
+const b=e.target.closest('[data-q]');
+if(!b)return;
+const k=b.dataset.q;
+if(k=='x')frQrX();
+else if(k=='g')frQrGal();
+});
+['pointerdown','touchstart','mousedown','keydown','keyup'].forEach(n=>o.addEventListener(n,e=>e.stopPropagation()));
+document.body.appendChild(o);
+return o;
+}
+function frQrShow(){
+const id=pfId(),m=id=='-'?null:qrMake(QRP+id);
+if(!m){frMsg('QR belum bisa dibuat');return}
+const o=frQrBox('<b>QR Pertemanan</b><canvas></canvas><span>'+esc(pf.nm)+'  -  ID '+id+'</span><span>Minta temanmu scan QR ini.</span><div class="yr"><div class="bt" data-q="x">Tutup</div></div>');
+const cv=o.querySelector('canvas'),n=m.length,z=8,q=4,s=(n+q*2)*z,x=cv.getContext('2d');
+cv.width=cv.height=s;
+x.fillStyle='#fff';x.fillRect(0,0,s,s);
+x.fillStyle='#000';
+for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(m[r][c])x.fillRect((c+q)*z,(r+q)*z,z,z);
+}
+function frLoadQ(){
+if(window.jsQR)return Promise.resolve();
+const u=['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
+const t=i=>new Promise((ok,no)=>{
+if(window.jsQR)return ok();
+const s=document.createElement('script');
+const to=setTimeout(()=>{s.remove();no()},9000);
+s.src=u[i];
+s.onload=()=>{clearTimeout(to);window.jsQR?ok():no()};
+s.onerror=()=>{clearTimeout(to);s.remove();no()};
+document.head.appendChild(s);
+});
+return t(0).catch(()=>t(1));
+}
+function frJq(s){
+const w=s.videoWidth||s.naturalWidth||s.width,h=s.videoHeight||s.naturalHeight||s.height;
+if(!w||!h)return Promise.resolve('');
+const k=M.min(1,640/M.max(w,h)),cw=M.max(1,M.round(w*k)),ch=M.max(1,M.round(h*k)),cv=frJc||(frJc=document.createElement('canvas'));
+cv.width=cw;cv.height=ch;
+const x=cv.getContext('2d',{willReadFrequently:true});
+x.drawImage(s,0,0,cw,ch);
+let r=null;
+try{const d=x.getImageData(0,0,cw,ch);r=window.jsQR(d.data,cw,ch,{inversionAttempts:'dontInvert'})}catch(e){}
+return Promise.resolve(r?String(r.data||''):'');
+}
+function frDecoder(){
+if(frDc)return Promise.resolve(frDc);
+const jq=()=>frLoadQ().then(()=>{frDc=frJq;return frDc},()=>null);
+if(!window.BarcodeDetector||!BarcodeDetector.getSupportedFormats)return jq();
+return BarcodeDetector.getSupportedFormats().then(f=>{
+if(!f.includes('qr_code'))return jq();
+const bd=new BarcodeDetector({formats:['qr_code']});
+frDc=s=>bd.detect(s).then(r=>r&&r[0]?String(r[0].rawValue||''):'',()=>'');
+return frDc;
+}).catch(jq);
+}
+function frQrDone(t,g){
+const s=String(t||'').trim().toUpperCase(),id=s.indexOf(QRP)==0&&FRR.test(s.slice(QRP.length))?s.slice(QRP.length):'';
+if(id){frQrX();frLook(id);return 1}
+const e=document.getElementById('fqs');
+if(e&&(t||g))e.textContent=t?'QR ini bukan dari game ini':'QR tidak terbaca';
+return 0;
+}
+function frQrGal(){
+const f=document.createElement('input');
+f.type='file';f.accept='image/*';f.style.display='none';
+f.addEventListener('change',()=>{
+const fl=f.files&&f.files[0];
+f.remove();
+if(!fl)return;
+const u=URL.createObjectURL(fl),im=new Image();
+im.onload=()=>{
+frDecoder().then(d=>d?d(im):'').then(t=>{URL.revokeObjectURL(u);frQrDone(t,1)},()=>{URL.revokeObjectURL(u);frQrDone('',1)});
+};
+im.onerror=()=>{URL.revokeObjectURL(u);frQrDone('',1)};
+im.src=u;
+});
+document.body.appendChild(f);
+f.click();
+}
+function frScan(){
+const o=frQrBox('<b>Scan QR Teman</b><video playsinline muted></video><span id="fqs">Membuka kamera...</span><div class="yr"><div class="bt ds" data-q="g">Dari Galeri</div><div class="bt" data-q="x">Batal</div></div>');
+const st=o.querySelector('#fqs'),vd=o.querySelector('video'),cam={on:1,s:null,t:0};
+frCam=cam;
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){st.textContent='Kamera tidak didukung. Pakai Dari Galeri atau ketik ID.';return}
+navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false}).then(s=>{
+if(!cam.on){for(const t of s.getTracks())t.stop();return}
+cam.s=s;
+vd.srcObject=s;
+const pl=vd.play();
+if(pl&&pl.catch)pl.catch(()=>{});
+st.textContent='Arahkan kamera ke QR temanmu.';
+return frDecoder().then(dec=>{
+if(!cam.on)return;
+if(!dec){st.textContent='Scan belum tersedia. Pakai Dari Galeri atau ketik ID.';return}
+const loop=()=>{
+if(!cam.on)return;
+const nx=()=>{if(cam.on)cam.t=setTimeout(loop,180)};
+if(vd.readyState<2||!vd.videoWidth){nx();return}
+dec(vd).then(t=>{if(!cam.on)return;if(t&&frQrDone(t))return;nx()},nx);
+};
+loop();
+});
+}).catch(()=>{if(cam.on)st.textContent='Kamera tidak bisa dibuka. Izinkan kamera atau pakai Dari Galeri.'});
 }
 plEl.addEventListener('keydown',e=>{if(e.target.id=='fi'){e.stopPropagation();if(e.key=='Enter'){e.target.blur();frSearch()}}});
 setTimeout(frStart,2500);
 setInterval(()=>{frStart();if(inMenu)frPing()},15000);
-addEventListener('pagehide',()=>{frUp=0;if(frPr)try{frPr.destroy()}catch(x){}});
+setInterval(frIvChk,1000);
+addEventListener('pagehide',()=>{frUp=0;frQrX();if(frPr)try{frPr.destroy()}catch(x){}});
 addEventListener('offline',()=>{frUp=0;frPaint()});
