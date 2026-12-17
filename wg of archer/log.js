@@ -442,8 +442,158 @@ const b=e.target.closest('[data-wl]');
 if(!b||mView!='s')return;
 if(b.dataset.wl=='d')dl();else ld();
 });
+const mS2=mSt;
+mSt=function(){
+mS2();
+plEl.insertAdjacentHTML('beforeend','<div id="ptw"></div>');
+ptLm=null;
+ptDraw();
+};
+if(nc){
+nc.insertAdjacentHTML('beforeend','<div class="so" data-pt="i" style="flex:none">Masuk Puter (muat progress cloud)</div><span class="pcm"></span>');
+nc.addEventListener('click',e=>{if(e.target.closest('[data-pt]'))ptIn()});
+}
+plEl.addEventListener('click',e=>{
+const b=e.target.closest('[data-pt]');
+if(!b||mView!='s')return;
+const a=b.dataset.pt;
+if(a=='i')ptIn();else if(a=='s')ptSaveNow();else if(a=='l')ptLoad();else if(a=='o')ptOut();
+});
+ptSeen=ptFpNow();
+setInterval(ptTick,5000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ptTick()});
+ptRd=1;
+ptGo();
 if(tamp)msg('Data akun terdeteksi diubah dan direset. Masukkan file .wg untuk memulihkan akun.',0);
 }
+const PTK='wg_archer_save_v1',MDK='pemanah_cm_v1',UPK='pemanah_cu_v1',PVS='pemanah_pvp_v1';
+let ptBusy=0,ptUser='',ptLm=null,ptUpB=0,ptSeen='',ptNx=0,ptLd=0,ptRd=0,ptGoD=0;
+const ptNum=k=>{try{return+localStorage.getItem(k)||0}catch(x){return 0}};
+const ptPut=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(x){}};
+const ptFpNow=()=>{try{return PK.concat([PVS]).map(k=>localStorage.getItem(k)||'').join('\n')}catch(x){return''}};
+const ptEsc=s=>String(s).replace(/[&<>"']/g,'');
+async function ptOn(){try{return!!(window.puter&&puter.auth&&puter.kv&&await puter.auth.isSignedIn())}catch(x){return false}}
+function ptMsg(t,ok){ptLm=[t,ok];for(const m of document.querySelectorAll('.pcm')){m.textContent=t;m.style.color=ok?'#8fe0a0':'#ff8a97'}}
+async function ptDraw(){
+if(!document.getElementById('ptw'))return;
+const on=await ptOn();
+if(on&&!ptUser){try{const u=await puter.auth.getUser();ptUser=u&&u.username||''}catch(x){}}
+if(!on)ptUser='';
+const w=document.getElementById('ptw');
+if(!w)return;
+w.innerHTML=on?'<div class="pq">Simpan progress (Puter)'+(ptUser?': '+ptEsc(ptUser):'')+'</div><div class="sr"><div class="so" data-pt="s">Simpan ke Cloud</div><div class="so" data-pt="l">Muat dari Cloud</div><div class="so" data-pt="o">Keluar Puter</div></div><div class="pq pcm"></div>':'<div class="pq">Simpan progress (Puter)</div><div class="sr"><div class="so" data-pt="i">Masuk Puter</div></div><div class="pq pcm"></div>';
+if(ptLm)ptMsg(ptLm[0],ptLm[1]);
+}
+async function ptGet(){
+const r=await puter.kv.get(PTK);
+if(typeof r!='string'||!r)return null;
+const d=unpack(r);
+chk(d);
+return d;
+}
+function ptApply(d){
+apply(d);
+ptSeen=ptFpNow();
+ptPut(MDK,d.ts);
+ptPut(UPK,d.ts);
+}
+async function ptUp(manual){
+if(ptUpB||!pf.ok)return;
+ptUpB=1;
+let ok=0;
+try{
+if(await ptOn()){
+const t0=Date.now();
+await puter.kv.set(PTK,pack());
+ptPut(UPK,t0);ptNx=0;ok=1;
+}
+}catch(x){ptNx=Date.now()+30000}
+ptUpB=0;
+if(manual)ptMsg(ok?'Progress tersimpan ke cloud':'Gagal menyimpan ke cloud',ok);
+}
+async function ptSync(){
+let d=null;
+try{d=await ptGet()}catch(x){ptMsg(typeof x=='string'?x:'Data cloud tidak bisa dibaca',0);return}
+try{
+const lm=ptNum(MDK)||(pf.ok?Date.now():0),up=ptNum(UPK);
+if(d&&d.ts>M.max(lm,up)+2000){
+ptApply(d);
+if(mView=='s')mSt();
+ptMsg('Progress dimuat dari cloud: '+pf.nm,1);
+return;
+}
+if(!pf.ok){ptMsg(d?'Progress cloud sudah yang terbaru':'Belum ada data cloud. Buat nama dulu, progress akan tersimpan otomatis',1);return}
+if(lm>up||!d){await ptUp(1);return}
+ptMsg('Progress sudah sinkron dengan cloud',1);
+}catch(x){ptMsg('Gagal sinkronisasi cloud',0)}
+}
+async function ptIn(){
+if(ptBusy)return;
+if(!(window.puter&&puter.auth&&puter.kv)){ptMsg('Puter belum siap, periksa koneksi internet',0);return}
+ptBusy=1;
+ptMsg('Menghubungkan ke Puter...',1);
+try{
+if(!await ptOn())await puter.auth.signIn();
+ptUser='';
+await ptSync();
+}catch(x){ptMsg('Gagal masuk Puter',0)}
+ptBusy=0;
+ptDraw();
+}
+async function ptSaveNow(){
+if(ptBusy)return;
+ptBusy=1;
+if(!pf.ok)ptMsg('Buat nama pemain dulu',0);
+else if(!await ptOn())ptMsg('Masuk Puter dulu',0);
+else await ptUp(1);
+ptBusy=0;
+}
+async function ptLoad(){
+if(ptBusy)return;
+ptBusy=1;
+try{
+if(!await ptOn())ptMsg('Masuk Puter dulu',0);
+else{
+const d=await ptGet();
+if(!d)ptMsg('Belum ada data di cloud',0);
+else{
+ptApply(d);
+if(mView=='s')mSt();
+ptMsg('Progress dimuat dari cloud: '+pf.nm,1);
+}
+}
+}catch(x){ptMsg(typeof x=='string'?x:'Gagal memuat dari cloud',0)}
+ptBusy=0;
+}
+async function ptOut(){
+if(ptBusy)return;
+ptBusy=1;
+try{await puter.auth.signOut();ptUser='';ptMsg('Keluar dari Puter',1)}catch(x){ptMsg('Gagal keluar dari Puter',0)}
+ptBusy=0;
+ptDraw();
+}
+function ptTick(){
+const f=ptFpNow();
+if(f!==ptSeen){ptSeen=f;ptPut(MDK,Date.now())}
+if(ptNum(MDK)>ptNum(UPK)&&Date.now()>=ptNx&&pf.ok)ptUp(0);
+}
+async function ptBoot(){
+try{
+if(!await ptOn())return;
+if(!inMenu||mView!='h')return;
+await ptSync();
+}catch(x){}
+}
+function ptGo(){
+if(!ptLd||!ptRd||ptGoD)return;
+ptGoD=1;
+ptBoot();
+}
+const pts=document.createElement('script');
+pts.src='https://js.puter.com/v2/';
+pts.async=true;
+pts.onload=()=>{ptLd=1;ptGo()};
+document.head.appendChild(pts);
 let tm=0;
 const wt=setInterval(()=>{
 let ok=0;
