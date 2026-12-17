@@ -112,12 +112,11 @@ plEl.innerHTML='<div class="pfl"><div class="pv"><div class="av"></div><span></s
 +'<div class="pc"><div class="pq">Nama</div><div class="pnm"><input id="pi" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Pemain"><div class="bt'+(sv.coins>=NMC?'':' no')+'" data-o="nm:0">Ganti '+coinTag+NMC+'</div></div><div class="pq" id="pm"></div>'
 +'<div class="pq">Banner</div><div class="pr">'+bn+'</div><div class="pq">Profil</div><div class="pr">'+av+'</div><div class="bt" data-o="gl:0">Pilih dari Galeri</div>'
 
-+'<div class="pq">Lencana</div><div class="pr">'+lc+'</div><div class="pq">Akun Google</div><div id="gg"></div></div>';
++'<div class="pq">Lencana</div><div class="pr">'+lc+'</div></div>';
 plEl.querySelector('#pi').value=pf.nm;
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
 pfDraw();
-ggPaint();
 }
 const GGK='pemanah_google_v1',GGC='486892378993-9n31qsuqdn8ai3f421s8sji38pe4pbam.apps.googleusercontent.com';
 let gg=null,ggP=null,ggIn=0;
@@ -147,13 +146,13 @@ if(!j||typeof j.sub!='string'||j.aud!=GGC)return;
 gg={sub:j.sub,n:String(j.name||j.email||'Pemain').slice(0,60),e:String(j.email||'').slice(0,100)};
 try{localStorage.setItem(GGK,JSON.stringify(gg))}catch(x){}
 }catch(x){return}
-if(inMenu&&mView=='f'&&pfTab=='p')ggPaint();
+if(inMenu&&mView=='s')ggPaint();
 }
 function ggPaint(){
 const el=plEl.querySelector('#gg');
 if(!el)return;
 if(gg){
-el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-g="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div>';
+el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-gl="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div>';
 return;
 }
 el.innerHTML='<div class="pq">Memuat...</div>';
@@ -675,9 +674,11 @@ let h='';
 for(const q of SO)h+='<div class="pq">'+q[1]+'</div><div class="sr">'+q[2].map((n,i)=>'<div class="so'+(ST[q[0]]==i?' on':'')+'" data-g="'+q[0]+':'+i+'"'+(q[0]=='bg'?' style="position:relative;overflow:hidden"':'')+'>'+(q[0]=='bg'?'&nbsp;<img src="'+bgImg(i)+'" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none">':n)+'</div>').join('')+'</div>';
 h+='<div class="pq">Pengaturan HP kentang</div><div class="sr"><div class="so" data-kt="1">Terapkan pengaturan HP kentang</div></div>';
 h+='<div class="pq">Tata letak tombol</div><div class="sr"><div class="so" data-ly="1">Atur posisi &amp; ukuran tombol</div></div>';
+h+='<div class="pq">Akun Google</div><div id="gg"></div>';
 plEl.innerHTML=h;
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
+ggPaint();
 }
 function mGf(){
 plEl.className='st';
@@ -876,8 +877,8 @@ const rd=e.target.closest('[data-rd]');
 if(rd&&mView=='r'){rdClaim();return}
 const evw=e.target.closest('[data-evw]');
 if(evw&&mView=='e'){evSend();return}
-const gx=e.target.closest('[data-g]');
-if(gx&&mView=='f'){
+const gx=e.target.closest('[data-gl]');
+if(gx&&mView=='s'){
 gg=null;
 try{localStorage.removeItem(GGK)}catch(x){}
 try{google.accounts.id.disableAutoSelect()}catch(x){}

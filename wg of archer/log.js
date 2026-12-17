@@ -373,35 +373,6 @@ cnEl.textContent=sv.coins;
 function msg(t,ok){
 for(const m of document.querySelectorAll('.wlm')){m.textContent=t;m.style.color=ok?'#8fe0a0':'#ff8a97'}
 }
-function dl(){
-const s=pack(),n=((pf.nm.trim()||'akun').replace(/[^A-Za-z0-9_-]+/g,'_').replace(/^_+|_+$/g,'')||'akun')+'.wg';
-const u=URL.createObjectURL(new Blob([s],{type:'application/octet-stream'})),a=document.createElement('a');
-a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(u),4000);
-msg('Akun diunduh: '+n,1);
-}
-function ld(){
-const f=document.createElement('input');
-f.type='file';f.style.display='none';
-f.addEventListener('change',()=>{
-const fl=f.files&&f.files[0];
-f.remove();
-if(!fl)return;
-if(fl.size>4096){msg('File bukan akun WG',0);return}
-const r=new FileReader();
-r.onload=()=>{
-try{
-const d=unpack(r.result);chk(d);apply(d);
-if(mView=='s')mSt();
-msg('Akun berhasil dimasukkan: '+pf.nm,1);
-}catch(x){msg(typeof x=='string'?x:'File tidak bisa dibaca',0)}
-};
-r.onerror=()=>msg('File tidak bisa dibaca',0);
-r.readAsText(fl);
-});
-document.body.appendChild(f);
-f.click();
-}
 function wire(){
 const sty=document.createElement('style');
 sty.textContent=`#cb{padding-right:5px}
@@ -427,22 +398,6 @@ if(cb){
 cb.insertAdjacentHTML('beforeend','<b class="tpb">+</b>');
 cb.querySelector('.tpb').addEventListener('click',e=>{e.stopPropagation();tOpen()});
 }
-const mS=mSt;
-mSt=function(){
-mS();
-plEl.insertAdjacentHTML('beforeend','<div class="pq">Akun (file .wg)</div><div class="sr"><div class="so" data-wl="d">Unduh Akun (.wg)</div><div class="so" data-wl="u">Masukkan Akun (.wg)</div></div><div class="pq wlm"></div>');
-};
-const nc=document.querySelector('#nm .nc');
-if(nc){
-nc.insertAdjacentHTML('beforeend','<div class="so" data-wl="u" style="flex:none">Sudah punya akun? Masukkan file .wg</div><span class="wlm"></span>');
-nc.addEventListener('click',e=>{if(e.target.closest('[data-wl]'))ld()});
-}
-plEl.addEventListener('click',e=>{
-const b=e.target.closest('[data-wl]');
-if(!b||mView!='s')return;
-if(b.dataset.wl=='d')dl();else ld();
-});
-if(tamp)msg('Data akun terdeteksi diubah dan direset. Masukkan file .wg untuk memulihkan akun.',0);
 }
 let tm=0;
 const wt=setInterval(()=>{
