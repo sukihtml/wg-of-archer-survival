@@ -118,51 +118,99 @@ plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
 pfDraw();
 }
-const GGK='pemanah_google_v1',GGC='486892378993-9n31qsuqdn8ai3f421s8sji38pe4pbam.apps.googleusercontent.com';
-let gg=null,ggP=null,ggIn=0;
+const GGK='pemanah_google_v1',GGC='486892378993-9n31qsuqdn8ai3f421s8sji38pe4pbam.apps.googleusercontent.com',GGS='openid email profile https://www.googleapis.com/auth/drive.appdata',GGF='wg-akun.wg',GGA=['pemanah_save_v1','pemanah_profil_v1','pemanah_bonus_v1','pemanah_redeem_v1','pemanah_set_v1','pemanah_id_v1','pemanah_vc_v1','pemanah_pvp_v1'];
+let gg=null,ggP=null,ggTc=null,ggRs=null,ggAt='',ggEx=0,ggBz=0,ggLast='';
 try{const a=JSON.parse(localStorage.getItem(GGK)||'null');if(a&&typeof a.sub=='string'&&typeof a.n=='string'&&typeof a.e=='string')gg={sub:a.sub,n:a.n.slice(0,60),e:a.e.slice(0,100)}}catch(x){}
 function ggLoad(){
-if(window.google&&google.accounts&&google.accounts.id)return Promise.resolve();
+if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();
 if(ggP)return ggP;
 ggP=new Promise((ok,no)=>{
 const s=document.createElement('script');
 const to=setTimeout(()=>{s.remove();no()},9000);
 s.src='https://accounts.google.com/gsi/client';
-s.onload=()=>{clearTimeout(to);window.google&&google.accounts&&google.accounts.id?ok():no()};
+s.onload=()=>{clearTimeout(to);window.google&&google.accounts&&google.accounts.oauth2?ok():no()};
 s.onerror=()=>{clearTimeout(to);s.remove();no()};
 document.head.appendChild(s);
 }).catch(e=>{ggP=null;throw e});
 return ggP;
 }
-function ggDec(t){
-const b=String(t).split('.')[1];
-if(!b)return null;
-return JSON.parse(decodeURIComponent(atob(b.replace(/-/g,'+').replace(/_/g,'/')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')));
+function ggMs(t,ok){if(window.wgAcc)wgAcc.ms(t,ok)}
+function ggState(){try{return GGA.map(k=>localStorage.getItem(k)).join('|')}catch(x){return''}}
+function ggTok(prompt){
+return new Promise((ok,no)=>{
+ggRs={ok,no};
+if(!ggTc)ggTc=google.accounts.oauth2.initTokenClient({client_id:GGC,scope:GGS,callback:r=>{const q=ggRs;ggRs=null;if(!q)return;r&&r.access_token?q.ok(r):q.no()},error_callback:()=>{const q=ggRs;ggRs=null;if(q)q.no()}});
+ggTc.requestAccessToken({prompt:prompt,hint:gg?gg.e:''});
+});
 }
-function ggCb(r){
-try{
-const j=ggDec(r&&r.credential);
-if(!j||typeof j.sub!='string'||j.aud!=GGC)return;
-gg={sub:j.sub,n:String(j.name||j.email||'Pemain').slice(0,60),e:String(j.email||'').slice(0,100)};
+async function ggApi(u,o){
+o=o||{};
+o.headers=Object.assign({Authorization:'Bearer '+ggAt},o.headers||{});
+const r=await fetch(u,o);
+if(!r.ok)throw 0;
+return r;
+}
+async function ggFind(){
+const r=await ggApi('https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&fields=files(id)&q='+encodeURIComponent("name='"+GGF+"'"));
+const j=await r.json();
+return j.files&&j.files[0]?j.files[0].id:'';
+}
+async function ggPush(){
+if(!gg||!ggAt||!window.wgAcc)return;
+const t=wgAcc.pk(),id=await ggFind();
+if(id){await ggApi('https://www.googleapis.com/upload/drive/v3/files/'+id+'?uploadType=media',{method:'PATCH',headers:{'Content-Type':'text/plain'},body:t})}
+else{
+const b='wgb'+Date.now();
+await ggApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart',{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+b},body:'--'+b+'\r\nContent-Type: application/json\r\n\r\n'+JSON.stringify({name:GGF,parents:['appDataFolder']})+'\r\n--'+b+'\r\nContent-Type: text/plain\r\n\r\n'+t+'\r\n--'+b+'--'});
+}
+ggLast=ggState();
+}
+async function ggPull(){
+const id=await ggFind();
+if(!id)return 0;
+const r=await ggApi('https://www.googleapis.com/drive/v3/files/'+id+'?alt=media');
+wgAcc.im(await r.text());
+ggLast=ggState();
+return 1;
+}
+async function ggAuth(prompt){
+await ggLoad();
+const r=await ggTok(prompt);
+ggAt=r.access_token;
+ggEx=Date.now()+Math.max(60,(+r.expires_in||3600)-60)*1000;
+if(!gg){
+const u=await (await ggApi('https://www.googleapis.com/oauth2/v3/userinfo')).json();
+if(!u||typeof u.sub!='string')throw 0;
+gg={sub:u.sub,n:String(u.name||u.email||'Pemain').slice(0,60),e:String(u.email||'').slice(0,100)};
 try{localStorage.setItem(GGK,JSON.stringify(gg))}catch(x){}
-}catch(x){return}
-if(inMenu&&mView=='s')ggPaint();
 }
+}
+async function ggRun(k){
+if(ggBz)return;
+if(!(window.google&&google.accounts&&google.accounts.oauth2)){ggLoad().catch(()=>{});ggMs('Memuat Google, coba lagi',0);return}
+ggBz=1;
+let m='',ok=0;
+try{
+if(!ggAt||Date.now()>ggEx)await ggAuth(gg?'':'select_account');
+if(k=='u'){await ggPush();m='Akun tersimpan'}
+else if(await ggPull()){if(inMenu&&mView=='s')mSt();m='Akun dipulihkan'}
+else{await ggPush();m='Akun tersimpan'}
+ok=1;
+}catch(x){m=typeof x=='string'?x:'Gagal. Cek internet/izin Google'}
+ggBz=0;
+if(inMenu&&mView=='s')ggPaint();
+ggMs(m,ok);
+}
+setInterval(()=>{if(gg&&ggAt&&!ggBz&&Date.now()<ggEx&&ggState()!==ggLast){ggBz=1;ggPush().catch(()=>{}).then(()=>{ggBz=0})}},20000);
 function ggPaint(){
 const el=plEl.querySelector('#gg');
 if(!el)return;
 if(gg){
-el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-gl="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div>';
+el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-gl="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div><div class="sr"><div class="so" data-gl="u">Simpan ke Akun</div><div class="so" data-gl="p">'+(ggAt&&Date.now()<ggEx?'Pulihkan Akun':'Masuk &amp; Pulihkan')+'</div></div><div class="pq wlm"></div>';
 return;
 }
-el.innerHTML='<div class="pq">Memuat...</div>';
-ggLoad().then(()=>{
-const e=plEl.querySelector('#gg');
-if(!e||gg)return;
-if(!ggIn){google.accounts.id.initialize({client_id:GGC,callback:ggCb});ggIn=1}
-e.innerHTML='';
-google.accounts.id.renderButton(e,{theme:'filled_black',size:'large',text:'signin_with',shape:'pill'});
-}).catch(()=>{const e=plEl.querySelector('#gg');if(e&&!gg)e.innerHTML='<div class="pq">Gagal memuat Google. Cek internet.</div>'});
+el.innerHTML='<div class="sr"><div class="so" data-gl="i">Masuk dengan Google</div></div><div class="pq wlm"></div>';
+ggLoad().catch(()=>{const e=plEl.querySelector('#gg .wlm');if(e&&!gg)e.textContent='Gagal memuat Google. Cek internet.'});
 }
 function pfDlgX(){const o=document.getElementById('nmd');if(o)o.remove()}
 function pfDlg(done){
@@ -674,6 +722,7 @@ let h='';
 for(const q of SO)h+='<div class="pq">'+q[1]+'</div><div class="sr">'+q[2].map((n,i)=>'<div class="so'+(ST[q[0]]==i?' on':'')+'" data-g="'+q[0]+':'+i+'"'+(q[0]=='bg'?' style="position:relative;overflow:hidden"':'')+'>'+(q[0]=='bg'?'&nbsp;<img src="'+bgImg(i)+'" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none">':n)+'</div>').join('')+'</div>';
 h+='<div class="pq">Pengaturan HP kentang</div><div class="sr"><div class="so" data-kt="1">Terapkan pengaturan HP kentang</div></div>';
 h+='<div class="pq">Tata letak tombol</div><div class="sr"><div class="so" data-ly="1">Atur posisi &amp; ukuran tombol</div></div>';
+h+='<div class="pq">Data Akun (.wg)</div><div class="sr"><div class="so" data-wf="s">Simpan File</div><div class="so" data-wf="m">Masukkan File</div></div><div class="pq wlm"></div><input type="file" id="wgf" accept=".wg,.txt,text/plain" style="display:none">';
 h+='<div class="pq">Akun Google</div><div id="gg"></div>';
 plEl.innerHTML=h;
 plEl.scrollTop=st;
@@ -879,10 +928,18 @@ const evw=e.target.closest('[data-evw]');
 if(evw&&mView=='e'){evSend();return}
 const gx=e.target.closest('[data-gl]');
 if(gx&&mView=='s'){
-gg=null;
+const k=gx.dataset.gl;
+if(k=='x'){
+gg=null;ggAt='';ggEx=0;ggLast='';
 try{localStorage.removeItem(GGK)}catch(x){}
-try{google.accounts.id.disableAutoSelect()}catch(x){}
 ggPaint();
+}else ggRun(k=='u'?'u':'p');
+return;
+}
+const wf=e.target.closest('[data-wf]');
+if(wf&&mView=='s'){
+if(wf.dataset.wf=='s')wgFileSave();
+else{const fi=plEl.querySelector('#wgf');if(fi)fi.click()}
 return;
 }
 const fo=e.target.closest('[data-f]');
@@ -895,6 +952,30 @@ const i=+c.dataset.i;
 if(mView=='k'){if(i==99){spSet(1);mList()}else if(sv.own.includes(i)){sv.sel=i;mPrev=i;spSet(0);save();mList()}}
 else if(e.target.closest('.bt'))buyCh(i);
 else{mPrev=i;mList()}
+});
+function wgFileSave(){
+try{
+const bl=new Blob([wgAcc.pk()],{type:'text/plain'}),a=document.createElement('a');
+a.href=URL.createObjectURL(bl);
+a.download=((pf.nm||'').replace(/[^\w\- ]/g,'').trim()||'Pemain')+'.wg';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+wgAcc.ms('File tersimpan',1);
+}catch(x){wgAcc.ms('Gagal menyimpan',0)}
+}
+plEl.addEventListener('change',e=>{
+const fi=e.target;
+if(!fi||fi.id!='wgf')return;
+const f=fi.files&&fi.files[0];
+fi.value='';
+if(!f)return;
+const r=new FileReader();
+r.onload=()=>{
+try{wgAcc.im(String(r.result));if(inMenu&&mView=='s')mSt();wgAcc.ms('Akun dimasukkan',1)}
+catch(x){wgAcc.ms(typeof x=='string'?x:'File rusak',0)}
+};
+r.onerror=()=>wgAcc.ms('Gagal membaca file',0);
+r.readAsText(f);
 });
 const MMK='pemanah_monster_v1';
 const mdEl=document.getElementById('md'),mdLb=document.getElementById('mdl'),ykEl=document.getElementById('yk'),mdBr=document.getElementById('mdb');
