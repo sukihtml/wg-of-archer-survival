@@ -41,6 +41,19 @@
 #ldg .ldb i{display:block;width:0;height:100%;background:#f3b63f;border-radius:8px}
 #ldg span{font-size:14px;font-weight:600;opacity:.8}
 html.fsd #fs{display:none}
+.b{width:calc(56px*var(--u,1));height:calc(56px*var(--u,1));bottom:calc(22px*var(--u,1) + env(safe-area-inset-bottom,0px))}
+.b .u{width:calc(22px*var(--u,1));height:calc(22px*var(--u,1))}
+#dp{left:calc(18px*var(--u,1) + env(safe-area-inset-left,0px));bottom:calc(24px*var(--u,1) + env(safe-area-inset-bottom,0px));width:calc(124px*var(--u,1));height:calc(124px*var(--u,1))}
+#dp.nw{width:calc(140px*var(--u,1));height:calc(54px*var(--u,1))}
+#f{right:calc(18px*var(--u,1) + env(safe-area-inset-right,0px));width:calc(68px*var(--u,1));height:calc(68px*var(--u,1))}
+#s{right:calc(96px*var(--u,1) + env(safe-area-inset-right,0px))}
+#j{right:calc(60px*var(--u,1) + env(safe-area-inset-right,0px));bottom:calc(98px*var(--u,1) + env(safe-area-inset-bottom,0px))}
+#q{right:calc(126px*var(--u,1) + env(safe-area-inset-right,0px));bottom:calc(98px*var(--u,1) + env(safe-area-inset-bottom,0px))}
+#u,#v,#m,#x{bottom:calc(164px*var(--u,1) + env(safe-area-inset-bottom,0px));width:calc(60px*var(--u,1));height:calc(60px*var(--u,1))}
+#u{right:calc(86px*var(--u,1) + env(safe-area-inset-right,0px))}
+#v{right:calc(152px*var(--u,1) + env(safe-area-inset-right,0px))}
+#m{right:calc(18px*var(--u,1) + env(safe-area-inset-right,0px))}
+#x{right:calc(218px*var(--u,1) + env(safe-area-inset-right,0px))}
 @media (display-mode:fullscreen),(display-mode:standalone){#fs{display:none}}
 </style>
 </head>
@@ -83,6 +96,41 @@ html.fsd #fs{display:none}
 <div id="lsm"><i class="kp"></i><b>Ketuk di mana saja untuk full screen</b><span>Game ini hanya bisa dimainkan secara lanskap.</span></div>
 <div id="ldg"><b>Memuat game</b><div class="ldb"><i></i></div><span>0%</span></div>
 <div id="vid"><video id="vv" src="wg of archer/bg/Loading screen.mp4" muted loop autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture></video><b>Ketuk untuk mulai</b></div>
+<script>
+(function(){
+var r=document.documentElement,t=0,wl=null,busy=0;
+function fit(){
+var w=innerWidth,h=innerHeight;
+if(!w||!h)return;
+var s=Math.max(.75,Math.min(1.5,Math.min(w,h)/390,Math.max(w,h)/780));
+window.wgU=s;
+r.style.setProperty('--u',s);
+}
+function later(){
+clearTimeout(t);
+t=setTimeout(function(){dispatchEvent(new Event('resize'))},250);
+}
+function wake(){
+if(wl||busy||document.hidden||!navigator.wakeLock)return;
+busy=1;
+navigator.wakeLock.request('screen').then(function(x){
+busy=0;wl=x;
+x.addEventListener('release',function(){if(wl===x)wl=null});
+},function(){busy=0});
+}
+fit();
+addEventListener('resize',fit);
+addEventListener('orientationchange',later);
+document.addEventListener('fullscreenchange',later);
+document.addEventListener('webkitfullscreenchange',later);
+if(window.visualViewport)visualViewport.addEventListener('resize',later);
+document.addEventListener('visibilitychange',wake);
+['pointerdown','pointerup','touchend','click','keydown'].forEach(function(n){
+document.addEventListener(n,wake,{capture:true,passive:true});
+});
+wake();
+})();
+</script>
 <script>
 (function(){
 var L=['wg of archer/log.js','wg of archer/gl2d.js','wg of archer/core.js','wg of archer/input.js','wg of archer/particles.js','wg of archer/player.js','wg of archer/projectiles.js','wg of archer/character.js','wg of archer/wing-snow.js','wg of archer/noel.js','wg of archer/fire-wing.js','wg of archer/spear.js','wg of archer/game-state.js','wg of archer/fitur.js','wg of archer/enemies.js','wg of archer/squad.js','wg of archer/squad-render.js','wg of archer/enemies-render.js','wg of archer/hud.js','wg of archer/duel.js','wg of archer/pvp.js','wg of archer/combo.js','wg of archer/world.js','wg of archer/menu.js','wg of archer/audio.js','wg of archer/main.js','wg of archer/online.js'];
