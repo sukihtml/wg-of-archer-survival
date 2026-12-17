@@ -118,60 +118,6 @@ plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
 pfDraw();
 }
-const GGK='pemanah_google_v1',GGC='486892378993-9n31qsuqdn8ai3f421s8sji38pe4pbam.apps.googleusercontent.com';
-let gg=null,ggP=null,ggIn=0;
-try{const a=JSON.parse(localStorage.getItem(GGK)||'null');if(a&&typeof a.sub=='string'&&typeof a.n=='string'&&typeof a.e=='string')gg={sub:a.sub,n:a.n.slice(0,60),e:a.e.slice(0,100)}}catch(x){}
-function ggLoad(){
-if(window.google&&google.accounts&&google.accounts.id)return Promise.resolve();
-if(ggP)return ggP;
-ggP=new Promise((ok,no)=>{
-const s=document.createElement('script');
-const to=setTimeout(()=>{s.remove();no()},9000);
-s.src='https://accounts.google.com/gsi/client';
-s.onload=()=>{clearTimeout(to);window.google&&google.accounts&&google.accounts.id?ok():no()};
-s.onerror=()=>{clearTimeout(to);s.remove();no()};
-document.head.appendChild(s);
-}).catch(e=>{ggP=null;throw e});
-return ggP;
-}
-function ggDec(t){
-const b=String(t).split('.')[1];
-if(!b)return null;
-return JSON.parse(decodeURIComponent(atob(b.replace(/-/g,'+').replace(/_/g,'/')).split('').map(c=>'%'+('00'+c.charCodeAt(0).toString(16)).slice(-2)).join('')));
-}
-function ggCb(r){
-try{
-const j=ggDec(r&&r.credential);
-if(!j||typeof j.sub!='string'||j.aud!=GGC)return;
-gg={sub:j.sub,n:String(j.name||j.email||'Pemain').slice(0,60),e:String(j.email||'').slice(0,100)};
-try{localStorage.setItem(GGK,JSON.stringify(gg))}catch(x){}
-}catch(x){return}
-const ni=document.getElementById('ni');
-if(ni&&!ni.value.trim())ni.value=gg.n.slice(0,14);
-ggPaint();
-}
-const ggEls=()=>[plEl.querySelector('#gg'),document.getElementById('ngg')].filter(Boolean);
-function ggOut(){
-gg=null;
-try{localStorage.removeItem(GGK)}catch(x){}
-try{google.accounts.id.disableAutoSelect()}catch(x){}
-ggPaint();
-}
-function ggPaint(){
-const es=ggEls();
-if(!es.length)return;
-if(gg){
-for(const el of es)el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-gl="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div>';
-return;
-}
-for(const el of es)el.innerHTML='<div class="pq">Memuat...</div>';
-ggLoad().then(()=>{
-const l=ggEls();
-if(gg||!l.length)return;
-if(!ggIn){google.accounts.id.initialize({client_id:GGC,callback:ggCb});ggIn=1}
-for(const e of l){e.innerHTML='';google.accounts.id.renderButton(e,{theme:'filled_black',size:'large',text:'signin_with',shape:'pill'})}
-}).catch(()=>{if(gg)return;for(const e of ggEls())e.innerHTML='<div class="pq">Gagal memuat Google. Cek internet.</div>'});
-}
 function pfDlgX(){const o=document.getElementById('nmd');if(o)o.remove()}
 function pfDlg(done){
 pfDlgX();
@@ -322,8 +268,7 @@ document.body.classList.remove('nn');
 document.getElementById('nb').addEventListener('click',nmGo);
 document.getElementById('nm').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')nmGo()});
 niEl.addEventListener('input',()=>{neEl.textContent=''});
-if(!pf.ok){document.body.classList.add('nn');ggPaint()}
-document.getElementById('nm').addEventListener('click',e=>{if(e.target.closest('[data-gl]'))ggOut()});
+if(!pf.ok)document.body.classList.add('nn');
 let ofOn=0,ofFail=0;
 function ofSet(v){
 if(v==ofOn)return;
@@ -683,11 +628,9 @@ let h='';
 for(const q of SO)h+='<div class="pq">'+q[1]+'</div><div class="sr">'+q[2].map((n,i)=>'<div class="so'+(ST[q[0]]==i?' on':'')+'" data-g="'+q[0]+':'+i+'"'+(q[0]=='bg'?' style="position:relative;overflow:hidden"':'')+'>'+(q[0]=='bg'?'&nbsp;<img src="'+bgImg(i)+'" alt="" style="position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;pointer-events:none">':n)+'</div>').join('')+'</div>';
 h+='<div class="pq">Pengaturan HP kentang</div><div class="sr"><div class="so" data-kt="1">Terapkan pengaturan HP kentang</div></div>';
 h+='<div class="pq">Tata letak tombol</div><div class="sr"><div class="so" data-ly="1">Atur posisi &amp; ukuran tombol</div></div>';
-h+='<div class="pq">Akun Google</div><div id="gg"></div>';
 plEl.innerHTML=h;
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
-ggPaint();
 }
 function mGf(){
 plEl.className='st';
@@ -805,7 +748,7 @@ plEl.innerHTML=a.join('');
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
 }
-function mShow(v,t){
+function mShow(v){
 mView=v;mPrev=sv.sel;
 mnEl.dataset.v=v;
 mhEl.style.display=v=='h'?'flex':'none';
@@ -813,7 +756,7 @@ pnEl.style.display=v=='h'?'none':'flex';
 ptEl.textContent=v=='k'?'Karakter':v=='b'?'Leaderboard':v=='f'?'Profil':v=='s'?'Pengaturan':v=='g'?'Bonus':v=='r'?'Redeem':v=='e'?'Event Mini':v=='m'?'Misi':v=='o'?'Skill & Squad':'Toko';
 cnEl.textContent=sv.coins;
 tbEl.style.display=v=='t'||v=='o'||v=='f'?'flex':'none';
-if(v=='f')pfTab=t=='m'?'m':'p';
+if(v=='f')pfTab='p';
 if(v=='t'||v=='o'||v=='f')tbDraw();
 if(v!='h')mList();
 }
@@ -842,7 +785,7 @@ const t=e.target.closest('#mh .mb');
 if(t)mFx(t,e);
 const a=e.target.closest('[data-a]');
 if(a){
-const go=()=>{if(a.dataset.a=='p')mdOpen();else mShow(a.dataset.a,a.dataset.t)};
+const go=()=>{if(a.dataset.a=='p')mdOpen();else mShow(a.dataset.a)};
 if(t){mBusy=1;setTimeout(()=>{mBusy=0;go()},a.dataset.a=='p'?280:170)}else go();
 return;
 }
@@ -886,8 +829,6 @@ const rd=e.target.closest('[data-rd]');
 if(rd&&mView=='r'){rdClaim();return}
 const evw=e.target.closest('[data-evw]');
 if(evw&&mView=='e'){evSend();return}
-const gx=e.target.closest('[data-gl]');
-if(gx&&mView=='s'){ggOut();return}
 const fo=e.target.closest('[data-f]');
 if(fo&&mView=='f'){frAct(fo.dataset.f);return}
 const o=e.target.closest('[data-o]');

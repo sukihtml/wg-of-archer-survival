@@ -20,7 +20,6 @@ h+='<span>Nama kamu: '+olEsc(OLN())+'. Nama ini terlihat oleh temanmu.</span><di
 const ho=olRole=='h',nm=ho?[OLN()].concat(olCs.filter(o=>o.ok).map(o=>o.n)):(olLb.n||[]),md=ho?olMode:olLb.m,z=ho?olSz:olLb.z;
 if(!olSolo)h+='<span>Kode room, kasih ke temanmu:</span><div class="olk" data-o="cp">'+olEsc(olCode)+'</div>';
 h+=nm.map((n,i)=>'<div class="olq"><span>'+olEsc(n)+'</span><em>'+(i?'Teman':'Host')+'</em></div>').join('');
-if(!olSolo){const on=frUp?frs.filter(q=>frSt[q.id]==1):[];if(on.length)h+='<span>Undang teman online:</span>'+on.map(q=>'<div class="olq" data-o="iv" data-i="'+q.id+'"><span>'+olEsc(q.d.n)+'</span><em>Undang</em></div>').join('')}
 if(ho){
 if(!olSolo)h+='<div class="olr"><div class="olb'+(md=='c'?' on':'')+'" data-o="mc">Boss Rush Co-op</div><div class="olb'+(md=='d'?' on':'')+'" data-o="md">1 vs 1</div></div>';
 if(md=='c')h+='<span>Ukuran tim, slot kosong diisi Bot Pro:</span><div class="olr">'+OLZ.map((t,i)=>'<div class="olb'+(z==i+1?' on':'')+'" data-o="z" data-z="'+(i+1)+'">'+t+'</div>').join('')+'</div>';
@@ -129,7 +128,7 @@ olTo=setTimeout(()=>{if(tk===olTk&&olPeer!==pr){olKill();olSay('Server tidak mer
 pr.on('open',()=>{
 if(tk!==olTk){try{pr.destroy()}catch(x){}return}
 clearTimeout(olTo);olTo=0;
-olPeer=pr;olCode=code;olRole='h';olSolo=0;olMode='c';olBusy=0;olMsgT='';olUI();frPing();
+olPeer=pr;olCode=code;olRole='h';olSolo=0;olMode='c';olBusy=0;olMsgT='';olUI();
 });
 pr.on('connection',c=>{
 if(tk===olTk&&olPeer===pr)olAcc(c);
@@ -149,8 +148,8 @@ olKill();olSay('Gagal membuat room');
 t();
 }).catch(()=>{if(tk!==olTk)return;olBusy=0;olSay('Gagal memuat WebRTC. Cek koneksi internet.')});
 }
-function olJoin(cd){
-const i=document.getElementById('oli'),code=(cd||(i?i.value:'')).toUpperCase().replace(/[^A-Z0-9]/g,'');
+function olJoin(){
+const i=document.getElementById('oli'),code=(i?i.value:'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 if(olBusy)return;
 if(code.length<5){olSay('Masukkan kode room 5 karakter');return}
 olBusy=1;olSay('Menghubungkan...');
@@ -170,7 +169,7 @@ c.on('open',()=>{
 if(tk!==olTk){try{c.close()}catch(x){}return}
 clearTimeout(olTo);olTo=0;
 olC=c;olRole='g';olCode=code;olBusy=0;olMsgT='';olLt=performance.now();
-olSend(c,{t:'hi',n:OLN(),k:OLP,f:pfId()});
+olSend(c,{t:'hi',n:OLN(),k:OLP});
 olUI();
 });
 c.on('data',m=>{
@@ -219,7 +218,7 @@ if(olRole=='h')olLbx();
 }
 function olLbx(){
 const n=[OLN()].concat(olCs.filter(o=>o.ok).map(o=>o.n));
-olAll({t:'lb',n,m:olMode,z:olSz,i:[pfId()].concat(olCs.filter(o=>o.ok).map(o=>o.f||''))});
+olAll({t:'lb',n,m:olMode,z:olSz});
 olUI();
 }
 function olHm(o,m){
@@ -227,7 +226,7 @@ if(!m||typeof m.t!='string')return;
 o.lt=performance.now();
 if(m.t=='hi'){
 if(m.k!==OLP){olSend(o.c,{t:'no',r:1});setTimeout(()=>{try{o.c.close()}catch(x){}},400);olDrop(o);return}
-o.n=String(m.n||'Pemain').slice(0,14);o.f=FRR.test(m.f)?m.f:'';o.ok=1;frRec([[o.f,o.n]]);olLbx();return;
+o.n=String(m.n||'Pemain').slice(0,14);o.ok=1;olLbx();return;
 }
 if(m.t=='bye'){olDrop(o);return}
 if(m.t=='pg'||!o.ok||!olOn)return;
@@ -254,7 +253,6 @@ if(m.t=='pg'){olSend(olC,{t:'pg'});return}
 if(m.t=='lb'){
 if(olOn||!Array.isArray(m.n))return;
 olLb={n:m.n.slice(0,4).map(x=>String(x).slice(0,14)),m:m.m=='d'?'d':'c',z:M.max(1,M.min(4,(m.z|0)||2))};
-frRec(m.n.map((x,j)=>[Array.isArray(m.i)?m.i[j]:'',x]));
 olUI();return;
 }
 if(m.t=='go'){
@@ -706,7 +704,6 @@ else if(k=='bt'){olBusy=0;olRole='h';olSolo=1;olMode='c';olSz=2;olCode='';olCs=[
 else if(k=='mc'||k=='md'){olMode=k=='mc'?'c':'d';olLbx()}
 else if(k=='z'){olSz=+t.dataset.z;olLbx()}
 else if(k=='go')olGo();
-else if(k=='iv')frInv(t.dataset.i);
 else if(k=='cp'){
 let r=null;
 try{r=navigator.clipboard.writeText(olCode)}catch(x){}
@@ -729,7 +726,7 @@ c.querySelector('.u').style.cssText=uiS(36);
 r.appendChild(c);
 c.addEventListener('click',e=>{e.stopPropagation();olOpen()});
 })();
-const FRK='pemanah_teman_v1',FRP='woasf-',FRR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/,FRM=50;
+const FRK='pemanah_teman_v1',FRP='woasf-',FRR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/,FRM=20;
 let frs=[],frSel='',frTmp=null,frFind='',frDel='',frPr=null,frMe='',frUp=0,frLd=0,frTo=0;
 const frSt={},frWait={};
 function frClean(d){
@@ -740,176 +737,6 @@ return{n:String(d.n||'Pemain').slice(0,14),av:d.av==10?10:n(d.av,0,2),bn:n(d.bn,
 }
 try{const a=JSON.parse(localStorage.getItem(FRK)||'[]');if(Array.isArray(a))for(const f of a){const d=f&&FRR.test(f.id)&&frClean(f.d);if(d&&frs.length<FRM)frs.push({id:f.id,d})}}catch(x){}
 const frSave=()=>{try{localStorage.setItem(FRK,JSON.stringify(frs))}catch(x){}};
-const FRI='pemanah_teman_in_v1',FRO='pemanah_teman_out_v1',FRQ='pemanah_teman_rek_v1',FRH='pemanah_teman_chat_v1';
-let fqi=[],fqo=[],frRc=[],frCh={},frChat='',fvEl=null,fvTo=0;
-const frRq={},frSh={};
-const frLoad=k=>{const r=[];try{const a=JSON.parse(localStorage.getItem(k)||'[]');if(Array.isArray(a))for(const f of a){const d=f&&FRR.test(f.id)&&frClean(f.d);if(d&&r.length<FRM&&!r.some(z=>z.id==f.id))r.push({id:f.id,d})}}catch(x){}return r};
-fqi=frLoad(FRI);fqo=frLoad(FRO);
-try{const a=JSON.parse(localStorage.getItem(FRQ)||'[]');if(Array.isArray(a))for(const f of a){if(f&&FRR.test(f.id)&&typeof f.n=='string'&&frRc.length<20)frRc.push({id:f.id,n:f.n.slice(0,14)})}}catch(x){}
-try{const a=JSON.parse(localStorage.getItem(FRH)||'{}');if(a&&typeof a=='object')for(const k of Object.keys(a))if(FRR.test(k)&&Array.isArray(a[k]))frCh[k]=a[k].filter(z=>z&&typeof z.x=='string').slice(-50).map(z=>({m:z.m?1:0,x:z.x.slice(0,200)}))}catch(x){}
-const frSv2=()=>{try{localStorage.setItem(FRI,JSON.stringify(fqi));localStorage.setItem(FRO,JSON.stringify(fqo))}catch(x){}};
-const frRcSave=()=>{try{localStorage.setItem(FRQ,JSON.stringify(frRc))}catch(x){}};
-const frChSave=()=>{try{localStorage.setItem(FRH,JSON.stringify(frCh))}catch(x){}};
-function frChAdd(id,m,x){const a=frCh[id]||(frCh[id]=[]);a.push({m,x});if(a.length>50)a.shift();frChSave()}
-function frRec(a){
-const me=pfId();
-let ch=0;
-for(const z of a){
-const id=String(z[0]||''),n=String(z[1]||'').slice(0,14);
-if(!FRR.test(id)||id==me||!n||frs.some(q=>q.id==id))continue;
-const i=frRc.findIndex(q=>q.id==id);
-if(i>=0)frRc.splice(i,1);
-frRc.unshift({id,n});ch=1;
-}
-if(frRc.length>20)frRc.length=20;
-if(ch){frRcSave();frPaint()}
-}
-function frTell(id,m){
-if(!frUp||!frPr)return;
-let c;
-try{c=frPr.connect(FRP+id,{reliable:true})}catch(x){return}
-if(!c)return;
-c.on('open',()=>{try{c.send(m)}catch(x){}setTimeout(()=>{try{c.close()}catch(x){}},800)});
-setTimeout(()=>{try{c.close()}catch(x){}},8000);
-}
-function frReq(id){
-const o=fqo.find(q=>q.id==id);
-if(!o||frRq[id]||!frUp||!frPr)return;
-let c;
-try{c=frPr.connect(FRP+id,{reliable:true})}catch(x){return}
-if(!c)return;
-frRq[id]=1;
-const end=()=>{delete frRq[id];try{c.close()}catch(x){}};
-const t=setTimeout(end,10000);
-c.on('open',()=>{try{c.send({t:'fq',d:frMine()})}catch(x){}});
-c.on('data',q=>{try{frIn(c,q)}catch(x){}clearTimeout(t);setTimeout(end,600)});
-c.on('close',()=>{clearTimeout(t);delete frRq[id]});
-c.on('error',()=>{clearTimeout(t);delete frRq[id]});
-}
-function frIn(c,q){
-if(!q||typeof q.t!='string')return;
-if(q.t=='q'){try{c.send({t:'p',d:frMine()})}catch(x){}return}
-const pe=String(c.peer||''),id=pe.startsWith(FRP)?pe.slice(FRP.length):'';
-if(!FRR.test(id)||id==pfId())return;
-const f=frs.find(z=>z.id==id);
-if(q.t=='fq'){
-const d=frClean(q.d);
-if(!d)return;
-if(f){f.d=d;frSave();try{c.send({t:'fa',d:frMine()})}catch(x){}return}
-const o=fqo.findIndex(z=>z.id==id);
-if(o>=0){
-if(frs.length>=FRM)return;
-fqo.splice(o,1);frs.push({id,d});frSave();frSv2();
-try{c.send({t:'fa',d:frMine()})}catch(x){}
-frToast(d.n+' jadi temanmu',1);frAsk(id);frPaint();
-return;
-}
-const k=fqi.find(z=>z.id==id);
-if(k)k.d=d;
-else if(fqi.length<FRM){fqi.push({id,d});frSv2();frReqShow(id)}
-frSv2();frPaint();
-try{c.send({t:'fk'})}catch(x){}
-return;
-}
-if(q.t=='fa'){
-const o=fqo.findIndex(z=>z.id==id);
-if(o<0||(!f&&frs.length>=FRM))return;
-const d=frClean(q.d)||fqo[o].d;
-fqo.splice(o,1);
-if(f)f.d=d;else frs.push({id,d});
-frSave();frSv2();frToast(d.n+' menerima pertemananmu',1);frAsk(id);frPaint();
-return;
-}
-if(q.t=='fr'){
-const o=fqo.findIndex(z=>z.id==id);
-if(o<0)return;
-const n=fqo[o].d.n;
-fqo.splice(o,1);frSv2();frToast(n+' menolak pertemanan');frPaint();
-return;
-}
-if(q.t=='ch'){
-if(!f||typeof q.x!='string')return;
-const x=q.x.slice(0,200);
-if(!x)return;
-frChAdd(id,0,x);
-if(inMenu&&mView=='f'&&pfTab=='m'&&frChat==id)frPaint();
-else frToast(f.d.n+': '+x.slice(0,24),1);
-return;
-}
-if(q.t=='iv'){
-if(!f||!inMenu||olRole||olOn||olBusy)return;
-const cd=String(q.c||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-if(cd.length==5)frInvShow(f.d.n,cd);
-}
-}
-function frAccept(id){
-const i=fqi.findIndex(q=>q.id==id);
-if(i<0)return;
-if(frs.length>=FRM){frMsg('Daftar teman penuh');return}
-delete frSh[id];
-const q=fqi.splice(i,1)[0],o=fqo.findIndex(z=>z.id==id);
-if(o>=0)fqo.splice(o,1);
-if(!frs.some(z=>z.id==id))frs.push(q);
-if(frTmp&&frTmp.id==id)frTmp=null;
-frSave();frSv2();
-frTell(id,{t:'fa',d:frMine()});
-frAsk(id);frPaint();
-}
-function frReject(id){
-const i=fqi.findIndex(q=>q.id==id);
-if(i<0)return;
-delete frSh[id];
-fqi.splice(i,1);frSv2();
-frTell(id,{t:'fr'});
-frPaint();
-}
-function frAddRec(id){
-const r=frRc.find(q=>q.id==id);
-if(!r)return;
-if(frs.length>=FRM){frMsg('Daftar teman penuh');return}
-if(!fqo.some(q=>q.id==id)&&fqo.length<FRM){fqo.push({id,d:frClean({n:r.n})});frSv2()}
-frReq(id);frMsg('Permintaan terkirim');frPaint();
-}
-function frSend(){
-const i=plEl.querySelector('#fci'),x=(i?i.value:'').trim().slice(0,200);
-if(!i||!x||!frs.some(q=>q.id==frChat))return;
-if(!frUp||frSt[frChat]!=1){frMsg('Teman sedang offline');return}
-frTell(frChat,{t:'ch',x});frChAdd(frChat,1,x);i.value='';frPaint();
-}
-function frInv(id){
-if(!olRole||olOn||olSolo||!olCode||!frUp||!frs.some(q=>q.id==id))return;
-frTell(id,{t:'iv',c:olCode});
-olSay('Undangan dikirim');
-}
-function frInvHide(){
-clearTimeout(fvTo);
-if(fvEl){fvEl.remove();fvEl=null}
-}
-function frPop(t,x,fy){
-frInvHide();
-const o=document.createElement('div');
-o.id='fiv';o.className='olc';
-o.innerHTML='<b>'+olEsc(t)+'</b><span>'+olEsc(x)+'</span><div class="olr"><div class="olb on" data-v="y">Terima</div><div class="olb gh" data-v="n">Tolak</div></div>';
-['keydown','keyup','keypress','pointerdown','touchstart','mousedown'].forEach(k=>o.addEventListener(k,e=>e.stopPropagation()));
-o.addEventListener('click',e=>{
-const b=e.target.closest('[data-v]');
-if(!b)return;
-frInvHide();
-fy(b.dataset.v=='y');
-});
-document.body.appendChild(o);
-fvEl=o;
-fvTo=setTimeout(frInvHide,30000);
-}
-function frInvShow(n,cd){
-frPop('Undangan Room',n+' mengundangmu bergabung ke room.',y=>{if(y&&inMenu&&!olRole&&!olOn&&!olBusy){olOpen();if(!olMt)olJoin(cd)}});
-}
-function frReqShow(id){
-const q=fqi.find(z=>z.id==id);
-if(!q||!inMenu)return;
-frSh[id]=1;
-frPop('Permintaan Teman',q.d.n+' ingin berteman denganmu.',y=>{if(y)frAccept(id);else frReject(id)});
-}
 const frMine=()=>({n:pf.nm,av:pf.av,bn:pf.bn,lc:pf.lc>=0&&pfTier(pf.lc)?pf.lc:-1,ph:pf.av==10?pfFt:'',sel:sv.sel,ws:sv.ws,sp:SPC,hi:sv.hi,co:sv.coins,ch:wgPerm('own').length,wg:wgPerm('wg').length,sq:sv.sq.length,sk:sv.sk.length});
 function frStart(){
 if(!pf.ok||frLd||!navigator.onLine)return;
@@ -922,7 +749,7 @@ if(frPr)try{frPr.destroy()}catch(x){}
 const pr=new Peer(FRP+me);
 frPr=pr;frMe=me;frUp=0;
 pr.on('open',()=>{if(frPr!==pr)return;frUp=1;frPing();frPaint()});
-pr.on('connection',c=>{c.on('data',q=>{try{frIn(c,q)}catch(x){}})});
+pr.on('connection',c=>{c.on('data',q=>{if(q&&q.t=='q')try{c.send({t:'p',d:frMine()})}catch(x){}})});
 pr.on('disconnected',()=>{if(frPr!==pr)return;frUp=0;frPaint()});
 pr.on('error',e=>{
 if(frPr!==pr)return;
@@ -956,13 +783,10 @@ if(d||f){frSel=id;if(!f)frTmp={id,d}}
 frMsg(d?'':f?'Teman sedang offline':'Tidak ditemukan atau sedang offline');
 }
 frPaint();
-if(olRole&&!olOn&&!olSolo&&olEl.classList.contains('on'))olUI();
 }
 function frPing(){
 if(!frUp)return;
 for(const f of frs)frAsk(f.id);
-for(const o of fqo)frReq(o.id);
-if(inMenu&&!fvEl&&!olRole&&!olOn){const q=fqi.find(z=>!frSh[z.id]);if(q)frReqShow(q.id)}
 if(frSel&&!frs.some(q=>q.id==frSel))frAsk(frSel);
 }
 function frToast(t,on){
@@ -978,9 +802,9 @@ function frMsg(t){const e=plEl.querySelector('#fm');if(e)e.textContent=t}
 const frAv=d=>d.av==10&&d.ph?'<img class="af" src="'+d.ph+'">':'<i class="ka" style="--c:'+(d.av<3?d.av:0)+'"></i>';
 const frTag=id=>{const s=frUp?frSt[id]:0;return'<em class="fst'+(s?' on':'')+'">'+(s==null?'Memeriksa':s?'Online':'Offline')+'</em>'};
 function frCardH(f){
-const d=f.d,id=f.id,saved=frs.some(q=>q.id==id),inc=fqi.some(q=>q.id==id),out=fqo.some(q=>q.id==id),w=d.sp?0:d.ws||(d.sel>=5?2:0),wn=WND.find(q=>q.k==w);
+const d=f.d,id=f.id,saved=frs.some(q=>q.id==id),w=d.sp?0:d.ws||(d.sel>=5?2:0),wn=WND.find(q=>q.k==w);
 const stat=[['Rekor Gelombang',d.hi],['Koin',d.co],['Karakter',d.ch+'/'+AE.length],['Sayap',d.wg+'/4'],['Squad',d.sq+'/4'],['Skill',d.sk+'/'+SKD.length]].map(q=>'<div><b>'+q[1]+'</b><small>'+q[0]+'</small></div>').join('');
-return '<div class="pv fpv bn'+d.bn+'"><div class="av">'+frAv(d)+'</div><span>'+(d.lc>=0?ui(LCI[d.lc]):'')+esc(d.n)+'</span><div class="pid">ID '+id+'</div>'+frTag(id)+(saved?'<div class="bt" data-f="hapus">'+(frDel==id?'Yakin hapus?':'Hapus Teman')+'</div><div class="bt" data-f="chat">Chat</div>':inc?'<div class="bt" data-f="terima:'+id+'">Terima Teman</div>':out?'<div class="bt ds">Menunggu</div>':'<div class="bt" data-f="simpan">Tambah Teman</div>')+'</div>'
+return '<div class="pv fpv bn'+d.bn+'"><div class="av">'+frAv(d)+'</div><span>'+(d.lc>=0?ui(LCI[d.lc]):'')+esc(d.n)+'</span><div class="pid">ID '+id+'</div>'+frTag(id)+'<div class="bt" data-f="'+(saved?'hapus':'simpan')+'">'+(saved?(frDel==id?'Yakin hapus?':'Hapus Teman'):'Tambah Teman')+'</div></div>'
 +'<div class="psh"><img src="'+pfShot(d.sel,d.ws,d.sp)+'"><b>'+(d.sp?'Lassy × Kitty':AE[d.sel].n)+'</b><small>'+(wn?wn.n:'Tanpa sayap')+'</small></div>'
 +'<div class="pst">'+stat+'</div>';
 }
@@ -988,23 +812,15 @@ function frPaint(){
 if(!inMenu||mView!='f'||pfTab!='m')return;
 const card=plEl.querySelector('#fcard');
 if(!card)return;
-const f=frs.find(q=>q.id==frSel)||(frTmp&&frTmp.id==frSel?frTmp:null)||fqi.find(q=>q.id==frSel)||fqo.find(q=>q.id==frSel);
+const f=frs.find(q=>q.id==frSel)||(frTmp&&frTmp.id==frSel?frTmp:null);
 card.innerHTML=f?frCardH(f):'<div class="ms"><b>Profil Teman</b><span>Cari ID atau pilih teman dari daftar.</span></div>';
-plEl.querySelector('#fqh').textContent=fqi.length?'Permintaan Teman '+fqi.length:'';
-plEl.querySelector('#fql').innerHTML=fqi.map(q=>'<div class="lr'+(q.id==frSel?' me':'')+'" data-f="buka:'+q.id+'"><b><div class="av">'+frAv(q.d)+'</div></b><div class="nm"><span>'+esc(q.d.n)+'</span><small>'+q.id+'</small></div><div class="bt" data-f="terima:'+q.id+'">Terima</div><div class="bt ds" data-f="tolak:'+q.id+'">Tolak</div></div>').join('');
-const rc=frRc.filter(q=>!frs.some(z=>z.id==q.id)&&!fqo.some(z=>z.id==q.id)&&!fqi.some(z=>z.id==q.id));
-plEl.querySelector('#frh').textContent=rc.length?'Rekomendasi Teman (pernah main bareng)':'';
-plEl.querySelector('#frl').innerHTML=rc.map(q=>'<div class="lr"><div class="nm"><span>'+esc(q.n)+'</span><small>'+q.id+'</small></div><div class="bt" data-f="rek:'+q.id+'">Tambah</div></div>').join('');
-const cf=frs.find(q=>q.id==frChat),fw=plEl.querySelector('#fcw');
-fw.hidden=!cf;
-if(cf){plEl.querySelector('#fct').textContent='Chat dengan '+cf.d.n;const cl=plEl.querySelector('#fcl');cl.innerHTML=(frCh[frChat]||[]).slice(-30).map(z=>'<div class="fcm'+(z.m?' me':'')+'">'+olEsc(z.x)+'</div>').join('');cl.scrollTop=cl.scrollHeight}
 plEl.querySelector('#fjd').textContent='Daftar Teman '+frs.length+'/'+FRM+(frUp?'':'  -  kamu belum terhubung');
 plEl.querySelector('#flist').innerHTML=frs.length?frs.map(q=>'<div class="lr'+(q.id==frSel?' me':'')+'" data-f="buka:'+q.id+'"><b><div class="av">'+frAv(q.d)+'</div></b><div class="nm"><span>'+esc(q.d.n)+'</span><small>'+q.id+'</small></div>'+frTag(q.id)+'</div>').join(''):'<div class="ms"><span>Belum ada teman.</span></div>';
 }
 function frView(){
 const st=plEl.scrollTop;
 plEl.className='pf';
-plEl.innerHTML='<div class="pfl" id="fcard"></div><div class="pc"><div class="pq">ID kamu</div><div class="pnm"><div class="fid">'+pfId()+'</div><div class="bt" data-o="cp:0">Salin ID</div></div><div class="pq">Cari teman lewat ID</div><div class="pnm"><input id="fi" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ID TEMAN"><div class="bt" data-f="cari">Cari</div></div><div class="pq" id="fm"></div><div id="fcw" hidden><div class="pq" id="fct"></div><div id="fcl"></div><div class="pnm"><input id="fci" maxlength="200" autocomplete="off" spellcheck="false" placeholder="Ketik pesan"><div class="bt" data-f="kirim">Kirim</div></div></div><div class="pq" id="fqh"></div><div id="fql"></div><div class="pq" id="frh"></div><div id="frl"></div><div class="pq" id="fjd"></div><div id="flist"></div></div>';
+plEl.innerHTML='<div class="pfl" id="fcard"></div><div class="pc"><div class="pq">ID kamu</div><div class="pnm"><div class="fid">'+pfId()+'</div><div class="bt" data-o="cp:0">Salin ID</div></div><div class="pq">Cari teman lewat ID</div><div class="pnm"><input id="fi" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="ID TEMAN"><div class="bt" data-f="cari">Cari</div></div><div class="pq" id="fm"></div><div class="pq" id="fjd"></div><div id="flist"></div></div>';
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
 frPaint();
@@ -1023,24 +839,18 @@ frAsk(id);
 function frAct(a){
 const[k,v]=a.split(':');
 if(k=='cari'){frSearch();return}
-if(k=='buka'){if(frChat!=v)frChat='';frSel=v;frDel='';frMsg('');frAsk(v)}
+if(k=='buka'){frSel=v;frDel='';frMsg('');frAsk(v)}
 else if(k=='simpan'){
 if(!frTmp||frTmp.id!=frSel)return;
 if(frs.length>=FRM){frMsg('Daftar teman penuh');return}
-if(!fqo.some(q=>q.id==frSel)&&fqo.length<FRM){fqo.push({id:frSel,d:frTmp.d});frSv2()}
-frReq(frSel);frMsg('Permintaan terkirim');
+frs.push(frTmp);frTmp=null;frSave();
 }else if(k=='hapus'){
 if(frDel!=frSel)frDel=frSel;
-else{frs=frs.filter(q=>q.id!=frSel);delete frSt[frSel];delete frCh[frSel];frChSave();if(frChat==frSel)frChat='';frSel='';frDel='';frSave()}
-}else if(k=='terima'){frAccept(v);return
-}else if(k=='tolak'){frReject(v);return
-}else if(k=='rek'){frAddRec(v);return
-}else if(k=='chat'){if(frs.some(q=>q.id==frSel))frChat=frSel
-}else if(k=='kirim'){frSend();return
+else{frs=frs.filter(q=>q.id!=frSel);delete frSt[frSel];frSel='';frDel='';frSave()}
 }
 frPaint();
 }
-plEl.addEventListener('keydown',e=>{if(e.target.id=='fi'){e.stopPropagation();if(e.key=='Enter'){e.target.blur();frSearch()}}else if(e.target.id=='fci'){e.stopPropagation();if(e.key=='Enter')frSend()}});
+plEl.addEventListener('keydown',e=>{if(e.target.id=='fi'){e.stopPropagation();if(e.key=='Enter'){e.target.blur();frSearch()}}});
 setTimeout(frStart,2500);
 setInterval(()=>{frStart();if(inMenu)frPing()},15000);
 addEventListener('pagehide',()=>{frUp=0;if(frPr)try{frPr.destroy()}catch(x){}});
