@@ -54,33 +54,137 @@ if(k==1)evWn(p.wa,p.wp);else if(k==2)ev5W();else if(k==4)fwnEv();else swnEv();
 }));
 }
 const PFK='pemanah_profil_v1';
-const pf={nm:'Pemain',av:0,bn:0,cl:[],ok:0};
-try{const o=JSON.parse(localStorage.getItem(PFK)||'null');if(o){if(typeof o.nm=='string')pf.nm=o.nm.slice(0,14);pf.av=M.max(0,M.min(2,o.av|0));pf.bn=M.max(0,M.min(2,o.bn|0));if(Array.isArray(o.cl))pf.cl=o.cl.filter(v=>v>=0&&v<4);if(o.ok||(pf.nm.trim()&&pf.nm!='Pemain'))pf.ok=1}}catch(x){}
+const pf={nm:'Pemain',av:0,bn:0,cl:[],ok:0,lc:-1};
+try{const o=JSON.parse(localStorage.getItem(PFK)||'null');if(o){if(typeof o.nm=='string')pf.nm=o.nm.slice(0,14);pf.av=o.av==10?10:o.av>0&&o.av<3?o.av|0:0;pf.lc=o.lc==null?-1:M.max(-1,M.min(7,o.lc|0));pf.bn=M.max(0,M.min(2,o.bn|0));if(Array.isArray(o.cl))pf.cl=o.cl.filter(v=>v>=0&&v<4);if(o.ok||(pf.nm.trim()&&pf.nm!='Pemain'))pf.ok=1}}catch(x){}
 const pfSave=()=>{try{localStorage.setItem(PFK,JSON.stringify(pf))}catch(x){}};
 const pfEl=document.getElementById('pf');
-const avTag=i=>'<i class="ka" style="--c:'+i+'"></i>';
+const FTK='pemanah_foto_v1',NMC=1000,PSH={};
+const LCI=[40,56,43,42,44,46,45,50];
+let pfFt='',pfTab='p';
+try{const f=localStorage.getItem(FTK)||'';if(/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(f))pfFt=f}catch(x){}
+const avTag=i=>i==10&&pfFt?'<img class="af" src="'+pfFt+'">':'<i class="ka" style="--c:'+(i<3?i:0)+'"></i>';
+const pfTier=i=>XAC[i].l.filter(t=>XAC[i].v()>=t[0]).length;
+const pfLc=()=>pf.lc>=0&&pfTier(pf.lc)?ui(LCI[pf.lc]):'';
+const pfId=()=>pf.ok&&typeof wgGid=='function'?wgGid():'-';
+function pfFill(el){
+const av=el.querySelector('.av'),sp=el.querySelector('span');
+av.innerHTML=avTag(pf.av);
+sp.textContent=pf.nm.trim()||'Pemain';
+sp.insertAdjacentHTML('afterbegin',pfLc());
+}
 function pfDraw(){
-const n=pf.nm.trim()||'Pemain';
 pfEl.className='bn'+pf.bn;
-pfEl.querySelector('.av').innerHTML=avTag(pf.av);
-pfEl.querySelector('span').textContent=n;
-const pv=plEl.querySelector('.pv');
-if(pv){pv.className='pv bn'+pf.bn;pv.querySelector('.av').innerHTML=avTag(pf.av);pv.querySelector('span').textContent=n}
+pfFill(pfEl);
+const id=document.createElement('small');
+id.textContent='ID '+pfId();
+pfEl.querySelector('span').appendChild(id);
+const pv=plEl.querySelector('.pv:not(.fpv)');
+if(pv){pv.className='pv bn'+pf.bn;pfFill(pv);pv.querySelector('.pid').textContent='ID '+pfId()}
+}
+function pfShot(sel,ws,sp){
+if(sp)return spImg();
+const key=sel+':'+ws;
+if(PSH[key])return PSH[key];
+const x=GX.thumb(320,240),og=g,s0=[p.x,p.y,p.f,p.vt,p.wa,p.wp,p.sq,p.air,p.vx,p.vy],w0=sv.ws,c0=SPC;
+x.setTransform(1.6,0,0,1.6,0,0);
+g=x;sv.ws=ws;SPC=0;
+try{p.x=100;p.y=132;p.f=1;p.vt=sel;p.wa=1;p.wp=1.3;p.sq=0;p.air=0;p.vx=0;p.vy=0;drawP(0);drawP(1)}catch(e){}
+g=og;sv.ws=w0;SPC=c0;
+[p.x,p.y,p.f,p.vt,p.wa,p.wp,p.sq,p.air,p.vx,p.vy]=s0;
+return PSH[key]=GX.url(x);
 }
 function mPf(){
+if(pfTab=='m'){frView();return}
 const st=plEl.scrollTop;
 plEl.className='pf';
-const bn=[0,1,2].map(i=>'<div class="po bn'+i+(pf.bn==i?' on':'')+'" data-o="bn:'+i+'"></div>').join('');
-const av=[0,1,2].map(i=>'<div class="po av'+(pf.av==i?' on':'')+'" data-o="av:'+i+'">'+avTag(i)+'</div>').join('');
-plEl.innerHTML='<div class="pv"><div class="av"></div><span></span></div><div class="pc"><div class="pq">Nama</div><input id="pi" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Pemain"><div class="pq">Banner</div><div class="pr">'+bn+'</div><div class="pq">Profil</div><div class="pr">'+av+'</div></div>';
+const po=(k,i,c,h)=>'<div class="po '+c+(pf[k]==i?' on':'')+'" data-o="'+k+':'+i+'">'+h+'</div>';
+const bn=[0,1,2].map(i=>po('bn',i,'bn'+i,'')).join('');
+let av=[0,1,2].map(i=>po('av',i,'av',avTag(i))).join('');
+if(pfFt)av+=po('av',10,'av',avTag(10));
+const lc=XAC.map((a,i)=>{const t=pfTier(i);return po('lc',i,'bf'+(t?'':' lk'),ui(LCI[i])+'<small>'+a.n+'</small><small>'+t+'/'+a.l.length+'</small>')}).join('');
+const wn=WND.find(q=>q.k==wgT()||(!SPC&&!sv.ws&&sv.sel>=5&&q.k==2));
+const sk=sv.ek.map(k=>{const s=SKD.find(q=>q.k==k);return s?'<i>'+s.n+'</i>':''}).join('');
+const sq=sv.eq.map(i=>'<img src="'+sqImg(i)+'">').join('');
+const stat=[['Rekor Gelombang',sv.hi],['Koin',sv.coins],['Karakter',wgPerm('own').length+'/'+AE.length],['Sayap',wgPerm('wg').length+'/4'],['Squad',sv.sq.length+'/4'],['Skill',sv.sk.length+'/'+SKD.length]].map(q=>'<div><b>'+q[1]+'</b><small>'+q[0]+'</small></div>').join('');
+plEl.innerHTML='<div class="pfl"><div class="pv"><div class="av"></div><span></span><div class="pid"></div><div class="bt" data-o="cp:0">Salin ID</div></div>'
++'<div class="psh"><img src="'+pfShot(sv.sel,sv.ws,SPC)+'"><b>'+(SPC?'Lassy × Kitty':AE[sv.sel].n)+'</b><small>'+(wn?wn.n:'Tanpa sayap')+'</small>'+(sq?'<div class="psq">'+sq+'</div>':'')+(sk?'<div class="psk">'+sk+'</div>':'')+'</div>'
++'<div class="pst">'+stat+'</div></div>'
++'<div class="pc"><div class="pq">Nama</div><div class="pnm"><input id="pi" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Pemain"><div class="bt'+(sv.coins>=NMC?'':' no')+'" data-o="nm:0">Ganti '+coinTag+NMC+'</div></div><div class="pq" id="pm"></div>'
++'<div class="pq">Banner</div><div class="pr">'+bn+'</div><div class="pq">Profil</div><div class="pr">'+av+'</div><div class="bt" data-o="gl:0">Pilih dari Galeri</div>'
+
++'<div class="pq">Lencana</div><div class="pr">'+lc+'</div></div>';
 plEl.querySelector('#pi').value=pf.nm;
 plEl.scrollTop=st;
 cnEl.textContent=sv.coins;
 pfDraw();
 }
-plEl.addEventListener('input',e=>{if(e.target.id=='pi'){const v=e.target.value.slice(0,14);if(v.trim().length>=3){pf.nm=v;pfSave();pfDraw()}}});
-plEl.addEventListener('focusout',e=>{if(e.target.id=='pi')e.target.value=pf.nm});
-plEl.addEventListener('keydown',e=>{if(e.target.id=='pi'){e.stopPropagation();if(e.key=='Enter')e.target.blur()}});
+function pfDlgX(){const o=document.getElementById('nmd');if(o)o.remove()}
+function pfDlg(done){
+pfDlgX();
+const o=document.createElement('div');
+o.id='nmd';
+o.innerHTML='<div class="nc"><b>Ganti Nama</b><span>Biaya '+NMC+' koin.</span><input id="nmi" maxlength="14" autocomplete="off" spellcheck="false"><span id="nme"></span><div class="yr"><div class="bt ds" data-x="0">Batal</div><div class="bt" data-x="1">Ganti</div></div></div>';
+document.body.appendChild(o);
+const i=o.querySelector('input');
+i.value=pf.nm;
+const go=()=>{const m=pfRen(i.value);if(m){o.querySelector('#nme').textContent=m;return}pfDlgX();done()};
+o.addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(!b)return;if(b.dataset.x=='1')go();else pfDlgX()});
+o.addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')go()});
+o.addEventListener('pointerdown',e=>e.stopPropagation());
+}
+document.addEventListener('contextmenu',e=>{if(e.target.tagName!='INPUT')e.preventDefault()});
+function pfRen(v){
+const n=String(v||'').trim().slice(0,14);
+if(n.length<3)return 'Nama minimal 3 huruf';
+if(n==pf.nm)return 'Nama masih sama';
+if(sv.coins<NMC)return 'Koin kurang';
+sv.coins-=NMC;pf.nm=n;save();pfSave();pfDraw();cnEl.textContent=sv.coins;
+return '';
+}
+function pfGal(){
+const f=document.createElement('input');
+f.type='file';f.accept='image/*';f.style.display='none';
+f.addEventListener('change',()=>{
+const fl=f.files&&f.files[0];
+f.remove();
+if(!fl)return;
+const u=URL.createObjectURL(fl),im=new Image();
+im.onload=()=>{
+const c=document.createElement('canvas'),s=M.min(im.width,im.height);
+c.width=c.height=128;
+c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,128,128);
+URL.revokeObjectURL(u);
+try{const d=c.toDataURL('image/jpeg',.85);localStorage.setItem(FTK,d);pfFt=d;pf.av=10;pfSave();pfDraw();if(mView=='f')mPf()}catch(x){}
+};
+im.onerror=()=>URL.revokeObjectURL(u);
+im.src=u;
+});
+document.body.appendChild(f);
+f.click();
+}
+function pfCopy(){
+const t=pfId(),done=ok=>{const b=plEl.querySelector('[data-o="cp:0"]');if(b)b.textContent=ok?'ID disalin':'Gagal menyalin'};
+if(t=='-')return;
+const old=()=>{
+const e=document.createElement('textarea');
+e.value=t;e.style.cssText='position:fixed;opacity:0';
+document.body.appendChild(e);e.select();
+let ok=0;
+try{ok=document.execCommand('copy')}catch(x){}
+e.remove();
+done(ok);
+};
+try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>done(1),old);return}}catch(x){}
+old();
+}
+function pfPick(k,i){
+if(k=='cp'){pfCopy();return}
+if(k=='nm'){const m=pfRen(plEl.querySelector('#pi').value);if(m)plEl.querySelector('#pm').textContent=m;else mPf();return}
+if(k=='gl'){pfGal();return}
+if(k=='lc'){if(!pfTier(i))return;if(pf.lc==i)i=-1}
+pf[k]=i;pfSave();pfDraw();mPf();
+}
+plEl.addEventListener('keydown',e=>{if(e.target.id=='pi'){e.stopPropagation();if(e.key=='Enter'){e.target.blur();pfPick('nm',0)}}});
 const LB=[["Wangsaf Gaming",3210],["Vikri",2765],["kucing_garong",2555],["WG • Rizal",2492],["cahyoo",2430],["Yusuf Alfa",2324],["bayu_aja",2125],["Rendi_gg",2072],["Ilham",2021],["reza_ganteng",1893],["Putra",1725],["dims",1682],["Salsa",1630],["bang ucup",1515],["ayam bakar",1470],["tobat_main",1434],["Alif",1399],["ujang",1352],["Reno",1319],["Dodi",1218],["kopi_sachet",1188],["Nanda_",1055],["Gilang",1029],["Zainal",1004],["Jaka",942],["mr.kevin",919],["Fahri",897],["ZR Dimas",874],["Umar",839],["Opik",819],["Lukman",777],["vino_",758],["kanjeng",687],["riski_yt",654],["Satria99",633],["Naufal",583],["Kevin Jr",545],["si botak",522],["Kiki",509],["Anwar",480],["lutfi",468],["bocil_epep",457],["Eka",421],["agus",411],["Maulana",401],["Tomi",370],["Oka",361],["Dinda",352],["Iqbal_",326],["Surya",303],["FikriXD",285],["n4ufal",278],["Mulyadi",272],["Zaki",262],["mas_bro_12",238],["si_paling_jago",233],["chandra",221],["dari_nol",209],["pak_haji",204],["Kris",199],["galih.ofc",179],["Aldo_14",175],["Putri Ayu",171],["hanif_09",159],["sultan_rawa",156],["alvinnn",153],["Yanto",149],["Tio",138],["Bima",133],["indra",120],["Nurul",116],["Tegar",111],["Kak Nanda",109],["ojan",107],["Mas Pur",98],["yoga_27",96],["Budi_",88],["Wahyu_",84],["farhan.id",82],["Widi",80],["wibu_kampung",73],["Danu",70],["Hendra",66],["gamau_kalah",65],["Rafli",64],["Arya",63],["rynz",59],["Bagas Prasetyo",57],["Kenzo",52],["Hafiz",51],["Fadil",50],["anak.kos",49],["ando",46],["Rangga",43],["Syahrul",42],["Qori",41],["nopal",37],["raffi_77",35],["ELL Fan",34],["tuan_kentang",33]];
 const LT=[{a:1,b:3,n:'Top 1-3',c:2000},{a:4,b:10,n:'Top 4-10',c:1000},{a:11,b:50,n:'Top 11-50',c:500},{a:51,b:100,n:'Top 51-100',c:200}];
 const LTT=['Legenda','Juara','Elit'];
@@ -193,7 +297,8 @@ setInterval(ofChk,15000);
 ofChk();
 const TB=[['e','Evolusi',28],['s','Skill',29],['u','Tingkatkan',30],['w','Sayap',31],['q','Squad',32]];
 const OTB=[['s','Skill',TB[1][2]],['q','Squad',TB[4][2]]];
-function tbDraw(){const o=mView=='o';tbEl.innerHTML=(o?OTB:TB).map(q=>'<div class="tbb'+((o?otT:shT)==q[0]?' on':'')+'" data-t="'+q[0]+'">'+ui(q[2])+'<span>'+q[1]+'</span></div>').join('')}
+const PTB=[['p','Profil',19],['m','Teman',32]];
+function tbDraw(){const o=mView=='o',f=mView=='f';tbEl.innerHTML=(o?OTB:f?PTB:TB).map(q=>'<div class="tbb'+((o?otT:f?pfTab:shT)==q[0]?' on':'')+'" data-t="'+q[0]+'">'+ui(q[2])+'<span>'+q[1]+'</span></div>').join('')}
 const UC=[100,300,700,1200,1800,2500,3300,4200,5200,6300];
 const LKC=l=>250+100*l+12*l*l;
 const UP=[
@@ -395,15 +500,15 @@ const LYK='pemanah_btn_v1';
 let lyC={};
 const lyL=bt.concat([DPJ]);
 try{const o=JSON.parse(localStorage.getItem(LYK)||'null');if(o&&typeof o=='object')for(const b of lyL){const v=o[b.k];if(v&&isFinite(v.x)&&isFinite(v.y)&&isFinite(v.s))lyC[b.k]={x:M.max(.02,M.min(.98,+v.x)),y:M.max(.02,M.min(.98,+v.y)),s:M.max(.5,M.min(2,+v.s))}}}catch(x){}
-const lyB=new Map(lyL.map(b=>{const q=getComputedStyle(b.el);const U=window.wgU||1;return[b.k,[(parseFloat(q.width)||56*U)/U,(parseFloat(q.height)||56*U)/U]]}));
+const lyB=new Map(lyL.map(b=>{const q=getComputedStyle(b.el);return[b.k,[parseFloat(q.width)||56,parseFloat(q.height)||56]]}));
 function lySave(){try{localStorage.setItem(LYK,JSON.stringify(lyC))}catch(x){}}
 function lyOne(b){
 const c=lyC[b.k],e=b.el,sg=e.querySelector('.u');
 if(!c){e.style.left=e.style.top=e.style.right=e.style.bottom=e.style.width=e.style.height='';if(sg)sg.style.width=sg.style.height='';return}
-const z=lyB.get(b.k),U=window.wgU||1,w=z[0]*c.s*U,h=z[1]*c.s*U;
+const z=lyB.get(b.k),w=z[0]*c.s,h=z[1]*c.s;
 e.style.width=w+'px';e.style.height=h+'px';
 e.style.left=(c.x*innerWidth-w/2)+'px';e.style.top=(c.y*innerHeight-h/2)+'px';e.style.right='auto';e.style.bottom='auto';
-if(sg)sg.style.width=sg.style.height=22*c.s*U+'px';
+if(sg)sg.style.width=sg.style.height=22*c.s+'px';
 }
 function lyApply(){for(const b of lyL)lyOne(b)}
 addEventListener('resize',lyApply);
@@ -650,8 +755,9 @@ mhEl.style.display=v=='h'?'flex':'none';
 pnEl.style.display=v=='h'?'none':'flex';
 ptEl.textContent=v=='k'?'Karakter':v=='b'?'Leaderboard':v=='f'?'Profil':v=='s'?'Pengaturan':v=='g'?'Bonus':v=='r'?'Redeem':v=='e'?'Event Mini':v=='m'?'Misi':v=='o'?'Skill & Squad':'Toko';
 cnEl.textContent=sv.coins;
-tbEl.style.display=v=='t'||v=='o'?'flex':'none';
-if(v=='t'||v=='o')tbDraw();
+tbEl.style.display=v=='t'||v=='o'||v=='f'?'flex':'none';
+if(v=='f')pfTab='p';
+if(v=='t'||v=='o'||v=='f')tbDraw();
 if(v!='h')mList();
 }
 function buyCh(i){
@@ -684,6 +790,7 @@ if(t){mBusy=1;setTimeout(()=>{mBusy=0;go()},a.dataset.a=='p'?280:170)}else go();
 return;
 }
 const tb=e.target.closest('[data-t]');
+if(tb&&mView=='f'){pfTab=tb.dataset.t;tbDraw();mPf();plEl.scrollTop=0;return}
 if(tb&&mView=='o'){otT=tb.dataset.t;tbDraw();mOt();plEl.scrollTop=0;return}
 if(tb&&mView=='t'){shT=tb.dataset.t;tbDraw();mList();plEl.scrollTop=0;return}
 const up=e.target.closest('[data-u]');
@@ -722,8 +829,10 @@ const rd=e.target.closest('[data-rd]');
 if(rd&&mView=='r'){rdClaim();return}
 const evw=e.target.closest('[data-evw]');
 if(evw&&mView=='e'){evSend();return}
+const fo=e.target.closest('[data-f]');
+if(fo&&mView=='f'){frAct(fo.dataset.f);return}
 const o=e.target.closest('[data-o]');
-if(o){const q=o.dataset.o.split(':');pf[q[0]]=+q[1];pfSave();pfDraw();mPf();return}
+if(o){const q=o.dataset.o.split(':');pfPick(q[0],+q[1]);return}
 const c=e.target.closest('.cd');
 if(!c)return;
 const i=+c.dataset.i;

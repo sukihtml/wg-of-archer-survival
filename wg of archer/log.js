@@ -259,6 +259,7 @@ document.body.appendChild(a);a.click();a.remove();
 }
 }
 window.tOpen=tOpen;
+window.wgGid=gid;
 function tOpen(){
 let o=document.getElementById('tp');
 if(!o){
@@ -292,6 +293,7 @@ for(const q of BL)if(bnD[q.k])T.push('#b'+q.k);
 for(const q of RDL)if(rdD[q.k])T.push('#r'+q.k);
 if(ST.wa)T.push('#wa');
 T.push('#i'+gid());
+T.push('#f'+(pf.lc+1));
 T.push('#p'+[pvS.rp,pvS.w,pvS.l].join('.'));
 for(const v of used().slice(-40))T.push('#v'+v);
 const nm=(pf.nm.trim()||'Pemain').replace(/[|,]/g,'');
@@ -310,11 +312,11 @@ try{p=bs(xr(ub64(q[1]))).split('|')}catch(x){throw 'File rusak atau sudah diubah
 if(p.length!=8||p[0]!='WG')throw 'File rusak atau sudah diubah';
 const nm=p[1].trim().slice(0,14),coins=+p[4],hi=+p[5],ts=+p[6];
 if(nm.length<3||!isFinite(coins)||coins<0||coins>MAXC||!isFinite(hi)||hi<1||hi>MAXH||!isFinite(ts)||ts>Date.now()+172800000)throw 'Data akun tidak wajar';
-return {nm,av:cl(p[2],0,2),bn:cl(p[3],0,2),coins:M.floor(coins),hi:hi|0,ts,T:p[7]?p[7].split(','):[]};
+return {nm,av:cl(p[2],0,10),bn:cl(p[3],0,2),coins:M.floor(coins),hi:hi|0,ts,T:p[7]?p[7].split(','):[]};
 }
 function apply(d){
 const own=[],sk=[],wg=[],sq=[],up=[0,0,0,0],sl=[0,0,0,0],cls=[],bn={},rd={};
-let sel=0,ws=0,ek=[],eq=[],lk=0,wl=0,jp=0,wa=0,nid='',pr=null;
+let sel=0,ws=0,ek=[],eq=[],lk=0,wl=0,jp=0,wa=0,nid='',pr=null,pk=null;
 const vs=[];
 for(let t of d.T){
 if(t[0]=='#'){
@@ -324,6 +326,7 @@ else if(c=='b'&&BL.some(q=>q.k==k))bn[k]=1;
 else if(c=='r'&&RDL.some(q=>q.k==k))rd[k]=1;
 else if(c=='w'&&k=='a')wa=1;
 else if(c=='i'&&IDR.test(k))nid=k;
+else if(c=='f')pk=k;
 else if(c=='p')pr=k.split('.').map(v=>cl(v,0,1e9));
 else if(c=='v'&&NCR.test(k)&&vs.length<60)vs.push(k);
 continue;
@@ -353,6 +356,7 @@ sv.wg.length=0;sv.wg.push(...wg);sv.ws=ws;own.forEach(v=>wgGive('own',v));wg.for
 sv.sq.length=0;sv.sq.push(...sq);
 sv.sk=sk;sv.ek=ek;sv.eq=eq;sv.lk=lk;sv.wl=wl;sv.jp=jp;sv.cw=1;
 pf.nm=d.nm;pf.av=d.av;pf.bn=d.bn;pf.cl=cls;pf.ok=1;
+pf.lc=pk?cl(pk,0,8)-1:-1;
 for(const q of BL)delete bnD[q.k];
 for(const k in bn)bnD[k]=1;
 for(const q of RDL)delete rdD[q.k];

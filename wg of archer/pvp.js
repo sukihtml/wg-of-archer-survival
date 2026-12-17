@@ -253,7 +253,7 @@ me.innerHTML=pvCardH(pf.nm.trim()||'Pemain',tr,pvS.bn,pvS.rp,pvS.w,pvS.l);
 rm();
 rkStart();
 let t0=performance.now(),done=0,to=0;
-const stop=()=>{clearInterval(iv);clearTimeout(to);el.remove()};
+const stop=()=>{clearInterval(iv);clearTimeout(to);el.remove();pfDlgX()};
 const iv=setInterval(()=>{
 const s=(performance.now()-t0)/1000;
 if(s<dur){
@@ -274,8 +274,7 @@ el.addEventListener('click',e=>{
 if(e.target.closest('#pvx')){stop();return}
 if(done)return;
 if(e.target.closest('#pvm .pn')){
-const n=prompt('Nama kamu',pf.nm);
-if(n&&n.trim().length>=3){pf.nm=n.trim().slice(0,14);pfSave();pfDraw();rm()}
+pfDlg(rm);
 }else if(e.target.closest('#pvm .pb')){
 pvS.bn=(pvS.bn+1)%pvBN.length;pvSave();rm();
 }
