@@ -146,23 +146,31 @@ if(!j||typeof j.sub!='string'||j.aud!=GGC)return;
 gg={sub:j.sub,n:String(j.name||j.email||'Pemain').slice(0,60),e:String(j.email||'').slice(0,100)};
 try{localStorage.setItem(GGK,JSON.stringify(gg))}catch(x){}
 }catch(x){return}
-if(inMenu&&mView=='s')ggPaint();
+const ni=document.getElementById('ni');
+if(ni&&!ni.value.trim())ni.value=gg.n.slice(0,14);
+ggPaint();
+}
+const ggEls=()=>[plEl.querySelector('#gg'),document.getElementById('ngg')].filter(Boolean);
+function ggOut(){
+gg=null;
+try{localStorage.removeItem(GGK)}catch(x){}
+try{google.accounts.id.disableAutoSelect()}catch(x){}
+ggPaint();
 }
 function ggPaint(){
-const el=plEl.querySelector('#gg');
-if(!el)return;
+const es=ggEls();
+if(!es.length)return;
 if(gg){
-el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-gl="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div>';
+for(const el of es)el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-gl="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div>';
 return;
 }
-el.innerHTML='<div class="pq">Memuat...</div>';
+for(const el of es)el.innerHTML='<div class="pq">Memuat...</div>';
 ggLoad().then(()=>{
-const e=plEl.querySelector('#gg');
-if(!e||gg)return;
+const l=ggEls();
+if(gg||!l.length)return;
 if(!ggIn){google.accounts.id.initialize({client_id:GGC,callback:ggCb});ggIn=1}
-e.innerHTML='';
-google.accounts.id.renderButton(e,{theme:'filled_black',size:'large',text:'signin_with',shape:'pill'});
-}).catch(()=>{const e=plEl.querySelector('#gg');if(e&&!gg)e.innerHTML='<div class="pq">Gagal memuat Google. Cek internet.</div>'});
+for(const e of l){e.innerHTML='';google.accounts.id.renderButton(e,{theme:'filled_black',size:'large',text:'signin_with',shape:'pill'})}
+}).catch(()=>{if(gg)return;for(const e of ggEls())e.innerHTML='<div class="pq">Gagal memuat Google. Cek internet.</div>'});
 }
 function pfDlgX(){const o=document.getElementById('nmd');if(o)o.remove()}
 function pfDlg(done){
@@ -314,7 +322,8 @@ document.body.classList.remove('nn');
 document.getElementById('nb').addEventListener('click',nmGo);
 document.getElementById('nm').addEventListener('keydown',e=>{e.stopPropagation();if(e.key=='Enter')nmGo()});
 niEl.addEventListener('input',()=>{neEl.textContent=''});
-if(!pf.ok)document.body.classList.add('nn');
+if(!pf.ok){document.body.classList.add('nn');ggPaint()}
+document.getElementById('nm').addEventListener('click',e=>{if(e.target.closest('[data-gl]'))ggOut()});
 let ofOn=0,ofFail=0;
 function ofSet(v){
 if(v==ofOn)return;
@@ -878,13 +887,7 @@ if(rd&&mView=='r'){rdClaim();return}
 const evw=e.target.closest('[data-evw]');
 if(evw&&mView=='e'){evSend();return}
 const gx=e.target.closest('[data-gl]');
-if(gx&&mView=='s'){
-gg=null;
-try{localStorage.removeItem(GGK)}catch(x){}
-try{google.accounts.id.disableAutoSelect()}catch(x){}
-ggPaint();
-return;
-}
+if(gx&&mView=='s'){ggOut();return}
 const fo=e.target.closest('[data-f]');
 if(fo&&mView=='f'){frAct(fo.dataset.f);return}
 const o=e.target.closest('[data-o]');
