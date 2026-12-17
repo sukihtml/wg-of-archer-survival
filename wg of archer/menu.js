@@ -395,15 +395,15 @@ const LYK='pemanah_btn_v1';
 let lyC={};
 const lyL=bt.concat([DPJ]);
 try{const o=JSON.parse(localStorage.getItem(LYK)||'null');if(o&&typeof o=='object')for(const b of lyL){const v=o[b.k];if(v&&isFinite(v.x)&&isFinite(v.y)&&isFinite(v.s))lyC[b.k]={x:M.max(.02,M.min(.98,+v.x)),y:M.max(.02,M.min(.98,+v.y)),s:M.max(.5,M.min(2,+v.s))}}}catch(x){}
-const lyB=new Map(lyL.map(b=>{const q=getComputedStyle(b.el);return[b.k,[parseFloat(q.width)||56,parseFloat(q.height)||56]]}));
+const lyB=new Map(lyL.map(b=>{const q=getComputedStyle(b.el);const U=window.wgU||1;return[b.k,[(parseFloat(q.width)||56*U)/U,(parseFloat(q.height)||56*U)/U]]}));
 function lySave(){try{localStorage.setItem(LYK,JSON.stringify(lyC))}catch(x){}}
 function lyOne(b){
 const c=lyC[b.k],e=b.el,sg=e.querySelector('.u');
 if(!c){e.style.left=e.style.top=e.style.right=e.style.bottom=e.style.width=e.style.height='';if(sg)sg.style.width=sg.style.height='';return}
-const z=lyB.get(b.k),w=z[0]*c.s,h=z[1]*c.s;
+const z=lyB.get(b.k),U=window.wgU||1,w=z[0]*c.s*U,h=z[1]*c.s*U;
 e.style.width=w+'px';e.style.height=h+'px';
 e.style.left=(c.x*innerWidth-w/2)+'px';e.style.top=(c.y*innerHeight-h/2)+'px';e.style.right='auto';e.style.bottom='auto';
-if(sg)sg.style.width=sg.style.height=22*c.s+'px';
+if(sg)sg.style.width=sg.style.height=22*c.s*U+'px';
 }
 function lyApply(){for(const b of lyL)lyOne(b)}
 addEventListener('resize',lyApply);

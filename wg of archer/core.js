@@ -10,7 +10,7 @@ const oG=GY;
 window.LOQ=ST.gq==0;if(dqG!==ST.gq){dq=1;dqG=ST.gq;LZ=ST.gq==0?1:0;GX.na(ST.gq==0)}
 dd=M.max(.4,M.min(devicePixelRatio||1,GQC[ST.gq])*dq);W=innerWidth;H=innerHeight;
 cv.width=W*dd;cv.height=H*dd;
-sc=M.max(.55,M.min(1.5,H/520,W/600));
+sc=M.max(.55,M.min(3,H/520,W/600));
 VW=W/sc;VH=H/sc;GY=M.round(VH*.8);
 if(oG)try{p.y+=GY-oG}catch(x){}
 gBg=g.createLinearGradient(0,0,0,GY);

@@ -292,6 +292,7 @@ for(const q of BL)if(bnD[q.k])T.push('#b'+q.k);
 for(const q of RDL)if(rdD[q.k])T.push('#r'+q.k);
 if(ST.wa)T.push('#wa');
 T.push('#i'+gid());
+T.push('#p'+[pvS.rp,pvS.w,pvS.l].join('.'));
 for(const v of used().slice(-40))T.push('#v'+v);
 const nm=(pf.nm.trim()||'Pemain').replace(/[|,]/g,'');
 const pl=['WG',nm,pf.av,pf.bn,M.floor(sv.coins),sv.hi,Date.now(),T.join(',')].join('|');
@@ -313,7 +314,7 @@ return {nm,av:cl(p[2],0,2),bn:cl(p[3],0,2),coins:M.floor(coins),hi:hi|0,ts,T:p[7
 }
 function apply(d){
 const own=[],sk=[],wg=[],sq=[],up=[0,0,0,0],sl=[0,0,0,0],cls=[],bn={},rd={};
-let sel=0,ws=0,ek=[],eq=[],lk=0,wl=0,jp=0,wa=0,nid='';
+let sel=0,ws=0,ek=[],eq=[],lk=0,wl=0,jp=0,wa=0,nid='',pr=null;
 const vs=[];
 for(let t of d.T){
 if(t[0]=='#'){
@@ -323,6 +324,7 @@ else if(c=='b'&&BL.some(q=>q.k==k))bn[k]=1;
 else if(c=='r'&&RDL.some(q=>q.k==k))rd[k]=1;
 else if(c=='w'&&k=='a')wa=1;
 else if(c=='i'&&IDR.test(k))nid=k;
+else if(c=='p')pr=k.split('.').map(v=>cl(v,0,1e9));
 else if(c=='v'&&NCR.test(k)&&vs.length<60)vs.push(k);
 continue;
 }
@@ -360,6 +362,7 @@ if(nid)localStorage.setItem(IDK,nid);
 {const u=used();for(const v of vs)if(!u.includes(v))u.push(v);localStorage.setItem(VCK,JSON.stringify(u.slice(-200)))}
 rb=sv.hi;mPrev=sv.sel;
 save();pfSave();bnSave();rdSave();stSave();
+if(pr){pvS.rp=pr[0]||0;pvS.w=pr[1]||0;pvS.l=pr[2]||0;pvS.pd=-1;pvSave()}
 skSync();pfDraw();document.body.classList.remove('nn');
 cnEl.textContent=sv.coins;
 }
