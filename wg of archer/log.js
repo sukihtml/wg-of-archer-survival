@@ -260,7 +260,6 @@ document.body.appendChild(a);a.click();a.remove();
 }
 window.tOpen=tOpen;
 window.wgGid=gid;
-window.wgAcc={pk:pack,im:t=>{const d=unpack(t);chk(d);apply(d)},ms:msg};
 function tOpen(){
 let o=document.getElementById('tp');
 if(!o){
