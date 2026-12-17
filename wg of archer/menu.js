@@ -119,7 +119,7 @@ cnEl.textContent=sv.coins;
 pfDraw();
 }
 const GGK='pemanah_google_v1',GGC='486892378993-9n31qsuqdn8ai3f421s8sji38pe4pbam.apps.googleusercontent.com',GGS='openid email profile https://www.googleapis.com/auth/drive.appdata',GGF='wg-akun.wg',GGA=['pemanah_save_v1','pemanah_profil_v1','pemanah_bonus_v1','pemanah_redeem_v1','pemanah_set_v1','pemanah_id_v1','pemanah_vc_v1','pemanah_pvp_v1'];
-let gg=null,ggP=null,ggTc=null,ggRs=null,ggAt='',ggEx=0,ggBz=0,ggLast='';
+let gg=null,ggP=null,ggTc=null,ggRs=null,ggAt='',ggEx=0,ggBz=0,ggLast='',ggNs=0;
 try{const a=JSON.parse(localStorage.getItem(GGK)||'null');if(a&&typeof a.sub=='string'&&typeof a.n=='string'&&typeof a.e=='string')gg={sub:a.sub,n:a.n.slice(0,60),e:a.e.slice(0,100)}}catch(x){}
 function ggLoad(){
 if(window.google&&google.accounts&&google.accounts.oauth2)return Promise.resolve();
@@ -139,7 +139,7 @@ function ggState(){try{return GGA.map(k=>localStorage.getItem(k)).join('|')}catc
 function ggTok(prompt){
 return new Promise((ok,no)=>{
 ggRs={ok,no};
-if(!ggTc)ggTc=google.accounts.oauth2.initTokenClient({client_id:GGC,scope:GGS,callback:r=>{const q=ggRs;ggRs=null;if(!q)return;r&&r.access_token?q.ok(r):q.no()},error_callback:()=>{const q=ggRs;ggRs=null;if(q)q.no()}});
+if(!ggTc)ggTc=google.accounts.oauth2.initTokenClient({client_id:GGC,scope:GGS,callback:r=>{const q=ggRs;ggRs=null;if(!q)return;r&&r.access_token?q.ok(r):q.no()},error_callback:e=>{const q=ggRs;ggRs=null;if(q)q.no(e&&e.type=='popup_failed_to_open'?'Popup diblokir. Izinkan popup lalu coba lagi':e&&e.type=='popup_closed'?'Login Google dibatalkan':undefined)}});
 ggTc.requestAccessToken({prompt:prompt,hint:gg?gg.e:''});
 });
 }
@@ -147,7 +147,13 @@ async function ggApi(u,o){
 o=o||{};
 o.headers=Object.assign({Authorization:'Bearer '+ggAt},o.headers||{});
 const r=await fetch(u,o);
-if(!r.ok)throw 0;
+if(!r.ok){
+const t=await r.text().catch(()=>'');
+if(r.status==401){ggAt='';ggEx=0;throw 'Sesi Google habis, tekan lagi'}
+if(r.status==403&&/accessNotConfigured|SERVICE_DISABLED/.test(t))throw 'Google Drive API belum diaktifkan di Google Cloud';
+if(r.status==403){ggAt='';ggEx=0;ggNs=1;throw 'Izin Google Drive belum diberikan, tekan lagi'}
+throw 'Google error '+r.status;
+}
 return r;
 }
 async function ggFind(){
@@ -175,7 +181,9 @@ return 1;
 }
 async function ggAuth(prompt){
 await ggLoad();
-const r=await ggTok(prompt);
+const r=await ggTok(ggNs?'consent':prompt);
+if(!google.accounts.oauth2.hasGrantedAllScopes(r,'https://www.googleapis.com/auth/drive.appdata')){ggNs=1;throw 'Centang izin Google Drive, lalu coba lagi'}
+ggNs=0;
 ggAt=r.access_token;
 ggEx=Date.now()+Math.max(60,(+r.expires_in||3600)-60)*1000;
 if(!gg){
@@ -192,11 +200,22 @@ ggBz=1;
 let m='',ok=0;
 try{
 if(!ggAt||Date.now()>ggEx)await ggAuth(gg?'':'select_account');
-if(k=='u'){await ggPush();m='Akun tersimpan'}
+if(k=='i'){
+if(await ggFind())throw 'Akun Google ini sudah terdaftar, pakai Login';
+await ggPush();m='Daftar berhasil, akun tersimpan';
+}
+else if(k=='l'){
+if(!await ggPull())throw 'Akun Google ini belum terdaftar, pakai Daftar';
+if(inMenu&&mView=='s')mSt();m='Login berhasil';
+}
+else if(k=='u'){await ggPush();m='Akun tersimpan'}
 else if(await ggPull()){if(inMenu&&mView=='s')mSt();m='Akun dipulihkan'}
 else{await ggPush();m='Akun tersimpan'}
 ok=1;
-}catch(x){m=typeof x=='string'?x:'Gagal. Cek internet/izin Google'}
+}catch(x){
+m=typeof x=='string'?x:'Gagal. Cek internet/izin Google';
+if(k=='i'||k=='l'){gg=null;ggAt='';ggEx=0;ggLast='';try{localStorage.removeItem(GGK)}catch(y){}}
+}
 ggBz=0;
 if(inMenu&&mView=='s')ggPaint();
 ggMs(m,ok);
@@ -209,7 +228,7 @@ if(gg){
 el.innerHTML='<div class="pnm"><div class="fid">'+esc(gg.n)+'</div><div class="bt" data-gl="x">Keluar</div></div><div class="pq">'+esc(gg.e)+'</div><div class="sr"><div class="so" data-gl="u">Simpan ke Akun</div><div class="so" data-gl="p">'+(ggAt&&Date.now()<ggEx?'Pulihkan Akun':'Masuk &amp; Pulihkan')+'</div></div><div class="pq wlm"></div>';
 return;
 }
-el.innerHTML='<div class="sr"><div class="so" data-gl="i">Masuk dengan Google</div></div><div class="pq wlm"></div>';
+el.innerHTML='<div class="sr"><div class="so" data-gl="i">Daftar dengan Google</div><div class="so" data-gl="l">Login dengan Google</div></div><div class="pq wlm"></div>';
 ggLoad().catch(()=>{const e=plEl.querySelector('#gg .wlm');if(e&&!gg)e.textContent='Gagal memuat Google. Cek internet.'});
 }
 function pfDlgX(){const o=document.getElementById('nmd');if(o)o.remove()}
@@ -933,7 +952,7 @@ if(k=='x'){
 gg=null;ggAt='';ggEx=0;ggLast='';
 try{localStorage.removeItem(GGK)}catch(x){}
 ggPaint();
-}else ggRun(k=='u'?'u':'p');
+}else ggRun(k);
 return;
 }
 const wf=e.target.closest('[data-wf]');
