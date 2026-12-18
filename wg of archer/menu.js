@@ -184,38 +184,13 @@ if(k=='lc'){if(!pfTier(i))return;if(pf.lc==i)i=-1}
 pf[k]=i;pfSave();pfDraw();mPf();
 }
 plEl.addEventListener('keydown',e=>{if(e.target.id=='pi'){e.stopPropagation();if(e.key=='Enter'){e.target.blur();pfPick('nm',0)}}});
-const LB=[["Wangsaf Gaming",3210],["Vikri",2765],["kucing_garong",2555],["WG • Rizal",2492],["cahyoo",2430],["Yusuf Alfa",2324],["bayu_aja",2125],["Rendi_gg",2072],["Ilham",2021],["reza_ganteng",1893],["Putra",1725],["dims",1682],["Salsa",1630],["bang ucup",1515],["ayam bakar",1470],["tobat_main",1434],["Alif",1399],["ujang",1352],["Reno",1319],["Dodi",1218],["kopi_sachet",1188],["Nanda_",1055],["Gilang",1029],["Zainal",1004],["Jaka",942],["mr.kevin",919],["Fahri",897],["ZR Dimas",874],["Umar",839],["Opik",819],["Lukman",777],["vino_",758],["kanjeng",687],["riski_yt",654],["Satria99",633],["Naufal",583],["Kevin Jr",545],["si botak",522],["Kiki",509],["Anwar",480],["lutfi",468],["bocil_epep",457],["Eka",421],["agus",411],["Maulana",401],["Tomi",370],["Oka",361],["Dinda",352],["Iqbal_",326],["Surya",303],["FikriXD",285],["n4ufal",278],["Mulyadi",272],["Zaki",262],["mas_bro_12",238],["si_paling_jago",233],["chandra",221],["dari_nol",209],["pak_haji",204],["Kris",199],["galih.ofc",179],["Aldo_14",175],["Putri Ayu",171],["hanif_09",159],["sultan_rawa",156],["alvinnn",153],["Yanto",149],["Tio",138],["Bima",133],["indra",120],["Nurul",116],["Tegar",111],["Kak Nanda",109],["ojan",107],["Mas Pur",98],["yoga_27",96],["Budi_",88],["Wahyu_",84],["farhan.id",82],["Widi",80],["wibu_kampung",73],["Danu",70],["Hendra",66],["gamau_kalah",65],["Rafli",64],["Arya",63],["rynz",59],["Bagas Prasetyo",57],["Kenzo",52],["Hafiz",51],["Fadil",50],["anak.kos",49],["ando",46],["Rangga",43],["Syahrul",42],["Qori",41],["nopal",37],["raffi_77",35],["ELL Fan",34],["tuan_kentang",33]];
-const LT=[{a:1,b:3,n:'Top 1-3',c:2000},{a:4,b:10,n:'Top 4-10',c:1000},{a:11,b:50,n:'Top 11-50',c:500},{a:51,b:100,n:'Top 51-100',c:200}];
+const PLB=['halah nyocot','ell nya dua','Dreamy'];
 const LTT=['Legenda','Juara','Elit'];
 const LCR=['#ffd45a','#d5dbe8','#d9966a'];
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function lbRank(){
-let n=0;
-for(const q of LB)if(q[1]>=sv.hi)n++;
-return n+1;
-}
 function mLb(){
-const st=plEl.scrollTop;
 plEl.className='lb';
-const h=sv.hi,rk=lbRank(),inn=rk<=100,nm=esc(pf.nm.trim()||'Pemain');
-let ms;
-if(inn){
-const up=rk>1?LB[rk-2]:null;
-ms='<div class="ms me"><b>Peringkatmu #'+rk+'</b><span>Rekor gelombang '+h+(up?'. Capai gelombang '+(up[1]+1)+' untuk melewati '+esc(up[0])+'.':'. Kamu di puncak leaderboard!')+'</span></div>';
-}else ms='<div class="ms"><b>Rekormu: Gelombang '+h+'</b><span>Capai rekor gelombang '+(LB[99][1]+1)+' untuk masuk top 100 leaderboard.</span></div>';
-const rw=LT.map((t,i)=>{
-const mine=inn&&rk>=t.a&&rk<=t.b,done=pf.cl.includes(i);
-const b=done?'<div class="bt ds">Diklaim</div>':mine?'<div class="bt" data-r="'+i+'">Klaim</div>':'<div class="bt ds no">Terkunci</div>';
-return '<div class="rw'+(mine&&!done?' on':'')+'"><small>'+t.n+'</small><div class="rc">'+coinTag+t.c+'</div>'+b+'</div>';
-}).join('');
-const m=LB.slice(0,inn?rk-1:100).map(q=>({n:esc(q[0]),w:q[1]}));
-if(inn){m.push({n:nm,w:h,me:1});for(const q of LB.slice(rk-1,99))m.push({n:esc(q[0]),w:q[1]})}
-const rows=m.map((q,i)=>{
-const t=i<3;
-return '<div class="lr'+(t?' r'+(i+1):'')+(q.me?' me':'')+'"><b>'+(t?ui(56+i):'')+'<i>'+(i+1)+'</i></b><div class="nm"><span>'+q.n+'</span>'+(t?'<small style="color:'+LCR[i]+'">'+LTT[i]+(q.me?' - Kamu':'')+'</small>':q.me?'<small>Kamu</small>':'')+'</div><em>'+q.w+'<small>gelombang</small></em></div>';
-}).join('');
-plEl.innerHTML=ms+'<div class="pq">Hadiah koin</div><div class="rg">'+rw+'</div><div class="pq">Top 100</div>'+rows;
-plEl.scrollTop=st;
+plEl.innerHTML='<div class="pq">Top PvP</div>'+PLB.map((n,i)=>'<div class="lr r'+(i+1)+'"><b>'+ui(56+i)+'<i>'+(i+1)+'</i></b><div class="nm"><span>'+n+'</span><small style="color:'+LCR[i]+'">'+LTT[i]+'</small></div><em>'+pvRN[6]+'<small>pangkat</small></em></div>').join('');
 cnEl.textContent=sv.coins;
 }
 pfDraw();
@@ -809,12 +784,6 @@ const xm=e.target.closest('[data-xm]');
 if(xm&&mView=='m'){xzClaimD(+xm.dataset.xm);return}
 const xa=e.target.closest('[data-xa]');
 if(xa&&mView=='m'){xzClaimA(+xa.dataset.xa);return}
-const r=e.target.closest('[data-r]');
-if(r&&mView=='b'){
-const i=+r.dataset.r,rk=lbRank();
-if(!pf.cl.includes(i)&&rk<=100&&rk>=LT[i].a&&rk<=LT[i].b){pf.cl.push(i);sv.coins+=LT[i].c;save();pfSave();mLb()}
-return;
-}
 const lyb=e.target.closest('[data-ly]');
 if(lyb&&mView=='s'){lyEdit();return}
 const ga=e.target.closest('[data-g]');

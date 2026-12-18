@@ -121,16 +121,8 @@ body.ps #bm{display:flex}
 .ms{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border-radius:12px;background:rgba(18,24,38,.92);border:1px solid rgba(220,228,244,.14)}
 .ms b{font-size:14px;color:#ffd45a}
 .ms span{font-size:12px;line-height:1.4;color:rgba(232,223,204,.85);font-weight:500}
-.ms.me{border-color:rgba(127,179,255,.7)}
-.rg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.rw{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;box-sizing:border-box;border-radius:12px;background:rgba(18,24,38,.92);border:1px solid rgba(220,228,244,.12)}
-.rw.on{background:rgba(66,56,40,.95);border-color:rgba(236,205,140,.85)}
-.rw small{font-size:10px;font-weight:700;color:rgba(232,223,204,.75);text-align:center}
 .rc{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700}
 .rc .ci{width:16px;height:16px}
-.rw .bt{min-width:0;width:100%;height:26px;padding:0 4px;font-size:11px}
-.rw .bt[data-r]{cursor:pointer;animation:cp 1.2s ease-in-out infinite}
-@keyframes cp{50%{filter:brightness(1.4)}}
 .pv{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 10px 16px;box-sizing:border-box;border-radius:16px;border:1px solid rgba(255,255,255,.3)}
 .pv .av{width:72px;height:72px}
 .pv span{flex:none;width:100%;text-align:center;font-size:15px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;text-overflow:clip}

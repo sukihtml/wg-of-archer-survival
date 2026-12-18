@@ -728,7 +728,7 @@ c.addEventListener('click',e=>{e.stopPropagation();olOpen()});
 })();
 const FRK='pemanah_teman_v1',FRQ='pemanah_teman_rq_v1',FRP='woasf-',FRR=/^[A-Z0-9]{1,4}-[A-Z0-9]{5}$/,FRM=20,FRN=30,QRP='WOASF:';
 let frs=[],frQi=[],frQo=[],frRj={},frSel='',frTmp=null,frFind='',frDel='',frPr=null,frMe='',frUp=0,frLd=0,frTo=0,frIvQ=null,frIvIn=null,frIvOn=0,frCam=null,frDc=null,frJc=null;
-const frSt={},frWait={};
+const frSt={},frWait={},frRm={};
 function frClean(d){
 if(!d||typeof d!='object')return null;
 const n=(v,a,b)=>M.max(a,M.min(b,M.floor(+v||0)));
@@ -742,6 +742,7 @@ if(o){
 const rd=a=>{const r=[];if(Array.isArray(a))for(const f of a){const d=f&&FRR.test(f.id)&&!r.some(q=>q.id==f.id)&&frClean(f.d);if(d&&r.length<FRN)r.push({id:f.id,d,ts:+f.ts||0})}return r};
 frQi=rd(o.i);frQo=rd(o.o);
 if(o.r&&typeof o.r=='object')for(const k in o.r)if(FRR.test(k)&&+o.r[k]>Date.now()-6048e5)frRj[k]=+o.r[k];
+if(o.m&&typeof o.m=='object')for(const k in o.m)if(FRR.test(k)&&+o.m[k]>Date.now()-6048e5)frRm[k]=+o.m[k];
 }
 }catch(x){}
 function frBd(){
@@ -750,7 +751,7 @@ if(!b)return;
 if(frQi.length)b.dataset.b=frQi.length>9?'9+':frQi.length;
 else delete b.dataset.b;
 }
-const frSave=()=>{try{localStorage.setItem(FRK,JSON.stringify(frs));localStorage.setItem(FRQ,JSON.stringify({i:frQi,o:frQo,r:frRj}))}catch(x){}frBd()};
+const frSave=()=>{try{localStorage.setItem(FRK,JSON.stringify(frs));localStorage.setItem(FRQ,JSON.stringify({i:frQi,o:frQo,r:frRj,m:frRm}))}catch(x){}frBd()};
 frBd();
 const frGet=id=>frs.find(q=>q.id==id)||frQi.find(q=>q.id==id)||frQo.find(q=>q.id==id)||(frTmp&&frTmp.id==id?frTmp:null);
 const frMine=()=>({n:pf.nm,av:pf.av,bn:pf.bn,lc:pf.lc>=0&&pfTier(pf.lc)?pf.lc:-1,ph:pf.av==10?pfFt:'',sel:sv.sel,ws:sv.ws,sp:SPC,hi:sv.hi,co:sv.coins,ch:wgPerm('own').length,wg:wgPerm('wg').length,sq:sv.sq.length,sk:sv.sk.length});
@@ -790,6 +791,7 @@ const end=()=>{clearTimeout(t);setTimeout(()=>{try{c.close()}catch(x){}},800)};
 t=setTimeout(()=>{if(!dn&&no)no();try{c.close()}catch(x){}},12000);
 c.on('open',()=>{try{c.send(m);dn=1;if(ok)ok()}catch(x){}end()});
 }
+const frRmGo=id=>frSend(id,{t:'rm'},()=>{delete frRm[id];frSave()});
 function frRecv(c,q){
 if(!q||typeof q!='object')return;
 const pid=String(c.peer||''),id=pid.slice(FRP.length);
@@ -824,7 +826,7 @@ return;
 }
 const i=frQi.find(z=>z.id==id);
 if(i){i.d=d;frSave();rep({t:'rk'});return}
-if(frQi.length>=FRN)return;
+if(frQi.length>=FRN){rep({t:'fl'});return}
 frQi.push({id,d,ts:Date.now()});
 frSave();rep({t:'rk'});
 frToast(d.n+' ingin berteman',1);
@@ -836,7 +838,7 @@ if(!o)return;
 if(q.t=='ac'){
 const d=frClean(q.d)||o.d;
 if(!frs.some(z=>z.id==id)){
-if(frs.length>=FRM){frToast('Daftar teman penuh',0);return}
+if(frs.length>=FRM){frQo=frQo.filter(z=>z.id!=id);frRm[id]=Date.now();frSave();frRmGo(id);frToast('Daftar teman penuh',0);frPaint();return}
 frs.push({id,d,ls:Date.now()});
 }
 frQo=frQo.filter(z=>z.id!=id);
@@ -846,6 +848,10 @@ frToast(d.n+' menerima pertemananmu',1);
 frQo=frQo.filter(z=>z.id!=id);
 frSave();
 frToast(o.d.n+' menolak pertemananmu',0);
+}else if(q.t=='fl'){
+frQo=frQo.filter(z=>z.id!=id);
+frSave();
+frToast(o.d.n+' tidak bisa menerima permintaan',0);
 }else return;
 frPaint();
 }
@@ -884,6 +890,7 @@ function frPing(){
 if(!frUp)return;
 for(const f of frs)frAsk(f.id);
 for(const q of frQo)frAsk(q.id);
+for(const k in frRm)frRmGo(k);
 if(frSel&&!frs.some(q=>q.id==frSel)&&!frQo.some(q=>q.id==frSel))frAsk(frSel);
 }
 function frToast(t,on){
@@ -1011,15 +1018,15 @@ if(frs.length>=FRM){frMsg('Daftar teman penuh');return}
 if(frQo.length>=FRN){frMsg('Terlalu banyak permintaan tertunda');return}
 const t=frTmp;
 frQo.push({id:t.id,d:t.d,ts:Date.now()});
-frTmp=null;frSave();
+frTmp=null;delete frRm[t.id];frSave();
 frAsk(t.id);
 frMsg('Permintaan dikirim. Menunggu persetujuan.');
 }else if(k=='batal'){
 const id=frSel;
 if(!frQo.some(q=>q.id==id))return;
 frQo=frQo.filter(q=>q.id!=id);
-frSel='';frSave();
-frSend(id,{t:'rm'});
+frSel='';frRm[id]=Date.now();frSave();
+frRmGo(id);
 frMsg('Permintaan dibatalkan');
 }else if(k=='trm'){
 const q=frQi.find(z=>z.id==v);
@@ -1028,7 +1035,7 @@ if(frs.length>=FRM){frMsg('Daftar teman penuh');return}
 frQi=frQi.filter(z=>z.id!=v);
 frQo=frQo.filter(z=>z.id!=v);
 frs.push({id:v,d:q.d,ls:Date.now()});
-frSel=v;frDel='';frSave();
+frSel=v;frDel='';delete frRm[v];frSave();
 frSend(v,{t:'ac',d:frMine()});
 frMsg('');
 frAsk(v);
@@ -1043,8 +1050,8 @@ frSend(v,{t:'rj'},()=>{delete frRj[v];frSave()});
 if(frDel!=frSel)frDel=frSel;
 else{
 const id=frSel;
-frs=frs.filter(q=>q.id!=id);delete frSt[id];frSel='';frDel='';frSave();
-frSend(id,{t:'rm'});
+frs=frs.filter(q=>q.id!=id);delete frSt[id];frSel='';frDel='';frRm[id]=Date.now();frSave();
+frRmGo(id);
 }
 }
 frPaint();
