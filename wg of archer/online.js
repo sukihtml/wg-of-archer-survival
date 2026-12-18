@@ -962,7 +962,7 @@ function frInvite(id){
 if(!frs.some(q=>q.id==id))return;
 if(!frUp||frSt[id]!==1){frMsg('Teman sedang offline');return}
 if(SPC||sv.sel==6){frMsg('Karakter ini belum bisa dipakai di mabar online. Pilih karakter panah lain.');return}
-if(olBusy||olRole||olOn)return;
+if(olBusy||olRole||olOn){frMsg('Selesaikan room online dulu');return}
 frIvQ={id,t:Date.now()};
 olOpen();
 olHostGo();

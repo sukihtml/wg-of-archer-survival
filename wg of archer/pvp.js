@@ -357,8 +357,6 @@ st.textContent=`
 .mdc.m4{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 6px,transparent 6px 12px),linear-gradient(110deg,#1a2a6c,#7b3fe4)}
 .mdc canvas{width:58px;height:58px;flex:none}
 .mdc .lb{display:inline-block;align-self:flex-start;margin-top:6px;padding:3px 9px;border-radius:10px;background:rgba(0,0,0,.35);border:1px dashed rgba(255,255,255,.45);font-size:10px;font-style:normal;color:rgba(255,255,255,.75)}
-.mdc .lb.sh{animation:pvk .4s}
-@keyframes pvk{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 #pvo .pl{margin:2px 0 6px}
 .lv{display:inline-block;padding:2px 10px;border-radius:9px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 .lv.l0{background:rgba(90,220,150,.16);color:#8ff0b8;border:1px solid rgba(90,220,150,.5)}
@@ -417,12 +415,12 @@ st.textContent=`
 `;
 document.head.appendChild(st);
 const mr=document.querySelector('#md .mdr');
-if(mr)mr.insertAdjacentHTML('beforeend','<div class="mdc m4" data-d="4"><canvas data-rk="0" width="116" height="116"></canvas><div class="mdt"><b>Mode PvP</b><span>Cari lawan, menang untuk naik pangkat dari Perunggu sampai WG. Squad boleh dipakai, tanpa skill. 3 babak.</span><em id="mdp"></em><i class="rkb">Lihat Pangkat</i><i class="lb">Leaderboard PvP  -  Coming Soon</i></div></div>');
+if(mr)mr.insertAdjacentHTML('beforeend','<div class="mdc m4" data-d="4"><canvas data-rk="0" width="116" height="116"></canvas><div class="mdt"><b>Mode PvP</b><span>Cari lawan, menang untuk naik pangkat dari Perunggu sampai WG. Squad boleh dipakai, tanpa skill. 3 babak.</span><em id="mdp"></em><i class="rkb">Lihat Pangkat</i><i class="lb">Leaderboard PvP</i></div></div>');
 const mdE=document.getElementById('md');
 if(mdE)mdE.addEventListener('click',e=>{
 const rb=e.target.closest('.rkb');
 if(rb){e.stopPropagation();pvRanks();return}
 const l=e.target.closest('.lb');
-if(l){e.stopPropagation();l.classList.add('sh');setTimeout(()=>l.classList.remove('sh'),400)}
+if(l){e.stopPropagation();mdClose();mShow('b')}
 },true);
 }
