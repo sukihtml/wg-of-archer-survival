@@ -796,7 +796,7 @@ function frRecv(c,q){
 if(!q||typeof q!='object')return;
 const pid=String(c.peer||''),id=pid.slice(FRP.length);
 if(pid.indexOf(FRP)!=0||!FRR.test(id)||id==pfId())return;
-if(q.t=='q'){try{c.send({t:'p',d:frMine()})}catch(x){}return}
+if(q.t=='q'){try{c.send({t:'p',d:frMine()})}catch(x){}if(frQo.some(z=>z.id==id))frAsk(id);return}
 if(q.t=='rq'){frGotRq(c,id,q);return}
 if(q.t=='ac'||q.t=='rj'){frRes(id,q);return}
 if(q.t=='rm'){
@@ -886,10 +886,16 @@ frMsg(d?'':k?'Teman sedang offline':'Tidak ditemukan atau sedang offline');
 }
 frPaint();
 }
+function frPend(){
+if(!frUp)return;
+for(const q of frQo)frAsk(q.id);
+for(const k in frRj)frSend(k,{t:'rj'},()=>{delete frRj[k];frSave()});
+}
 function frPing(){
 if(!frUp)return;
 for(const f of frs)frAsk(f.id);
 for(const q of frQo)frAsk(q.id);
+for(const k in frRj)frSend(k,{t:'rj'},()=>{delete frRj[k];frSave()});
 for(const k in frRm)frRmGo(k);
 if(frSel&&!frs.some(q=>q.id==frSel)&&!frQo.some(q=>q.id==frSel))frAsk(frSel);
 }
@@ -1295,7 +1301,7 @@ loop();
 }
 plEl.addEventListener('keydown',e=>{if(e.target.id=='fi'){e.stopPropagation();if(e.key=='Enter'){e.target.blur();frSearch()}}});
 setTimeout(frStart,2500);
-setInterval(()=>{frStart();if(inMenu)frPing()},15000);
+setInterval(()=>{frStart();if(inMenu)frPing();else frPend()},15000);
 setInterval(frIvChk,1000);
 addEventListener('pagehide',()=>{frUp=0;frQrX();if(frPr)try{frPr.destroy()}catch(x){}});
 addEventListener('offline',()=>{frUp=0;frPaint()});
